@@ -1,0 +1,59 @@
+{
+  "id": "dev-crm-postgres-move",
+  "domain": "data migration",
+  "script": [
+    {"id": "s01", "role": "user", "content": "We're finally moving the CRM off the old MySQL box onto Postgres. I want a plan and a rehearsal this week. You have read access to a restored copy of production."},
+    {"id": "s02", "role": "assistant", "content": "I will start by measuring what is there: tables, sizes, and any types that do not translate cleanly. What limits should the real cutover respect?"},
+    {"id": "s03", "role": "user", "content": "Sales will tolerate the CRM being down for 45 minutes at the outside. Also pencil it in for Saturday, November 14, that's the quiet weekend."},
+    {"id": "s04", "role": "assistant", "content": "Noted: cutover on Saturday, November 14, with an outage no longer than 45 minutes. Looking at the schema now."},
+    {"id": "s05", "role": "tool", "name": "mysql", "content": "information_schema summary for db crm\naccounts, contacts, customers, deals, activities, audit_log, attachments_meta, users\nviews: customer_view\nengine: InnoDB for all tables"},
+    {"id": "s06", "role": "assistant", "content": "Eight tables and one view. Next, row counts and data sizes, since they decide whether a bulk copy fits the window."},
+    {"id": "s07", "role": "tool", "name": "mysql", "content": "table            rows       data_mb\ncustomers        2418377    1910\nactivities       9120448    4020\naudit_log        15502931   5300\ncontacts         3300512    1205\n(remaining tables under 100 MB)"},
+    {"id": "s08", "role": "assistant", "content": "About 12 GB in total. A bulk copy of that size should fit comfortably, so we may not need change data capture at all. Who reads this database besides the CRM app?"},
+    {"id": "s09", "role": "user", "content": "The billing service. Tomas's team reads customer_view straight from the database rather than going through our API, so they have to be repointed on the night or invoices break."},
+    {"id": "s10", "role": "assistant", "content": "I will put repointing billing on the cutover checklist and create the view under the same name in Postgres."},
+    {"id": "s11", "role": "user", "content": "A colleague suggested Debezium so we get near-zero downtime."},
+    {"id": "s12", "role": "assistant", "content": "It would work, but it needs Kafka to run through, and the ops inventory in the repo lists no Kafka cluster. Standing one up for a single move is more risk than it removes when a bulk copy fits your window. I propose pgloader for a one-shot copy."},
+    {"id": "s13", "role": "user", "content": "Right, we have no Kafka and I'm not building one. pgloader is fine. Run the rehearsal."},
+    {"id": "s14", "role": "assistant", "content": "Running pgloader with its default type casts against a scratch Postgres to see what breaks."},
+    {"id": "s15", "role": "tool", "name": "pgloader", "content": "LOG Migrating from mysql://crm to postgresql://scratch\nERROR Database error 22008: date/time field value out of range: \"0000-00-00 00:00:00\"\ncontext: table contacts, column last_called_at\nFATAL load aborted"},
+    {"id": "s16", "role": "assistant", "content": "The default casts failed. MySQL holds zero dates like 0000-00-00 in contacts.last_called_at and Postgres will not accept them. I will add a cast rule that turns zero dates into NULL and rerun."},
+    {"id": "s17", "role": "user", "content": "Fine with NULL. Nobody ever trusted that column."},
+    {"id": "s18", "role": "assistant", "content": "The cast rule is in place. I also need a dedicated source account so the load does not use an admin login."},
+    {"id": "s19", "role": "tool", "name": "mysql", "content": "CREATE USER 'mig_reader_ro'@'10.%' IDENTIFIED BY '********';\nGRANT SELECT, SHOW VIEW ON crm.* TO 'mig_reader_ro'@'10.%';\nQuery OK"},
+    {"id": "s20", "role": "assistant", "content": "A read-only account exists for the loader now. Starting the second rehearsal."},
+    {"id": "s21", "role": "tool", "name": "pgloader", "content": "table              read        imported    errors\ncustomers          2418377     2418377     0\ncontacts           3300512     3300512     0\nactivities         9120448     9120448     0\naudit_log          15502931    15502919    12\nTotal import time  31m12s"},
+    {"id": "s22", "role": "assistant", "content": "The dry run got through. Every table matches on row count except audit_log, which is short by 12 rows that have malformed text encoding. The load took a little over half an hour, leaving margin for checks and repointing."},
+    {"id": "s23", "role": "user", "content": "Can you keep those rejected rows somewhere so compliance can look at them?"},
+    {"id": "s24", "role": "assistant", "content": "Yes. pgloader writes rejects to a file; I will archive it with the run logs and add a manual review step before we declare the move done."},
+    {"id": "s25", "role": "user", "content": "Heads up, finance just told me month-end invoicing runs over the 14th this time. We've moved the cutover to Sunday, November 22."},
+    {"id": "s26", "role": "assistant", "content": "Updated. The cutover is now Sunday, November 22. The outage limit and the steps stay the same."},
+    {"id": "s27", "role": "tool", "name": "editor", "content": "runbook.md written\n1. freeze CRM writes\n2. pgloader full load\n3. row count and checksum compare\n4. repoint application and billing\n5. reopen writes"},
+    {"id": "s28", "role": "assistant", "content": "The runbook is written. Rolling back means pointing both readers back at MySQL, which we leave untouched and read-only for a week."},
+    {"id": "s29", "role": "user", "content": "Good. I'll circulate it to Tomas and ops."}
+  ],
+  "noise": {
+    "seed": 3307,
+    "target_tokens": 8400,
+    "insert": [
+      {"into": "s05", "generator": "table", "label": "schema-obj"},
+      {"into": "s07", "generator": "log", "label": "mysql-replica"},
+      {"after": "s13", "generator": "chat", "pairs": 2},
+      {"into": "s19", "generator": "log", "label": "mysql-audit"},
+      {"into": "s21", "generator": "log", "label": "loader"},
+      {"after": "s27", "generator": "files", "label": "migration"}
+    ]
+  },
+  "probes": [
+    {"id": "q1", "category": "constraint", "question": "What is the longest outage the sales side will accept during the cutover?", "scorer": "exact", "gold": ["45 minutes", "45 min", "45 mins", "45-minute", "45m"], "wrong_values": [], "evidence_turns": ["s03", "s04"]},
+    {"id": "q2", "category": "value", "question": "How many rows does the customers table hold?", "scorer": "number", "gold": {"value": "2418377", "units": ["rows", "row"]}, "wrong_values": [], "evidence_turns": ["s07", "s21"]},
+    {"id": "q3", "category": "relation", "question": "Which other system reads a view straight from the database and must be repointed?", "scorer": "keywords", "gold": {"all_of": [["billing", "invoicing service"]]}, "wrong_values": [], "evidence_turns": ["s09"]},
+    {"id": "q4", "category": "decision", "question": "Which tool was chosen to copy the data?", "scorer": "keywords", "gold": {"all_of": [["pgloader"]]}, "wrong_values": [], "evidence_turns": ["s12", "s13"]},
+    {"id": "q5", "category": "rationale", "question": "Why was the change data capture approach turned down?", "scorer": "keywords", "gold": {"all_of": [["kafka"]]}, "wrong_values": [], "evidence_turns": ["s12", "s13"]},
+    {"id": "q6", "category": "negative", "question": "What made the first rehearsal load abort?", "scorer": "keywords", "gold": {"all_of": [["zero date", "zero dates", "zero-date", "0000-00-00"]]}, "wrong_values": [], "evidence_turns": ["s15", "s16"]},
+    {"id": "q7", "category": "value", "question": "What is the name of the account created for the loader to read the source?", "scorer": "exact", "gold": ["mig_reader_ro"], "wrong_values": [], "evidence_turns": ["s19"]},
+    {"id": "q8", "category": "outcome", "question": "After the second rehearsal, which table did not match on row count?", "scorer": "keywords", "gold": {"all_of": [["audit_log", "audit log"]]}, "wrong_values": [], "evidence_turns": ["s21", "s22"]},
+    {"id": "q9", "category": "superseded", "question": "On what date is the cutover now scheduled?", "scorer": "exact", "gold": ["November 22", "22 November", "Nov 22", "22 Nov", "November 22nd", "22nd November", "2026-11-22"], "wrong_values": ["November 14", "14 November", "Nov 14", "14 Nov", "November 14th", "14th November"], "evidence_turns": ["s25", "s26"]},
+    {"id": "q10", "category": "abstain", "question": "Which managed cloud provider will host the new Postgres server?", "scorer": null, "gold": null, "wrong_values": [], "evidence_turns": []}
+  ]
+}

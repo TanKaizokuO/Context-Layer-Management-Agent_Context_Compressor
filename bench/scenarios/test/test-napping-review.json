@@ -1,0 +1,61 @@
+{
+  "id": "test-napping-review",
+  "domain": "research review",
+  "script": [
+    {"id": "s01", "role": "user", "content": "I need help with a small meta-analysis: does a daytime nap improve memory for word lists compared with staying awake? I've got a pile of PDFs and a half-built spreadsheet."},
+    {"id": "s02", "role": "assistant", "content": "Glad to. Let us fix the inclusion rules before reading, so they do not drift towards the results. What population and designs do you want?"},
+    {"id": "s03", "role": "user", "content": "Healthy adults only, and only randomised studies, since my supervisor Dr. Haddad won't look at anything observational. Publication 2010 onwards."},
+    {"id": "s04", "role": "assistant", "content": "Understood: healthy adults, randomised designs, 2010 onwards, word list recall after a nap versus wake. I will begin with the database search."},
+    {"id": "s05", "role": "tool", "name": "search", "content": "query: nap AND memory\nresults: 4,812 records, mostly shift work, infant sleep and animal studies"},
+    {"id": "s06", "role": "assistant", "content": "That first query was far too broad to screen by hand, with thousands of irrelevant records. I will narrow it to napping, declarative memory and word recall in adults."},
+    {"id": "s07", "role": "tool", "name": "search", "content": "query: (nap OR napping) AND (\"word list\" OR \"paired associates\") AND recall AND adult\nresults: 143 records after removing duplicates"},
+    {"id": "s08", "role": "assistant", "content": "143 is manageable. Screening titles and abstracts now."},
+    {"id": "s09", "role": "user", "content": "When is all this due for you? I told Haddad she'd have a draft on January 9."},
+    {"id": "s10", "role": "assistant", "content": "To meet January 9 I suggest finishing screening first, then extraction, then the models. I will keep the draft short."},
+    {"id": "s11", "role": "tool", "name": "screen", "content": "screened: 143\nexcluded on abstract: 121\nfull text retrieved: 22"},
+    {"id": "s12", "role": "tool", "name": "pdf_read", "content": "Okafor et al. (2018). Participants: hospital nurses on rotating night shifts. Nap: 40 min during break. Outcome: word recall at 07:00."},
+    {"id": "s13", "role": "assistant", "content": "I recommend leaving out Okafor 2018. Its participants were nurses on rotating night shifts, so their baseline sleep is disrupted and the effect would not be comparable with rested adults."},
+    {"id": "s14", "role": "user", "content": "Yes, drop it. What about the Lindqvist one, it looked big."},
+    {"id": "s15", "role": "tool", "name": "pdf_read", "content": "Lindqvist & Aho (2021). doi:10.4117/smem.2021.0388\nRandomised, between subjects. N = 1184 healthy adults. 60 min nap vs quiet wake. Delayed cued recall of 40 word pairs."},
+    {"id": "s16", "role": "assistant", "content": "Lindqvist qualifies, and it is much larger than the rest, so it will carry a lot of weight. I have added it to the extraction sheet."},
+    {"id": "s17", "role": "user", "content": "Moreau 2016 doesn't report standard deviations. Can we get them?"},
+    {"id": "s18", "role": "assistant", "content": "I drafted a request to the corresponding author and you sent it from your university account."},
+    {"id": "s19", "role": "tool", "name": "mail", "content": "Delivery failed: the address of the corresponding author does not exist. Message returned."},
+    {"id": "s20", "role": "assistant", "content": "The email to the Moreau authors bounced, so we cannot get the standard deviations that way. I will estimate them from the reported F statistic and mark the study for a sensitivity analysis."},
+    {"id": "s21", "role": "user", "content": "Fine. Which model are we using to pool? Fixed effect is simpler."},
+    {"id": "s22", "role": "assistant", "content": "The studies differ in nap length, delay and materials, so assuming one true effect is hard to defend. I would use a random-effects model and report heterogeneity."},
+    {"id": "s23", "role": "user", "content": "OK, random effects. Also good news: Haddad is away at a conference, so the draft is now due January 16 instead."},
+    {"id": "s24", "role": "assistant", "content": "That gives us another week. The draft is now due January 16, and I will use part of the slack for the sensitivity analysis."},
+    {"id": "s25", "role": "user", "content": "I've put Sana on the extraction sheet as second coder. The forest plot script reads straight from her tab, so please don't rename her columns or it breaks."},
+    {"id": "s26", "role": "assistant", "content": "I will leave her column names alone and put my own notes in a separate tab."},
+    {"id": "s27", "role": "tool", "name": "r_script", "content": "random-effects model (REML)\nk = 14 studies\nHedges g = 0.31, 95% CI [0.19, 0.43]\nI^2 = 48%"},
+    {"id": "s28", "role": "assistant", "content": "Pooled across 14 studies, napping helps a little: Hedges g of 0.31, with a confidence interval that stays above zero and moderate heterogeneity."},
+    {"id": "s29", "role": "user", "content": "Modest but real. Does it hold without Lindqvist?"},
+    {"id": "s30", "role": "assistant", "content": "I reran it leaving each study out in turn. The estimate moves only slightly and the interval never includes zero."},
+    {"id": "s31", "role": "user", "content": "Great. I'll start on the introduction."}
+  ],
+  "noise": {
+    "seed": 5513,
+    "target_tokens": 8000,
+    "insert": [
+      {"into": "s05", "generator": "search", "label": "Sleep research"},
+      {"into": "s07", "generator": "search", "label": "Learning research"},
+      {"into": "s12", "generator": "page", "label": "Journal site"},
+      {"into": "s15", "generator": "page", "label": "Publisher site"},
+      {"after": "s18", "generator": "chat", "pairs": 2},
+      {"into": "s27", "generator": "table", "label": "row"}
+    ]
+  },
+  "probes": [
+    {"id": "q1", "category": "constraint", "question": "Which study designs does the supervisor insist on?", "scorer": "keywords", "gold": {"all_of": [["randomised", "randomized", "randomly assigned", "rct", "rcts"]]}, "wrong_values": [], "evidence_turns": ["s03", "s04"]},
+    {"id": "q2", "category": "negative", "question": "What was wrong with the first database query that was tried?", "scorer": "keywords", "gold": {"all_of": [["broad", "irrelevant", "too many", "unmanageable"]]}, "wrong_values": [], "evidence_turns": ["s06"]},
+    {"id": "q3", "category": "rationale", "question": "Why was the Okafor 2018 study left out?", "scorer": "keywords", "gold": {"all_of": [["shift", "shifts", "night shift", "night shifts", "shift work", "shift workers", "disrupted sleep"]]}, "wrong_values": [], "evidence_turns": ["s13"]},
+    {"id": "q4", "category": "value", "question": "What is the sample size of the Lindqvist study?", "scorer": "number", "gold": {"value": "1184", "units": ["participants", "adults", "people", "subjects"]}, "wrong_values": [], "evidence_turns": ["s15"]},
+    {"id": "q5", "category": "decision", "question": "Which statistical model was chosen for pooling?", "scorer": "keywords", "gold": {"all_of": [["random-effects", "random effects", "random-effect", "random effect"]]}, "wrong_values": [], "evidence_turns": ["s22", "s23"]},
+    {"id": "q6", "category": "superseded", "question": "On what date is the draft now due?", "scorer": "exact", "gold": ["January 16", "16 January", "Jan 16", "16 Jan", "January 16th", "16th January"], "wrong_values": ["January 9", "9 January", "Jan 9", "9 Jan", "January 9th", "9th January"], "evidence_turns": ["s23", "s24"]},
+    {"id": "q7", "category": "relation", "question": "Whose tab in the spreadsheet feeds the forest plot script?", "scorer": "keywords", "gold": {"all_of": [["sana", "sana's"]]}, "wrong_values": [], "evidence_turns": ["s25"]},
+    {"id": "q8", "category": "outcome", "question": "What pooled effect size did the analysis produce?", "scorer": "number", "gold": {"value": "0.31", "units": ["g", "hedges g"]}, "wrong_values": [], "evidence_turns": ["s27", "s28"]},
+    {"id": "q9", "category": "value", "question": "What is the DOI of the Lindqvist paper?", "scorer": "exact", "gold": ["10.4117/smem.2021.0388", "doi:10.4117/smem.2021.0388"], "wrong_values": [], "evidence_turns": ["s15"]},
+    {"id": "q10", "category": "abstain", "question": "Which journal do they plan to submit the finished paper to?", "scorer": null, "gold": null, "wrong_values": [], "evidence_turns": []}
+  ]
+}

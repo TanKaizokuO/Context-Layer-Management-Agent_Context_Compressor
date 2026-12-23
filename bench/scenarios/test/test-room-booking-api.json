@@ -1,0 +1,60 @@
+{
+  "id": "test-room-booking-api",
+  "domain": "API design",
+  "script": [
+    {"id": "s01", "role": "user", "content": "We're redesigning the room booking API for our coworking product. I want a v2 draft that fixes the worst parts. Start from openapi/v1.yaml."},
+    {"id": "s02", "role": "assistant", "content": "I will read v1 and list the pain points before proposing anything. Is there a constraint on existing clients?"},
+    {"id": "s03", "role": "user", "content": "Yes. The kiosks in the lobbies can't be updated quickly, so v1 has to keep working unchanged alongside whatever you design, for at least six months."},
+    {"id": "s04", "role": "assistant", "content": "So v2 is additive: new paths under /v2 and no change to v1 behaviour during those six months. Reading the spec now."},
+    {"id": "s05", "role": "tool", "name": "bash", "content": "openapi/v1.yaml\n  GET  /bookings            (returns every booking, unpaginated)\n  POST /bookings\n  GET  /rooms\n  POST /bookings/{id}/cancel"},
+    {"id": "s06", "role": "assistant", "content": "The glaring one is the unpaginated list. v2 needs paging, a clear conflict response and safe retries on create."},
+    {"id": "s07", "role": "user", "content": "For paging, page=2&per_page=50 is what everyone expects."},
+    {"id": "s08", "role": "assistant", "content": "It is familiar, but bookings are inserted all day. With offset pages, an insert between two requests shifts the rows, so a client can see one booking twice and miss another entirely. I recommend cursor pagination, ordered by start time and id."},
+    {"id": "s09", "role": "user", "content": "Fair. Cursors it is. How big can a page be?"},
+    {"id": "s10", "role": "assistant", "content": "I will check what the largest real site returns for a month, then choose a cap."},
+    {"id": "s11", "role": "tool", "name": "sql", "content": "SELECT site, count(*) FROM bookings WHERE start_at > now() - interval '30 days' GROUP BY site ORDER BY 2 DESC LIMIT 3;\n harbour-yard | 2214\n mill-street  | 1630\n foundry      |  904\nnote: proposed max page size set to 250 in openapi/v2.yaml"},
+    {"id": "s12", "role": "assistant", "content": "I have written the page size cap into the draft. The biggest site needs about nine pages for a full month, which is acceptable."},
+    {"id": "s13", "role": "user", "content": "The front-end lead keeps asking for GraphQL instead."},
+    {"id": "s14", "role": "assistant", "content": "Worth a spike before we argue about it. I will put a small GraphQL schema for bookings behind the same gateway."},
+    {"id": "s15", "role": "tool", "name": "spike", "content": "graphql prototype: queries work\npartner gateway: responses to POST /graphql bypass edge cache\nlobby availability screen: every poll reaches the database"},
+    {"id": "s16", "role": "assistant", "content": "I am dropping the GraphQL prototype. Every read becomes a POST, which the partner gateway cannot cache, and the availability screens poll constantly. REST with cacheable GETs suits this better."},
+    {"id": "s17", "role": "user", "content": "OK. Now conflicts. When two people grab the same room, v1 returns a 500."},
+    {"id": "s18", "role": "assistant", "content": "v2 will return 400 with a machine-readable code, room_unavailable, plus the clashing time range."},
+    {"id": "s19", "role": "user", "content": "400 says the request was malformed, and it wasn't. Use 409 Conflict for that."},
+    {"id": "s20", "role": "assistant", "content": "You are right. A clash now returns 409 in the draft, with the same room_unavailable code in the body. 400 stays for invalid input."},
+    {"id": "s21", "role": "user", "content": "For safe retries on create, the payments team already sends a header. Match it."},
+    {"id": "s22", "role": "tool", "name": "grep", "content": "payments/client.py:88:    headers[\"X-Request-Token\"] = token  # deduplicated server side for 24h\npayments/server.py:140:   token = request.headers.get(\"X-Request-Token\")"},
+    {"id": "s23", "role": "assistant", "content": "Payments uses X-Request-Token, so POST /v2/bookings will accept the same header and replay the original response for a repeat."},
+    {"id": "s24", "role": "user", "content": "Note for the webhook section: Ines runs the calendar sync worker, and it consumes our booking.created event. If the payload shape changes, people's calendars silently stop updating."},
+    {"id": "s25", "role": "assistant", "content": "Then booking.created keeps its current payload, and new fields go only into a separate v2 event that the worker can adopt when ready."},
+    {"id": "s26", "role": "tool", "name": "spectral", "content": "openapi/v2.yaml\n0 errors, 2 warnings (missing example on 2 responses)"},
+    {"id": "s27", "role": "assistant", "content": "The draft lints with no errors; I have added the two missing examples."},
+    {"id": "s28", "role": "user", "content": "I showed Yusuf, our biggest partner. He signed off on the draft, and only asked for a timezone field on rooms."},
+    {"id": "s29", "role": "assistant", "content": "Added timezone to the room object as an IANA name. With Yusuf's sign-off, the draft is ready for review by your team."},
+    {"id": "s30", "role": "user", "content": "Ship the doc to the channel. I'll collect comments."}
+  ],
+  "noise": {
+    "seed": 6619,
+    "target_tokens": 7900,
+    "insert": [
+      {"into": "s05", "generator": "files", "label": "openapi"},
+      {"into": "s11", "generator": "log", "label": "analytics-db"},
+      {"into": "s15", "generator": "log", "label": "edge-gateway"},
+      {"after": "s17", "generator": "chat", "pairs": 2},
+      {"into": "s22", "generator": "files", "label": "payments"},
+      {"into": "s26", "generator": "tests", "label": "tests/contract"}
+    ]
+  },
+  "probes": [
+    {"id": "q1", "category": "constraint", "question": "For how long must the old version keep working unchanged alongside the new one?", "scorer": "keywords", "gold": {"all_of": [["six months", "6 months"]]}, "wrong_values": [], "evidence_turns": ["s03", "s04"]},
+    {"id": "q2", "category": "decision", "question": "Which style of pagination was adopted?", "scorer": "keywords", "gold": {"all_of": [["cursor", "cursors", "cursor-based", "keyset"]]}, "wrong_values": [], "evidence_turns": ["s08", "s09"]},
+    {"id": "q3", "category": "rationale", "question": "What problem was raised with the paging style the user first proposed?", "scorer": "keywords", "gold": {"all_of": [["insert", "inserts", "inserted", "insertion", "shift", "shifts", "twice", "duplicate", "duplicates", "miss", "misses", "missed", "skip", "skips", "skipped"]]}, "wrong_values": [], "evidence_turns": ["s08"]},
+    {"id": "q4", "category": "value", "question": "What is the maximum page size written into the draft?", "scorer": "number", "gold": {"value": "250", "units": ["bookings", "items", "results", "records", "rows"]}, "wrong_values": [], "evidence_turns": ["s11"]},
+    {"id": "q5", "category": "negative", "question": "Which alternative API technology was prototyped and then abandoned?", "scorer": "keywords", "gold": {"all_of": [["graphql"]]}, "wrong_values": [], "evidence_turns": ["s14", "s16"]},
+    {"id": "q6", "category": "superseded", "question": "Which HTTP status does the draft now return when a room is already taken?", "scorer": "number", "gold": {"value": "409", "units": ["conflict"]}, "wrong_values": ["400"], "evidence_turns": ["s19", "s20"]},
+    {"id": "q7", "category": "value", "question": "What is the name of the header used to make booking creation safe to retry?", "scorer": "exact", "gold": ["X-Request-Token"], "wrong_values": [], "evidence_turns": ["s22", "s23"]},
+    {"id": "q8", "category": "relation", "question": "Which consumer relies on the booking.created event keeping its payload?", "scorer": "keywords", "gold": {"all_of": [["calendar", "calendars", "calendar-sync"]]}, "wrong_values": [], "evidence_turns": ["s24"]},
+    {"id": "q9", "category": "outcome", "question": "How did the biggest partner respond to the draft?", "scorer": "keywords", "gold": {"all_of": [["signed off", "sign-off", "sign off", "approved", "accepted"]]}, "wrong_values": [], "evidence_turns": ["s28", "s29"]},
+    {"id": "q10", "category": "abstain", "question": "Which identity provider issues the access tokens for this API?", "scorer": null, "gold": null, "wrong_values": [], "evidence_turns": []}
+  ]
+}

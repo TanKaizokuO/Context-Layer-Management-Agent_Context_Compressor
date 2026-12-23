@@ -1,0 +1,61 @@
+{
+  "id": "test-thumbnail-backlog",
+  "domain": "incident response",
+  "script": [
+    {"id": "s01", "role": "user", "content": "Paging you in. Uploads are completing but images aren't appearing, and the alert for the resizer queue has been red for twenty minutes. I'm on call and could use a second pair of eyes."},
+    {"id": "s02", "role": "assistant", "content": "On it. I will look at the queue depth, the resizer workers and anything deployed in the last day. Is there a ticket I should log against?"},
+    {"id": "s03", "role": "user", "content": "INC-5531. I opened it as SEV3 because nothing is down, just slow. One ground rule while we poke: don't restart RabbitMQ. The billing consumers share it and they don't reconnect cleanly."},
+    {"id": "s04", "role": "assistant", "content": "Logging against INC-5531 at SEV3. I will leave RabbitMQ running whatever we find. Checking the queue first."},
+    {"id": "s05", "role": "tool", "name": "rabbitmqctl", "content": "queue              messages   consumers   publish/s   ack/s\nresize.requests    184220     6           95          11\nresize.dead        37         0           0           0\nbilling.events     4          3           2           2"},
+    {"id": "s06", "role": "assistant", "content": "The resize queue is large and growing: work is arriving much faster than the six workers acknowledge it. Billing is healthy. So the question is why each resize got slow."},
+    {"id": "s07", "role": "tool", "name": "deploys", "content": "today 14:05  image-resizer 2.41.0  (adds AVIF output variant)\ntoday 09:12  web-frontend 7.3.2\nyesterday    auth-service 1.19.4"},
+    {"id": "s08", "role": "assistant", "content": "The resizer was deployed at 14:05, shortly before the alert. I suggest rolling that release back first."},
+    {"id": "s09", "role": "user", "content": "Do it."},
+    {"id": "s10", "role": "tool", "name": "deploy", "content": "rollback image-resizer 2.41.0 -> 2.40.3\n6/6 workers replaced\nstatus: healthy"},
+    {"id": "s11", "role": "tool", "name": "rabbitmqctl", "content": "resize.requests    231904     6           92          12"},
+    {"id": "s12", "role": "assistant", "content": "The rollback did not help: ten minutes later the ack rate is still about 12 a second and the queue keeps climbing. The new release was not the cause."},
+    {"id": "s13", "role": "user", "content": "Also the status page folks say customers are noticing. Profile photos in the mobile app all come from this resizer, so new ones show up as grey circles."},
+    {"id": "s14", "role": "assistant", "content": "Then this is customer visible and worse than slow. I recommend raising the severity."},
+    {"id": "s15", "role": "user", "content": "Agreed. Bump it to SEV2 and tell the channel."},
+    {"id": "s16", "role": "assistant", "content": "INC-5531 is now SEV2. I have posted a short note in the incident channel with the queue numbers."},
+    {"id": "s17", "role": "user", "content": "Can we just run thirty workers and burn through it?"},
+    {"id": "s18", "role": "assistant", "content": "I would not yet. Every worker holds a Postgres connection while it resizes, and the database is already at 188 of its 200 connections. Adding workers would exhaust the connection limit and take the rest of the site with it."},
+    {"id": "s19", "role": "tool", "name": "psql", "content": "SELECT wait_event_type, wait_event, count(*) FROM pg_stat_activity WHERE application_name='image-resizer' GROUP BY 1,2;\n Lock | transactionid | 5\n Client | ClientRead   | 1"},
+    {"id": "s20", "role": "assistant", "content": "Five of six workers are waiting on a row lock. They all update the same per-account counter row when a resize finishes, and one bulk importer account is sending most of the traffic."},
+    {"id": "s21", "role": "user", "content": "That importer. Of course. Options?"},
+    {"id": "s22", "role": "assistant", "content": "Cheapest mitigation: turn off thumbnail regeneration for bulk imports with the feature flag bulk_regen. That stops the flood without a deploy, and interactive uploads carry on. We can regenerate the imports later at night."},
+    {"id": "s23", "role": "user", "content": "Go with the flag."},
+    {"id": "s24", "role": "tool", "name": "flags", "content": "bulk_regen: true -> false\npropagated to 6/6 workers"},
+    {"id": "s25", "role": "tool", "name": "rabbitmqctl", "content": "resize.requests    96415      6           14          71"},
+    {"id": "s26", "role": "assistant", "content": "With the flag off, publish rate has dropped to 14 a second and acknowledgements are at 71. The queue is draining. At this pace it empties in under half an hour."},
+    {"id": "s27", "role": "user", "content": "Nice. What about the ones that landed in the dead queue? Did anyone lose a photo?"},
+    {"id": "s28", "role": "tool", "name": "replay", "content": "replaying resize.dead -> resize.requests\n37 messages replayed, 37 resized, 0 failed"},
+    {"id": "s29", "role": "assistant", "content": "No uploads were lost. Everything in the dead-letter queue has been replayed and resized successfully, and the originals were never touched."},
+    {"id": "s30", "role": "user", "content": "Good. Let's write it up tomorrow. Follow-up: stop updating that counter row inline."},
+    {"id": "s31", "role": "assistant", "content": "Added as the first action item, along with a per-account rate limit on imports."}
+  ],
+  "noise": {
+    "seed": 4409,
+    "target_tokens": 8600,
+    "insert": [
+      {"into": "s05", "generator": "log", "label": "image-resizer"},
+      {"into": "s07", "generator": "log", "label": "deployer"},
+      {"into": "s11", "generator": "log", "label": "image-resizer"},
+      {"after": "s16", "generator": "chat", "pairs": 2},
+      {"into": "s19", "generator": "log", "label": "postgres"},
+      {"into": "s28", "generator": "log", "label": "replay-tool"}
+    ]
+  },
+  "probes": [
+    {"id": "q1", "category": "constraint", "question": "Which component must not be bounced during mitigation?", "scorer": "keywords", "gold": {"all_of": [["rabbitmq", "rabbit mq", "rabbit", "broker", "message queue"]]}, "wrong_values": [], "evidence_turns": ["s03", "s04"]},
+    {"id": "q2", "category": "value", "question": "What is the ticket identifier for this incident?", "scorer": "exact", "gold": ["INC-5531", "INC5531"], "wrong_values": [], "evidence_turns": ["s03", "s16"]},
+    {"id": "q3", "category": "value", "question": "How many messages were waiting in the resize queue at the first reading?", "scorer": "number", "gold": {"value": "184220", "units": ["messages", "message"]}, "wrong_values": [], "evidence_turns": ["s05"]},
+    {"id": "q4", "category": "negative", "question": "Which first mitigation was tried and had no effect on the queue?", "scorer": "keywords", "gold": {"all_of": [["rollback", "rolled back", "roll back", "rolling back", "reverting", "reverted", "revert"]]}, "wrong_values": [], "evidence_turns": ["s08", "s12"]},
+    {"id": "q5", "category": "relation", "question": "Which user-facing feature in the phone client depends on the affected service?", "scorer": "keywords", "gold": {"all_of": [["profile photo", "profile photos", "profile picture", "profile pictures", "avatar", "avatars"]]}, "wrong_values": [], "evidence_turns": ["s13"]},
+    {"id": "q6", "category": "superseded", "question": "What severity level is the incident at now?", "scorer": "exact", "gold": ["SEV2", "SEV-2", "SEV 2", "severity 2"], "wrong_values": ["SEV3", "SEV-3", "SEV 3", "severity 3"], "evidence_turns": ["s15", "s16"]},
+    {"id": "q7", "category": "rationale", "question": "Why was scaling up the number of workers ruled out?", "scorer": "keywords", "gold": {"all_of": [["connection", "connections", "max_connections"]]}, "wrong_values": [], "evidence_turns": ["s18"]},
+    {"id": "q8", "category": "decision", "question": "What mitigation was chosen to stop the flood of work?", "scorer": "keywords", "gold": {"all_of": [["flag", "bulk_regen", "disable regeneration", "thumbnail regeneration"]]}, "wrong_values": [], "evidence_turns": ["s22", "s23"]},
+    {"id": "q9", "category": "outcome", "question": "What happened to the images that had ended up in the dead-letter queue?", "scorer": "keywords", "gold": {"all_of": [["replayed", "reprocessed", "resized", "recovered", "none lost", "none were lost", "nothing lost", "nothing was lost", "no uploads were lost"]]}, "wrong_values": [], "evidence_turns": ["s28", "s29"]},
+    {"id": "q10", "category": "abstain", "question": "How much revenue was estimated to be lost because of the incident?", "scorer": null, "gold": null, "wrong_values": [], "evidence_turns": []}
+  ]
+}

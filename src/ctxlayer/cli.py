@@ -6,9 +6,11 @@ import argparse
 import sys
 from collections.abc import Sequence
 from importlib.util import find_spec
+from pathlib import Path
 
 from ctxlayer import __version__
 from ctxlayer.errors import CtxError, ProviderError
+from ctxlayer.eval import dataset
 from ctxlayer.providers.base import DEFAULT_MODEL, ModelRequest, ModelResponse
 from ctxlayer.providers.budget import CallBudget
 from ctxlayer.providers.claude_code import ClaudeCodeProvider, claude_version
@@ -78,6 +80,42 @@ def _doctor(args: argparse.Namespace) -> int:
     return 0
 
 
+def _bench_lint(args: argparse.Namespace) -> int:
+    loaded = dataset.load_dataset(args.bench_dir)
+    issues = dataset.lint_dataset(loaded)
+    for issue in issues:
+        print(issue)
+    print(f"lint: {len(loaded)} scenarios, {len(issues)} issues")
+    return 1 if issues else 0
+
+
+def _bench_stats(args: argparse.Namespace) -> int:
+    loaded = dataset.load_dataset(args.bench_dir)
+    sizes = []
+    for split, scenario in loaded:
+        rendered = dataset.render(scenario)
+        sizes.append(rendered.tokens())
+        print(
+            f"{split:4} {scenario.id:28} {scenario.domain:18} {len(rendered.transcript.turns):3} "
+            f"turns {sizes[-1]:5} tokens {len(scenario.probes):2} probes"
+        )
+    probes = sum(len(scenario.probes) for _, scenario in loaded)
+    print(f"transcripts: {len(loaded)}")
+    print(f"probes: {probes}")
+    print(f"heuristic tokens: {min(sizes)}-{max(sizes)}")
+    if (args.bench_dir / dataset.FROZEN_NAME).exists():
+        problems = dataset.frozen_mismatches(args.bench_dir)
+        print(f"frozen: {'; '.join(problems) if problems else 'hashes match'}")
+        return 1 if problems else 0
+    print("frozen: not yet")
+    return 0
+
+
+def _bench_freeze(args: argparse.Namespace) -> int:
+    print(f"wrote {dataset.freeze(args.bench_dir)}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="ctxlayer",
@@ -90,6 +128,18 @@ def build_parser() -> argparse.ArgumentParser:
     doctor.add_argument("--max-calls", type=int, help="cap on model calls; needed with --live")
     doctor.add_argument("--model", default=DEFAULT_MODEL, help="default: %(default)s")
     doctor.set_defaults(handler=_doctor)
+    bench = commands.add_parser("bench", help="check and freeze the synthetic benchmark")
+    actions = bench.add_subparsers(title="actions", metavar="ACTION", required=True)
+    for name, handler, text in (
+        ("lint", _bench_lint, "check every scenario"),
+        ("stats", _bench_stats, "show sizes, probe counts and frozen state"),
+        ("freeze", _bench_freeze, "write FROZEN.json"),
+    ):
+        action = actions.add_parser(name, help=text)
+        action.add_argument(
+            "--bench-dir", type=Path, default=Path("bench"), help="default: %(default)s"
+        )
+        action.set_defaults(handler=handler)
     return parser
 
 

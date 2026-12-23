@@ -53,3 +53,33 @@ Notes for later phases:
 - P11: turn off SDK retries or call `on_retry` before each one.
 - P02: add the `bench lint|stats|freeze` commands to `cli.py` (its file list omits `cli.py`).
 - `input_tokens` includes Claude Code's own overhead (681 tokens for a one-line prompt).
+
+## P02: Synthetic benchmark, frozen (2026-12-24)
+
+Acceptance:
+- `make check`: ruff clean, 21 files formatted, mypy clean on 14 source files,
+  `124 passed, 1 deselected`.
+- `uv run ctxlayer bench lint`: `lint: 8 scenarios, 0 issues`.
+- `uv run ctxlayer bench stats`: `transcripts: 8`, `probes: 80`,
+  `heuristic tokens: 7773-8697`, `frozen: hashes match`.
+- Rendering in two processes with different hash seeds gave the hashes in `bench/FROZEN.json`
+  (checked by `test_dataset.py`).
+
+Deviations and choices the plan did not fix:
+- Added `bench lint|stats|freeze` to `cli.py`, and the noise generators live in `eval/noise.py`,
+  not in `dataset.py`. Added `DatasetError` to `errors.py`.
+- Rendered turns are renumbered `t0001` onwards, so ids do not tell noise from script.
+  `Rendered.turn_ids` maps a probe's `evidence_turns` to rendered ids.
+- An `abstain` probe has `scorer: null` and `gold: null`.
+- Lint rules added to the five in the plan: probe mix, evidence references, keyword gold
+  supported by evidence, wrong value inside a gold alias, token range, at least 2 probes per
+  third, one fact only in noisy tool output, 2 facts stated without a cue word, dataset shape.
+  Each has a failing fixture.
+- `bench freeze` refuses to overwrite changed hashes unless `DATASET_VERSION` is bumped.
+- During authoring, lint caught noise words that were also gold aliases. The `log` and `table`
+  pools lost "connection" and "skipped" before the first freeze.
+
+Notes for later phases:
+- P03: `number` golds are strings; parse them as `Decimal`. `dataset.normalise` is the
+  normalisation from section 3.5 plus removal of thousands separators.
+- Prompt and compressor work must not open `bench/scenarios/test/`.

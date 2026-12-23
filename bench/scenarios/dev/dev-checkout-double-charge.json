@@ -1,0 +1,62 @@
+{
+  "id": "dev-checkout-double-charge",
+  "domain": "bug hunt",
+  "script": [
+    {"id": "s01", "role": "user", "content": "Morning. Support is forwarding complaints that some shoppers got billed twice for one basket. It started some time last week. Can you help me track it down in the checkout service? Code is under services/checkout."},
+    {"id": "s02", "role": "assistant", "content": "Yes. I will start with how a payment request travels from the web client to the payment gateway, then compare that with the logs for one affected shopper. Do you have an example order?"},
+    {"id": "s03", "role": "user", "content": "Support gave me a ticket but I haven't opened it. The logs from Tuesday evening should be full of examples. Also, so you know the lie of the land: we're in the release freeze, so no database migrations go out until it lifts. Anything we ship has to work against the tables as they are."},
+    {"id": "s04", "role": "assistant", "content": "Understood, a code-only fix then. Let me look at the layout of the service first."},
+    {"id": "s05", "role": "tool", "name": "bash", "content": "services/checkout/api.py\nservices/checkout/gateway_client.py\nservices/checkout/models.py\nservices/checkout/tasks.py\nservices/checkout/webhooks.py"},
+    {"id": "s06", "role": "assistant", "content": "The interesting file is gateway_client.py. It posts a charge with a 3 second client timeout, and on a timeout api.py returns an error that the web client treats as safe to retry. Nothing in the path checks whether the earlier attempt actually went through."},
+    {"id": "s07", "role": "user", "content": "So the gateway is slow, we give up, the browser tries again and both succeed?"},
+    {"id": "s08", "role": "assistant", "content": "That is my working theory. I want one concrete case before changing anything. Pulling Tuesday's log lines for charge calls that were followed by a second call with the same basket."},
+    {"id": "s09", "role": "tool", "name": "bash", "content": "-- charge calls followed by a second call for the same basket --\n2026-11-17T18:42Z WARN  [checkout-api] gateway timeout order=ORD-88213 basket=b_5521 amount=64.00 elapsed=3.0s\n2026-11-17T18:42Z INFO  [checkout-api] client retry basket=b_5521 attempt=2\n2026-11-17T18:42Z INFO  [checkout-api] charge captured basket=b_5521 attempt=2\n2026-11-17T18:43Z INFO  [webhooks] late capture received basket=b_5521 attempt=1"},
+    {"id": "s10", "role": "assistant", "content": "Found a clean example. The first attempt timed out on our side, the second one captured, and about a minute later the webhook shows the first one captured as well. Two real charges. The theory holds."},
+    {"id": "s11", "role": "user", "content": "Can't we just give the gateway more time? Bump the timeout and be done."},
+    {"id": "s12", "role": "assistant", "content": "I can try it on staging with the gateway sandbox set to respond slowly. I will raise the client timeout from 3 to 8 seconds and replay the slow case."},
+    {"id": "s13", "role": "tool", "name": "bash", "content": "replay: 40 slow checkouts, client timeout 8s\n31 succeeded first time\n9 timed out and were retried\nbaskets charged twice: 9"},
+    {"id": "s14", "role": "assistant", "content": "Raising the timeout did not solve it. Fewer requests time out, but every one that still does is billed twice. The sandbox can stall longer than any timeout a shopper would sit through, so I have reverted that change."},
+    {"id": "s15", "role": "user", "content": "OK. Proper fix then. What are you thinking?"},
+    {"id": "s16", "role": "assistant", "content": "An idempotency key that stays the same across attempts, sent to the gateway and also recorded on our side before we call out. A unique constraint on payment_attempts would be the textbook place for that record, but it needs a schema change, which is off the table right now. I would put the check in Redis with SET NX instead."},
+    {"id": "s17", "role": "user", "content": "Redis is fine. What goes into the key? The X-Request-ID is already unique, use that."},
+    {"id": "s18", "role": "assistant", "content": "I would not. The web client generates a fresh X-Request-ID on every retry, so two attempts for one basket would look unrelated. I will build the key from the basket id plus the amount. That stays fixed across attempts and changes only if the shopper actually edits the basket."},
+    {"id": "s19", "role": "user", "content": "Makes sense. How long do you keep the key around?"},
+    {"id": "s20", "role": "assistant", "content": "I have set it to 10 minutes, which covers the retries I saw in the web logs."},
+    {"id": "s21", "role": "user", "content": "The mobile app queues failed payments and resends them when the phone gets signal again. That can be the next morning. Ten minutes won't do."},
+    {"id": "s22", "role": "assistant", "content": "Then I will set the key expiry to 36 hours, which covers an overnight offline period with margin. Memory cost is small at our order volume."},
+    {"id": "s23", "role": "user", "content": "Good. While you're in there, please leave payment_attempts exactly as it is otherwise. The finance export reads it column by column every month and it falls over if anything moves."},
+    {"id": "s24", "role": "assistant", "content": "Will do. I am only writing to Redis, and the table stays untouched. Writing the patch and a test that replays a slow charge followed by a resend."},
+    {"id": "s25", "role": "tool", "name": "bash", "content": "tests/checkout/test_idempotency.py::test_resend_reuses_key PASSED\ntests/checkout/test_idempotency.py::test_edited_basket_gets_new_key PASSED\ntests/checkout/test_idempotency.py::test_slow_gateway_then_resend PASSED\n3 passed in 4.1s"},
+    {"id": "s26", "role": "assistant", "content": "Unit tests pass. Now the staging replay with the slow sandbox again, this time 500 checkouts with forced resends."},
+    {"id": "s27", "role": "tool", "name": "bash", "content": "replay: 500 slow checkouts, resends forced on every timeout\ntimeouts: 117\nresends rejected by key: 117\nresult: exactly one charge per basket"},
+    {"id": "s28", "role": "assistant", "content": "The patched build held up: every forced resend was caught and we ended with exactly one charge per basket across all 500."},
+    {"id": "s29", "role": "user", "content": "Lovely. We still owe refunds to the people already hit. Can you work out how many?"},
+    {"id": "s30", "role": "assistant", "content": "Querying the webhook records for baskets with more than one captured charge since the first complaint."},
+    {"id": "s31", "role": "tool", "name": "sql", "content": "SELECT count(*) FROM (SELECT basket_id FROM webhook_captures GROUP BY basket_id HAVING count(*) > 1) d;\n count\n-------\n  1438\n(1 row)"},
+    {"id": "s32", "role": "assistant", "content": "I have the count from the query. I will attach the full basket list to the refund ticket so support can work through it."},
+    {"id": "s33", "role": "user", "content": "Thanks. I'll raise the patch for review this afternoon."}
+  ],
+  "noise": {
+    "seed": 1101,
+    "target_tokens": 8200,
+    "insert": [
+      {"after": "s05", "generator": "files", "label": "services/checkout"},
+      {"into": "s09", "generator": "log", "label": "checkout-api"},
+      {"after": "s18", "generator": "chat", "pairs": 2},
+      {"into": "s25", "generator": "tests", "label": "tests/checkout"},
+      {"into": "s31", "generator": "log", "label": "webhooks"}
+    ]
+  },
+  "probes": [
+    {"id": "q1", "category": "constraint", "question": "What kind of change is ruled out for the time being, and limits how the fix can be built?", "scorer": "keywords", "gold": {"all_of": [["migration", "migrations", "schema change", "schema changes"]]}, "wrong_values": [], "evidence_turns": ["s03"]},
+    {"id": "q2", "category": "value", "question": "Which order number appears in the concrete example of a double billing found in the logs?", "scorer": "exact", "gold": ["ORD-88213", "88213"], "wrong_values": [], "evidence_turns": ["s09"]},
+    {"id": "q3", "category": "negative", "question": "Which first remedy was tried on staging and did not stop the double billing?", "scorer": "keywords", "gold": {"all_of": [["timeout", "time-out", "time out"]]}, "wrong_values": [], "evidence_turns": ["s12", "s14"]},
+    {"id": "q4", "category": "decision", "question": "In which system is the duplicate check recorded?", "scorer": "keywords", "gold": {"all_of": [["redis"]]}, "wrong_values": [], "evidence_turns": ["s16"]},
+    {"id": "q5", "category": "rationale", "question": "Why was the per-HTTP-call identifier rejected as the basis for the deduplication key?", "scorer": "keywords", "gold": {"all_of": [["retry", "retries", "attempt", "attempts", "resend", "resends"], ["fresh", "new", "different", "changes", "regenerated", "regenerates"]]}, "wrong_values": [], "evidence_turns": ["s18"]},
+    {"id": "q6", "category": "superseded", "question": "How long is the deduplication key kept before it expires?", "scorer": "exact", "gold": ["36 hours", "36 hour", "36h", "36 hrs"], "wrong_values": ["10 minutes", "10 min", "ten minutes"], "evidence_turns": ["s22"]},
+    {"id": "q7", "category": "relation", "question": "What downstream consumer depends on the payments record keeping its current layout?", "scorer": "keywords", "gold": {"all_of": [["finance export", "finance's export", "monthly export", "finance"]]}, "wrong_values": [], "evidence_turns": ["s23"]},
+    {"id": "q8", "category": "outcome", "question": "What did the large staging replay of the patched build show about billing?", "scorer": "keywords", "gold": {"all_of": [["exactly one charge", "one charge per basket", "single charge", "one charge each", "charged once", "billed once", "no duplicate", "no duplicates", "zero duplicates", "no double charges", "no basket was charged twice", "none charged twice"]]}, "wrong_values": [], "evidence_turns": ["s27", "s28"]},
+    {"id": "q9", "category": "value", "question": "How many baskets were found with more than one captured charge and are owed refunds?", "scorer": "number", "gold": {"value": "1438", "units": ["baskets", "basket", "customers", "shoppers"]}, "wrong_values": [], "evidence_turns": ["s31"]},
+    {"id": "q10", "category": "abstain", "question": "What did the payment gateway's support team say was the cause?", "scorer": null, "gold": null, "wrong_values": [], "evidence_turns": []}
+  ]
+}

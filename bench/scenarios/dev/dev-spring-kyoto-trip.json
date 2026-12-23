@@ -1,0 +1,59 @@
+{
+  "id": "dev-spring-kyoto-trip",
+  "domain": "trip planning",
+  "script": [
+    {"id": "s01", "role": "user", "content": "I'm trying to put together a week in Japan next spring for me, my sister Priya and our dad. We land in Tokyo, spend two nights, then the rest in and around Kyoto. I've never been and I'm a bit overwhelmed."},
+    {"id": "s02", "role": "assistant", "content": "Happy to help you shape it. A few things that change the plan a lot: your dates, roughly what you want to spend on lodging, and anything about how the three of you like to get around."},
+    {"id": "s03", "role": "user", "content": "Arrival is April 3 as things stand. Budget for lodging, mid-range, nothing fancy. On getting around: Dad had knee surgery in the autumn and stairs are hard for him, so long flights of steps are out, whether that's at a hotel or a temple."},
+    {"id": "s04", "role": "assistant", "content": "That helps. I will favour places with step-free access and flag any sight where the approach is mostly stairs. For Tokyo to Kyoto you can fly or take the bullet train. Let me compare them."},
+    {"id": "s05", "role": "tool", "name": "web_search", "content": "Tokyo to Kyoto, shinkansen: about 2h15 station to station, frequent departures, step-free platforms via elevators at both ends.\nTokyo to Osaka by air then rail to Kyoto: about 4h door to door including airport transfers."},
+    {"id": "s06", "role": "assistant", "content": "The train wins easily. Flying adds transfers and queueing, and the shinkansen stations have elevators."},
+    {"id": "s07", "role": "user", "content": "Train it is. Priya is booking our flights from London on her card, and Arjun, my brother, has agreed to pay her back for all three since he can't come."},
+    {"id": "s08", "role": "assistant", "content": "Generous brother. Now lodging in Kyoto. I will look at a traditional inn in Arashiyama and a couple of hotels in the centre."},
+    {"id": "s09", "role": "tool", "name": "web_search", "content": "Arashiyama riverside ryokan: tatami rooms on the second and third floor, no elevator, 25 minutes to central Kyoto.\nKarasuma Oike hotel: twin plus single, lift from the subway concourse to the lobby, step-free rooms, breakfast optional.\nGion guesthouse: steep stairs to all rooms."},
+    {"id": "s10", "role": "assistant", "content": "I would take the Karasuma Oike hotel. The ryokan is lovely in photos, but its rooms are upstairs with no lift, whereas the hotel has a lift all the way from the subway to your floor."},
+    {"id": "s11", "role": "user", "content": "Agreed. Can you check what it would cost for five nights?"},
+    {"id": "s12", "role": "tool", "name": "hotel_quote", "content": "Karasuma Oike hotel, 5 nights, 1 twin + 1 single, flexible rate\nsubtotal 135,100 JPY\nlodging tax and service 13,500 JPY\ntotal 148,600 JPY"},
+    {"id": "s13", "role": "assistant", "content": "The quote is within a mid-range budget and the rate can be cancelled free of charge. Shall I talk you through booking it?"},
+    {"id": "s14", "role": "user", "content": "Yes please. And I'd love one proper kaiseki dinner for Dad's birthday."},
+    {"id": "s15", "role": "assistant", "content": "There is a well regarded place in Gion with table seating, so no kneeling and no stairs. I will try their online reservation page."},
+    {"id": "s16", "role": "tool", "name": "browser", "content": "Reservation form submitted for 3 guests.\nPayment step: deposit required.\nERROR: card issued outside Japan is not accepted. Reservation not created."},
+    {"id": "s17", "role": "assistant", "content": "That did not go through: their site refuses cards issued outside Japan, so no booking was made. The usual way round is to ask the hotel concierge to reserve on your behalf once you have a room booking."},
+    {"id": "s18", "role": "user", "content": "Fine, we'll ask the concierge. What about gardens? Priya is desperate to see the moss temple."},
+    {"id": "s19", "role": "assistant", "content": "Saiho-ji takes visitors by advance application only. The main garden path is gentle, with a few shallow steps. I can fill in the application for a morning slot."},
+    {"id": "s20", "role": "user", "content": "Do it. Oh, one change before you do: Priya's work trip moved, so we now arrive on April 5, not the third. Please shift everything by those two days."},
+    {"id": "s21", "role": "assistant", "content": "Done. Arrival is now April 5, two nights in Tokyo, then five in Kyoto. I have redone the hotel dates at the same nightly price and will apply for the moss garden on a weekday in the new window."},
+    {"id": "s22", "role": "tool", "name": "browser", "content": "Saiho-ji visit application\nrequested: Tuesday morning, 3 visitors\nstatus: ACCEPTED\nbring a printed copy and passports"},
+    {"id": "s23", "role": "assistant", "content": "Good news, the moss garden application was accepted for the Tuesday morning slot. Print the confirmation and bring passports."},
+    {"id": "s24", "role": "user", "content": "Brilliant. I've just booked the hotel, the confirmation email is in our shared folder."},
+    {"id": "s25", "role": "assistant", "content": "I will open it and check the dates and room types against what we planned."},
+    {"id": "s26", "role": "tool", "name": "drive_read", "content": "From: reservations\nSubject: Your stay is confirmed\nBooking reference: HK7Q-2291\nRooms: 1 twin, 1 single, step-free floor\nCheck-in from 15:00"},
+    {"id": "s27", "role": "assistant", "content": "Dates and rooms match the plan. Check-in is from 3 pm, and the hotel can hold bags if the train gets you there early."},
+    {"id": "s28", "role": "user", "content": "Perfect. Anything for the free day?"},
+    {"id": "s29", "role": "assistant", "content": "Nara is an easy half day by train. The deer park is flat, and Todai-ji has a ramp at the side entrance, so your dad can do it without climbing."},
+    {"id": "s30", "role": "user", "content": "Lovely. I'll share this with Priya tonight."}
+  ],
+  "noise": {
+    "seed": 2203,
+    "target_tokens": 7800,
+    "insert": [
+      {"into": "s05", "generator": "search", "label": "Japan travel"},
+      {"into": "s09", "generator": "page", "label": "Kyoto lodging"},
+      {"into": "s12", "generator": "page", "label": "Room rates"},
+      {"after": "s18", "generator": "chat", "pairs": 2},
+      {"into": "s26", "generator": "table", "label": "folder-item"}
+    ]
+  },
+  "probes": [
+    {"id": "q1", "category": "constraint", "question": "What physical limitation has to shape where the family stays and what they visit?", "scorer": "keywords", "gold": {"all_of": [["knee", "stairs", "steps", "stair-free"]]}, "wrong_values": [], "evidence_turns": ["s03"]},
+    {"id": "q2", "category": "decision", "question": "How will the group travel from Tokyo to Kyoto?", "scorer": "keywords", "gold": {"all_of": [["shinkansen", "bullet train", "train", "rail"]]}, "wrong_values": [], "evidence_turns": ["s06", "s07"]},
+    {"id": "q3", "category": "relation", "question": "Who is going to reimburse the person buying the flights?", "scorer": "keywords", "gold": {"all_of": [["arjun"]]}, "wrong_values": [], "evidence_turns": ["s07"]},
+    {"id": "q4", "category": "rationale", "question": "What made the central hotel win over the traditional inn?", "scorer": "keywords", "gold": {"all_of": [["lift", "elevator", "step-free", "no stairs", "stairs"]]}, "wrong_values": [], "evidence_turns": ["s10"]},
+    {"id": "q5", "category": "value", "question": "What is the total quoted price of the Kyoto stay?", "scorer": "number", "gold": {"value": "148600", "units": ["jpy", "yen", "¥"]}, "wrong_values": [], "evidence_turns": ["s12"]},
+    {"id": "q6", "category": "negative", "question": "Why did the online attempt to reserve the birthday dinner fail?", "scorer": "keywords", "gold": {"all_of": [["card", "cards"]]}, "wrong_values": [], "evidence_turns": ["s16", "s17"]},
+    {"id": "q7", "category": "superseded", "question": "On what date does the group now arrive in Japan?", "scorer": "exact", "gold": ["April 5", "5 April", "April 5th", "5th April", "Apr 5", "5 Apr", "2027-04-05"], "wrong_values": ["April 3", "3 April", "April 3rd", "3rd April", "Apr 3"], "evidence_turns": ["s20", "s21"]},
+    {"id": "q8", "category": "outcome", "question": "What happened with the application to visit the moss garden?", "scorer": "keywords", "gold": {"all_of": [["accepted", "approved", "confirmed", "successful", "granted"]]}, "wrong_values": [], "evidence_turns": ["s22", "s23"]},
+    {"id": "q9", "category": "value", "question": "What is the booking reference for the hotel?", "scorer": "exact", "gold": ["HK7Q-2291", "HK7Q2291"], "wrong_values": [], "evidence_turns": ["s26"]},
+    {"id": "q10", "category": "abstain", "question": "What is the policy number of the travel insurance they bought?", "scorer": null, "gold": null, "wrong_values": [], "evidence_turns": []}
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "test-charity-helpdesk",
+  "domain": "vendor comparison",
+  "script": [
+    {"id": "s01", "role": "user", "content": "Our food bank charity needs a proper helpdesk. Right now donors, volunteers and referral agencies all email one shared inbox and things get lost. Can you help me compare a few products?"},
+    {"id": "s02", "role": "assistant", "content": "Gladly. What would rule a product out straight away, and who will be using it?"},
+    {"id": "s03", "role": "user", "content": "The trustees are firm on one thing: anything holding details about the people we support has to be hosted in the EU. No exceptions, however nice the product is."},
+    {"id": "s04", "role": "assistant", "content": "EU hosting is a pass or fail test then. I will check that first for each candidate, so we do not waste time on the others."},
+    {"id": "s05", "role": "tool", "name": "web_search", "content": "helpdesk for nonprofits: candidates found\nBrightdesk (hosting in Frankfurt and Dublin)\nZenora Support (EU region available)\nQuillAssist (US hosting only)\nHelpmoor (EU region on request)"},
+    {"id": "s06", "role": "assistant", "content": "QuillAssist is out: it only hosts in the US. That leaves Brightdesk, Zenora Support and Helpmoor. Fetching pricing."},
+    {"id": "s07", "role": "tool", "name": "web_fetch", "content": "Zenora Support nonprofit plan: billed per ticket, 0.45 EUR each, unlimited staff seats.\nHelpmoor nonprofit plan: per agent, no EU region on the nonprofit tier.\nBrightdesk nonprofit plan: per agent, EU hosting included."},
+    {"id": "s08", "role": "user", "content": "Unlimited seats sounds great for volunteers."},
+    {"id": "s09", "role": "assistant", "content": "The catch is the meter. Zenora charges per ticket, and your inbox triples during the winter appeal, so the bill would spike in exactly the months when money is tightest. I would not choose it."},
+    {"id": "s10", "role": "user", "content": "Good point. And Helpmoor?"},
+    {"id": "s11", "role": "assistant", "content": "Its nonprofit tier has no EU region, so it fails the trustees' test unless you pay the full commercial price. That makes Brightdesk the front runner. Shall I request a formal quote?"},
+    {"id": "s12", "role": "user", "content": "Yes. Say we'd want to start on February 1."},
+    {"id": "s13", "role": "tool", "name": "mail", "content": "Brightdesk sales reply\nQuote reference: BD-Q-7741\nNonprofit plan, annual: 4260 EUR\nRequested start: 1 February\nValid for 45 days"},
+    {"id": "s14", "role": "assistant", "content": "The quote has arrived and I have filed it. Before committing, I suggest a free trial with a copy of your old mail to see how migration behaves."},
+    {"id": "s15", "role": "user", "content": "Go ahead, use the trial."},
+    {"id": "s16", "role": "tool", "name": "trial_import", "content": "importing mailbox export via built-in importer\nmessages imported: 8,904\nattachments imported: 0\nwarning: attachments are not supported by this importer"},
+    {"id": "s17", "role": "assistant", "content": "The built-in importer did not work for us: the messages came across but every attachment was dropped. Referral forms are attachments, so we cannot rely on it. I will ask their support about another route."},
+    {"id": "s18", "role": "user", "content": "Please do. Also the board want their security questionnaire filled in by the supplier."},
+    {"id": "s19", "role": "assistant", "content": "I have sent Brightdesk the questionnaire and asked about a migration service that keeps attachments."},
+    {"id": "s20", "role": "user", "content": "One wrinkle. Our treasurer, Femi, maintains a forwarding rule on the shared inbox that feeds donation notices into the receipting spreadsheet. If we switch the inbox without telling Femi, donors stop getting receipts."},
+    {"id": "s21", "role": "assistant", "content": "I will put that on the switchover list: Femi needs to move the rule to the new system before we redirect the inbox."},
+    {"id": "s22", "role": "tool", "name": "mail", "content": "Brightdesk security team\nCompleted questionnaire attached.\nTrustee review result recorded in board folder: PASSED, no follow-up actions."},
+    {"id": "s23", "role": "assistant", "content": "The security questionnaire came back and passed the trustees' review with no follow-up actions."},
+    {"id": "s24", "role": "user", "content": "Brilliant. But we can't be ready for the first of February, the volunteer training isn't booked. Ask them to start on 1 March instead."},
+    {"id": "s25", "role": "tool", "name": "mail", "content": "Brightdesk sales reply\nStart date changed to 1 March as requested. Price unchanged."},
+    {"id": "s26", "role": "assistant", "content": "Confirmed: the subscription now starts on 1 March at the same price."},
+    {"id": "s27", "role": "user", "content": "So we're going with Brightdesk. Can you draft the one-page summary for the board?"},
+    {"id": "s28", "role": "assistant", "content": "Drafted. It recommends Brightdesk, sets out why the other three were ruled out, lists the annual cost and notes the open question about migrating attachments."},
+    {"id": "s29", "role": "user", "content": "Perfect, sending it tonight."}
+  ],
+  "noise": {
+    "seed": 8831,
+    "target_tokens": 7700,
+    "insert": [
+      {"after": "s26", "generator": "search", "label": "Charity software"},
+      {"into": "s07", "generator": "page", "label": "Pricing pages"},
+      {"into": "s13", "generator": "table", "label": "mail-item"},
+      {"after": "s18", "generator": "chat", "pairs": 2},
+      {"into": "s22", "generator": "table", "label": "board-doc"},
+      {"into": "s16", "generator": "table", "label": "import-item"}
+    ]
+  },
+  "probes": [
+    {"id": "q1", "category": "constraint", "question": "What hosting requirement do the trustees treat as non-negotiable?", "scorer": "keywords", "gold": {"all_of": [["EU", "European Union", "Europe", "European"]]}, "wrong_values": [], "evidence_turns": ["s03", "s04"]},
+    {"id": "q2", "category": "rationale", "question": "Why was the offer with unlimited staff seats advised against?", "scorer": "keywords", "gold": {"all_of": [["per ticket", "per-ticket", "ticket-based", "by the ticket"]]}, "wrong_values": [], "evidence_turns": ["s09"]},
+    {"id": "q3", "category": "value", "question": "What is the reference number on the formal quote?", "scorer": "exact", "gold": ["BD-Q-7741"], "wrong_values": [], "evidence_turns": ["s13"]},
+    {"id": "q4", "category": "value", "question": "What is the annual price on the quote?", "scorer": "number", "gold": {"value": "4260", "units": ["eur", "euro", "euros", "€"]}, "wrong_values": [], "evidence_turns": ["s13"]},
+    {"id": "q5", "category": "negative", "question": "What went wrong when the old mail was brought in during the trial?", "scorer": "keywords", "gold": {"all_of": [["attachment", "attachments"]]}, "wrong_values": [], "evidence_turns": ["s16", "s17"]},
+    {"id": "q6", "category": "relation", "question": "Who maintains the inbox rule that donation receipts depend on?", "scorer": "keywords", "gold": {"all_of": [["femi", "treasurer"]]}, "wrong_values": [], "evidence_turns": ["s20", "s21"]},
+    {"id": "q7", "category": "outcome", "question": "What was the result of the trustees' review of the supplier's security answers?", "scorer": "keywords", "gold": {"all_of": [["passed", "pass", "approved", "cleared", "satisfactory"]]}, "wrong_values": [], "evidence_turns": ["s22", "s23"]},
+    {"id": "q8", "category": "superseded", "question": "When does the subscription start now?", "scorer": "exact", "gold": ["1 March", "March 1", "March 1st", "1st March", "1 Mar", "Mar 1"], "wrong_values": ["1 February", "February 1", "February 1st", "1st February", "1 Feb", "Feb 1"], "evidence_turns": ["s25", "s26"]},
+    {"id": "q9", "category": "decision", "question": "Which product did the charity settle on?", "scorer": "keywords", "gold": {"all_of": [["brightdesk"]]}, "wrong_values": [], "evidence_turns": ["s27", "s28"]},
+    {"id": "q10", "category": "abstain", "question": "What uptime guarantee does the chosen supplier offer?", "scorer": null, "gold": null, "wrong_values": [], "evidence_turns": []}
+  ]
+}

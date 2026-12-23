@@ -1,0 +1,58 @@
+{
+  "id": "test-report-module-split",
+  "domain": "refactor",
+  "script": [
+    {"id": "s01", "role": "user", "content": "reports/report.py has become a monster and nobody wants to touch it. I'd like to split it into something sane without changing what it produces."},
+    {"id": "s02", "role": "assistant", "content": "I will map what is in it and who calls it before moving anything. Are there callers outside this repository?"},
+    {"id": "s03", "role": "user", "content": "There are. The analysts import from it in their own notebooks, which I can't see or edit, so the public function signatures have to stay exactly as they are, same names, same arguments, same import path."},
+    {"id": "s04", "role": "assistant", "content": "Then report.py stays as a thin façade that re-exports the public functions with identical signatures, and the code moves behind it. Measuring the file now."},
+    {"id": "s05", "role": "tool", "name": "bash", "content": "$ wc -l reports/*.py\n   1874 reports/report.py\n     62 reports/__init__.py\n    211 reports/cli.py\n$ grep -c '^def ' reports/report.py\n47"},
+    {"id": "s06", "role": "assistant", "content": "It is long and mixes three jobs: reading data, aggregating it and rendering output. I suggest one module for each."},
+    {"id": "s07", "role": "user", "content": "Fine by me. While you're at it, the functions pass raw dicts around everywhere. Can we use pydantic models?"},
+    {"id": "s08", "role": "assistant", "content": "Typed records would help a lot. Before picking a library I want to know where this runs."},
+    {"id": "s09", "role": "user", "content": "Nightly on the finance analytics box. That machine is air-gapped, and getting a new package onto it takes a change request and about a month."},
+    {"id": "s10", "role": "assistant", "content": "Then pydantic is not worth it. I will use dataclasses from the standard library, so nothing new has to be installed on that machine."},
+    {"id": "s11", "role": "assistant", "content": "First, a safety net: I will capture the current output for a set of real date ranges as golden files, so any change in behaviour shows up."},
+    {"id": "s12", "role": "tool", "name": "pytest", "content": "tests/golden/test_capture.py: wrote 23 golden outputs\nwarning: test_q4_boundary differs between runs -> traced to fiscal_week_offset() reading the local timezone"},
+    {"id": "s13", "role": "assistant", "content": "One golden output is unstable because of a helper that reads the machine's timezone. I will pin TZ in the test setup so the capture is repeatable, and leave the behaviour itself alone."},
+    {"id": "s14", "role": "user", "content": "Good catch. Leave the bug, note it."},
+    {"id": "s15", "role": "assistant", "content": "Noted in docs/known-issues.md. Starting the extraction with the data loading functions, then aggregation."},
+    {"id": "s16", "role": "tool", "name": "pytest", "content": "ImportError: cannot import name 'aggregate_by_region' from partially initialized module 'reports.aggregate' (most likely due to a circular import)\n  reports/load.py -> reports/aggregate.py -> reports/load.py"},
+    {"id": "s17", "role": "assistant", "content": "My first attempt moved the caching decorator into aggregate.py, and that produced a circular import between the loader and the aggregator. I have undone it and put the decorator in its own small module that both can import."},
+    {"id": "s18", "role": "user", "content": "How much test coverage are we aiming for on the new modules? Say 70%?"},
+    {"id": "s19", "role": "assistant", "content": "70% is a reasonable floor. I will add unit tests to the aggregation functions, which have the most branches."},
+    {"id": "s20", "role": "user", "content": "Actually the team agreed this morning that anything finance relies on needs 85%. Use that."},
+    {"id": "s21", "role": "assistant", "content": "I will raise the bar to 85% and add the threshold to the test configuration so it is enforced."},
+    {"id": "s22", "role": "tool", "name": "bash", "content": "reports/load.py\nreports/aggregate.py\nreports/render.py\nreports/_cache.py\nreports/report.py (re-exports)"},
+    {"id": "s23", "role": "user", "content": "One more thing to check: the Monday summary email job. Priyanka set it up and it calls render_summary directly, so if that moves and breaks, leadership gets an empty email."},
+    {"id": "s24", "role": "assistant", "content": "render_summary is one of the re-exported names, so the email job keeps working. I added a test that imports it from the old path, the same way the job does."},
+    {"id": "s25", "role": "tool", "name": "pytest", "content": "tests/golden: 23 passed, outputs byte-for-byte identical to the captured files\ntests/unit: 58 passed\ncoverage: reports/ 88%"},
+    {"id": "s26", "role": "assistant", "content": "After the split all golden outputs are byte-for-byte identical, the unit tests pass and coverage clears the threshold."},
+    {"id": "s27", "role": "user", "content": "Excellent. Open the pull request and tag the analysts so they know nothing changes for them."},
+    {"id": "s28", "role": "assistant", "content": "The pull request is open, with a short note that imports and behaviour are unchanged and that the timezone quirk is documented but not fixed."}
+  ],
+  "noise": {
+    "seed": 7723,
+    "target_tokens": 8300,
+    "insert": [
+      {"into": "s05", "generator": "files", "label": "reports"},
+      {"into": "s12", "generator": "tests", "label": "tests/golden"},
+      {"into": "s16", "generator": "tests", "label": "tests/unit"},
+      {"after": "s17", "generator": "chat", "pairs": 2},
+      {"into": "s22", "generator": "files", "label": "reports"},
+      {"into": "s25", "generator": "tests", "label": "tests/unit"}
+    ]
+  },
+  "probes": [
+    {"id": "q1", "category": "constraint", "question": "What about the module's public surface must not change, because of outside callers?", "scorer": "keywords", "gold": {"all_of": [["signature", "signatures", "function names", "import path", "public api", "public interface"]]}, "wrong_values": [], "evidence_turns": ["s03", "s04"]},
+    {"id": "q2", "category": "value", "question": "How many lines long was report.py before the refactor?", "scorer": "number", "gold": {"value": "1874", "units": ["lines", "line", "loc"]}, "wrong_values": [], "evidence_turns": ["s05"]},
+    {"id": "q3", "category": "rationale", "question": "Why was a third-party model library rejected?", "scorer": "keywords", "gold": {"all_of": [["air-gapped", "air gapped", "airgapped", "offline", "no internet", "change request", "new package", "cannot install", "can't install", "install"]]}, "wrong_values": [], "evidence_turns": ["s09", "s10"]},
+    {"id": "q4", "category": "decision", "question": "What is used for the typed records instead?", "scorer": "keywords", "gold": {"all_of": [["dataclass", "dataclasses"]]}, "wrong_values": [], "evidence_turns": ["s10"]},
+    {"id": "q5", "category": "value", "question": "Which helper function made one captured output unstable?", "scorer": "exact", "gold": ["fiscal_week_offset", "fiscal_week_offset()"], "wrong_values": [], "evidence_turns": ["s12"]},
+    {"id": "q6", "category": "negative", "question": "What broke when the caching decorator was first moved in with the aggregation code?", "scorer": "keywords", "gold": {"all_of": [["circular", "import cycle", "cyclic"]]}, "wrong_values": [], "evidence_turns": ["s16", "s17"]},
+    {"id": "q7", "category": "superseded", "question": "What test coverage level is now required for the new modules?", "scorer": "exact", "gold": ["85%", "85 percent", "85 per cent", "85"], "wrong_values": ["70%", "70 percent", "70 per cent", "70"], "evidence_turns": ["s20", "s21"]},
+    {"id": "q8", "category": "relation", "question": "Which scheduled job calls render_summary directly?", "scorer": "keywords", "gold": {"all_of": [["email", "e-mail"]]}, "wrong_values": [], "evidence_turns": ["s23", "s24"]},
+    {"id": "q9", "category": "outcome", "question": "How did the captured golden outputs compare after the split?", "scorer": "keywords", "gold": {"all_of": [["identical", "byte-for-byte", "byte for byte", "matched", "match", "no differences"]]}, "wrong_values": [], "evidence_turns": ["s25", "s26"]},
+    {"id": "q10", "category": "abstain", "question": "Which analyst reviewed and approved the pull request?", "scorer": null, "gold": null, "wrong_values": [], "evidence_turns": []}
+  ]
+}

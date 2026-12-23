@@ -25,5 +25,9 @@ class CallBudgetExceeded(CtxError):
     """The next model call would go over the `--max-calls` cap."""
 
 
+class DatasetError(CtxError):
+    """Benchmark data is missing, invalid or changed."""
+
+
 class PathError(CtxError):
     """A memory path was rejected."""
