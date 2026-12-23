@@ -23,3 +23,33 @@ Deviations and choices the plan did not fix:
 - Make targets run `uv run --frozen --offline`, so `make setup` must run first.
 - The coordinator asked this worker to push, which section 5.1 normally leaves to the
   coordinator.
+
+## P01: Model providers and call budget (2026-12-24)
+
+Acceptance:
+- `make check`: ruff clean, 17 files formatted, mypy clean on 11 source files,
+  `84 passed, 1 deselected`.
+- `uv run ctxlayer doctor --live --max-calls 4`, exit 0, CLI 2.1.357:
+  `text call: ok (claude-haiku-5-5, 681 in / 4 out tokens, 0.7 s)`,
+  `schema call: ok (claude-haiku-5-5, 1138 in / 52 out tokens, 0.9 s)`, `calls used: 2 of 4`.
+- `tests/live/test_claude_code_live.py` was collected but not run: this worker's limit of 4 live
+  calls was for the `doctor` check only.
+
+Deviations and choices the plan did not fix:
+- Besides the two API key variables, the child process also loses the Bedrock, Vertex and Foundry
+  switches and the parent Claude Code session variables (`STRIPPED_ENV` in `claude_code.py`).
+- A timeout and a missing `structured_output` count as "other failures", so they get one retry.
+- `ModelResponse` has a `provider` field (kept in cassettes, so fake output stays marked).
+- A provider that retries by itself exposes `on_retry`; `CallBudget` uses it to count retries.
+- `CallBudget` refuses to wrap a `ReplayProvider`.
+- `doctor` takes `--model` and refuses a cap below 2 before calling.
+- Quota errors are recognised by status 429 or message text. This was tested with a stub only,
+  not against a real limit reply.
+
+Notes for later phases:
+- Wrap order: `ReplayProvider(dir, inner=CallBudget(ClaudeCodeProvider(), n))`.
+- An identical request replays the same cassette, so a retry (P07 judge) must change the prompt.
+- P04: `--provider fake --max-calls 0` must work, so do not put `CallBudget` around the fake.
+- P11: turn off SDK retries or call `on_retry` before each one.
+- P02: add the `bench lint|stats|freeze` commands to `cli.py` (its file list omits `cli.py`).
+- `input_tokens` includes Claude Code's own overhead (681 tokens for a one-line prompt).
