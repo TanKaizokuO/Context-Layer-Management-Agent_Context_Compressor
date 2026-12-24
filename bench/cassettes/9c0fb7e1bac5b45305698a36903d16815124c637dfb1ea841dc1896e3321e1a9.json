@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "",
+     "found": false,
+     "id": "q1"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q2"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q3"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q4"
+    },
+    {
+     "answer": "Random-effects model (REML)",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q6"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q7"
+    },
+    {
+     "answer": "Hedges g = 0.31, 95% CI [0.19, 0.43]",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":false,\"answer\":\"\"},{\"id\":\"q2\",\"found\":false,\"answer\":\"\"},{\"id\":\"q3\",\"found\":false,\"answer\":\"\"},{\"id\":\"q4\",\"found\":false,\"answer\":\"\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"Random-effects model (REML)\"},{\"id\":\"q6\",\"found\":false,\"answer\":\"\"},{\"id\":\"q7\",\"found\":false,\"answer\":\"\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"Hedges g = 0.31, 95% CI [0.19, 0.43]\"},{\"id\":\"q9\",\"found\":false,\"answer\":\"\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0008953699999999999,
+   "input_tokens": 4175,
+   "latency_s": 2.232,
+   "output_tokens": 386
+  }
+ },
+ "tag": "answer:test-napping-review:truncate_recent@0.25"
+}

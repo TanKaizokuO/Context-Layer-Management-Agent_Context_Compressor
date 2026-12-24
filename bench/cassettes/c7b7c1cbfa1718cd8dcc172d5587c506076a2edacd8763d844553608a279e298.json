@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "",
+     "found": false,
+     "id": "q1"
+    },
+    {
+     "answer": "Cursor pagination, ordered by start time and id",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "Offset pages: an insert between requests shifts rows, so a client can see one booking twice and miss another",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "250",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q5"
+    },
+    {
+     "answer": "409 Conflict",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q7"
+    },
+    {
+     "answer": "The worker",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "He signed off on the draft and only asked for a timezone field on rooms",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":false,\"answer\":\"\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"Cursor pagination, ordered by start time and id\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"Offset pages: an insert between requests shifts rows, so a client can see one booking twice and miss another\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"250\"},{\"id\":\"q5\",\"found\":false,\"answer\":\"\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"409 Conflict\"},{\"id\":\"q7\",\"found\":false,\"answer\":\"\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"The worker\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"He signed off on the draft and only asked for a timezone field on rooms\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0016020700000000001,
+   "input_tokens": 5366,
+   "latency_s": 5.714,
+   "output_tokens": 1323
+  }
+ },
+ "tag": "answer:test-room-booking-api:random_turns@0.25"
+}

@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "Anything holding details about the people they support must be hosted in the EU, with no exceptions.",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "Zenora bills per ticket (0.45 EUR each), and the inbox triples during the winter appeal, so the bill would spike when money is tightest.",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "BD-Q-7741",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "4260 EUR (nonprofit plan, annual)",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "The built-in importer brought across all 8,904 messages but dropped every attachment (0 imported), so referral forms were lost.",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "Femi, the treasurer.",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "PASSED, with no follow-up actions.",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "1 March (moved from 1 February), at the same price.",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "Brightdesk",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"Anything holding details about the people they support must be hosted in the EU, with no exceptions.\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"Zenora bills per ticket (0.45 EUR each), and the inbox triples during the winter appeal, so the bill would spike when money is tightest.\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"BD-Q-7741\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"4260 EUR (nonprofit plan, annual)\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"The built-in importer brought across all 8,904 messages but dropped every attachment (0 imported), so referral forms were lost.\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"Femi, the treasurer.\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"PASSED, with no follow-up actions.\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"1 March (moved from 1 February), at the same price.\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"Brightdesk\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0034891700000000006,
+   "input_tokens": 16384,
+   "latency_s": 3.474,
+   "output_tokens": 690
+  }
+ },
+ "tag": "answer:test-charity-helpdesk:full"
+}

@@ -45,13 +45,60 @@ corruption.
 
 ### The published run
 
-<!-- result: run-facts -->
+| | Synthetic | LongMemEval subset |
+|---|---|---|
+| Run id | `test-claude-code-658dfc18` | `longmemeval-claude-code-0776cb6b` |
+| Date (UTC) | 2026-12-24, 08:45:07 to 08:53:20 | 2026-12-24, 08:53:20 to 09:02:10 |
+| Commit | `903b6b40e161aa347503414a660b6b14a88db593` | the same, `-dirty` |
+| Claude Code CLI | 2.1.358 | 2.1.358 |
+| Answers and compression | `claude-haiku-5-5` | `claude-haiku-5-5` |
+| Judge | none | `claude-sonnet-5-6` |
+| Calls | 8 before the stop, 53 after the resume (expected 70) | 87 (expected 87) |
+
+The operator stopped the synthetic run after 8 calls and then resumed it. The LongMemEval run
+started from a dirty tree: only docs were changed and result files added.
+
+The expected count includes a compressor's call once per budget. An identical request reuses the
+recorded reply, so fewer calls can be made than expected.
 
 ## Synthetic transcripts
 
-<!-- result: synthetic-table -->
+43 of the 50 questions are eligible (0.86).
 
-<!-- result: synthetic-reading -->
+| Condition | Fact recall (95% Wilson) | Minus truncate_recent (95% bootstrap) | Corruption | False memory | Raw accuracy | Size / source | Over budget |
+|---|---|---|---|---|---|---|---|
+| full | 1.00 [0.92, 1.00] | - | 0.00 | 0.00 | 0.96 | 1.00 | 0 |
+| none | 0.00 [0.00, 0.08] | - | 0.00 | 0.00 | 0.10 | 0.00 | 0 |
+| truncate_recent@0.25 | 0.23 [0.13, 0.38] | - | 0.02 | 0.00 | 0.32 | 0.25 | 0 |
+| truncate_recent@0.1 | 0.09 [0.04, 0.22] | - | 0.00 | 0.00 | 0.20 | 0.10 | 0 |
+| random_turns@0.25 | 0.70 [0.55, 0.81] | +0.47 [+0.34, +0.57] | 0.07 | 0.00 | 0.72 | 0.23 | 0 |
+| random_turns@0.1 | 0.79 [0.65, 0.89] | +0.70 [+0.60, +0.77] | 0.00 | 0.00 | 0.80 | 0.08 | 0 |
+| summary@0.25 | 0.95 [0.85, 0.99] | +0.72 [+0.68, +0.76] | 0.05 | 0.00 | 0.94 | 0.11 | 0 |
+| summary@0.1 | 1.00 [0.92, 1.00] | +0.91 [+0.88, +0.95] | 0.00 | 0.00 | 0.98 | 0.07 | 0 |
+| ledger@0.25 | 0.84 [0.70, 0.92] | +0.60 [+0.45, +0.73] | 0.05 | 0.00 | 0.84 | 0.07 | 0 |
+| ledger@0.1 | 0.84 [0.70, 0.92] | +0.74 [+0.64, +0.85] | 0.05 | 0.00 | 0.84 | 0.07 | 0 |
+
+The full report is
+[bench/results/tier1/synthetic/report.md](../bench/results/tier1/synthetic/report.md).
+
+- **The one-call `summary` beat our `ledger`:** 0.95 against 0.84 at a budget of 0.25, and 1.00
+  against 0.84 at 0.10. On the development set the ledger had been ahead (0.96 against 0.92), so
+  that lead did not hold. The report gives no interval for `summary` minus `ledger`, so we do not
+  claim that the difference is significant.
+- `summary`, `ledger` and `random_turns` scored above `truncate_recent` at both budgets, and none of
+  those intervals includes 0.
+- `ledger@0.25` and `ledger@0.1` are the same packets, because the ledger fitted under the smaller
+  budget.
+- `summary@0.1` scoring above `summary@0.25` is within noise.
+
+**`random_turns` scored high (0.70 and 0.79).** This limits what the synthetic set shows. Each test
+transcript has exactly 5 turns over 100 tokens (generated tool output), and they hold 92% to 94% of
+the tokens. At 0.10 the baseline dropped all 5 and kept every short conversation turn in all 5
+transcripts. At 0.25 it kept one large turn, and in 3 of 5 transcripts it lost short ones. So the
+synthetic set mainly measures leaving out bulky tool output. It does not show how the compressors do
+when the conversation itself is long. The weak category of `random_turns` is `value` (0.30 and
+0.20), whose facts sit inside tool output. LongMemEval has long conversations, but only 12
+questions.
 
 ### What was lost, by category
 
@@ -59,26 +106,95 @@ corruption.
 category has at most 5 eligible facts (`value`: 10), so one fact moves a cell by 0.10 to 0.20 or
 more.
 
-<!-- result: synthetic-categories -->
+| Category | full | none | truncate_recent@0.25 | truncate_recent@0.1 | random_turns@0.25 | random_turns@0.1 | summary@0.25 | summary@0.1 | ledger@0.25 | ledger@0.1 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| constraint | 1.00 | 0.00 | 0.00 | 0.00 | 0.80 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| decision | 1.00 | 0.00 | 0.60 | 0.20 | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.80 |
+| negative | 1.00 | 0.00 | 0.00 | 0.00 | 0.60 | 1.00 | 1.00 | 1.00 | 0.80 | 0.80 |
+| outcome | 1.00 | 0.00 | 1.00 | 0.75 | 1.00 | 1.00 | 1.00 | 1.00 | 0.75 | 0.75 |
+| rationale | 1.00 | 0.00 | 0.00 | 0.00 | 0.80 | 0.80 | 1.00 | 1.00 | 0.60 | 0.60 |
+| relation | 1.00 | 0.00 | 0.40 | 0.00 | 0.80 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| superseded | 1.00 | 0.00 | 0.00 | 0.00 | 0.75 | 1.00 | 0.75 | 1.00 | 0.75 | 0.75 |
+| value | 1.00 | 0.00 | 0.10 | 0.00 | 0.30 | 0.20 | 0.90 | 1.00 | 0.90 | 0.90 |
 
 ### Corruption and false memories
 
 A corrupted fact is worse than a lost one: the reader has no sign that anything is missing. A false
 memory is an answer to a question whose answer was never stated.
 
-<!-- result: corruption -->
+No condition had a false memory on the synthetic set. The corruption rates are in the tables. These
+are the corrupted eligible answers of `summary` and `ledger` on the synthetic set:
+
+| Condition | Transcript, question | Outcome | Answer |
+|---|---|---|---|
+| `summary@0.25` | `test-napping-review` q6 | `stale` | "January 16 (supersedes January 9)" |
+| `summary@0.25` | `test-thumbnail-backlog` q3 | `wrong` | "231904 (11-10 snapshot, from the older log block)" |
+| `ledger@0.25`, `ledger@0.1` | `test-napping-review` q6 | `stale` | "January 16 (moved from January 9)." |
+| `ledger@0.25`, `ledger@0.1` | `test-report-module-split` q5 | `wrong` | "fiscal_week_offset(), which reads the local timezone, made the golden test test_q4_boundary differ between runs." |
+
+Not all of these are wrong values. Both q6 answers give the current date, but the scoring rules mark
+any answer that names the replaced one. The q5 answer names the right function in a sentence longer
+than the 12 tokens that an `exact` answer may have. The `summary` answer to q3 is a real outdated
+reading. The scores follow the fixed rules and were not adjusted.
+
+On LongMemEval, `summary` and `ledger` each had corruption 0.10. Both answered `gpt4_7fce9456`
+wrongly. The set has no questions without an answer, so false memory is not measured.
 
 ### One lost fact
 
-<!-- result: lost-fact-example -->
+`test-thumbnail-backlog`, question q4, category `negative` (the ledger has no kind for it).
+
+| | |
+|---|---|
+| Question | "Which first mitigation was tried and had no effect on the queue?" |
+| Gold answer | A rollback ("rollback", "rolled back", "reverted" and similar are accepted) |
+| `full` | "Rolling back image-resizer 2.41.0 to 2.40.3" |
+| `summary@0.25` | "Rolling back image-resizer to 2.40.3" |
+| `ledger@0.25`, `ledger@0.1` | Not found |
+
+The ledger packet was 651 tokens, under its target of 3139 at 0.25. The rows do not say whether the
+model never proposed the fact or a check dropped it.
 
 ## LongMemEval subset
 
-<!-- result: longmemeval-table -->
+10 of the 12 questions are eligible (0.83).
 
-<!-- result: longmemeval-judge-labels -->
+| Condition | Fact recall (95% Wilson) | Minus truncate_recent (95% bootstrap) | Corruption | False memory | Raw accuracy | Size / source | Over budget |
+|---|---|---|---|---|---|---|---|
+| full | 1.00 [0.72, 1.00] | - | 0.00 | n/a | 0.83 | 1.00 | 0 |
+| none | 0.00 [0.00, 0.28] | - | 0.00 | n/a | 0.00 | 0.00 | 0 |
+| truncate_recent@0.25 | 0.10 [0.02, 0.40] | - | 0.00 | n/a | 0.08 | 0.25 | 0 |
+| summary@0.25 | 0.90 [0.60, 0.98] | +0.80 [+0.50, +1.00] | 0.10 | n/a | 0.75 | 0.13 | 0 |
+| ledger@0.25 | 0.70 [0.40, 0.89] | +0.60 [+0.30, +0.90] | 0.10 | n/a | 0.58 | 0.10 | 0 |
 
-<!-- result: longmemeval-reading -->
+| Question type | full | none | truncate_recent@0.25 | summary@0.25 | ledger@0.25 |
+|---|---|---|---|---|---|
+| knowledge-update | 1.00 | 0.00 | 0.00 | 1.00 | 0.50 |
+| multi-session | 1.00 | 0.00 | 0.00 | 0.50 | 0.00 |
+| single-session-user | 1.00 | 0.00 | 0.33 | 1.00 | 1.00 |
+| temporal-reasoning | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 |
+
+The full report is
+[bench/results/tier1/longmemeval/report.md](../bench/results/tier1/longmemeval/report.md).
+
+The judge's labels over all 12 questions, eligible or not. It agreed with 40 of 40 calibration
+pairs. `stale_or_wrong` counts as corruption and `declined` as lost. An answer given as not found is
+always lost.
+
+| Condition | correct | stale_or_wrong | declined |
+|---|---|---|---|
+| full | 10 | 1 | 1 |
+| none | 0 | 0 | 12 |
+| truncate_recent@0.25 | 1 | 1 | 10 |
+| summary@0.25 | 9 | 2 | 1 |
+| ledger@0.25 | 7 | 2 | 3 |
+
+- **The one-call `summary` beat our `ledger` here too:** 0.90 against 0.70. The report gives no
+  interval for `summary` minus `ledger`, so we do not claim that the difference is significant.
+- Both scored above `truncate_recent`, and neither interval includes 0.
+- The ledger's losses are in the `knowledge-update` and `multi-session` types. Each type has 3
+  questions, so a cell says little.
+- With 10 eligible questions, one question moves recall by 0.10.
 
 ## Limits
 
@@ -100,6 +216,9 @@ What was done so that the benchmark does not flatter our own compressors:
 What remains:
 
 - An LLM wrote the synthetic transcripts. Real sessions may differ in ways that matter.
+- The synthetic set mainly measures leaving out bulky tool output. Each test transcript has exactly
+  5 turns over 100 tokens that hold 92% to 94% of the tokens, so `random_turns` scored 0.70 and
+  0.79. It does not show how the compressors do when the conversation itself is long.
 - The same model family compresses, answers and judges. Text that suits one may suit the others.
 - 5 transcripts and 12 questions are few. The intervals are wide, and a difference whose interval
   includes 0 is not a finding. Facts from one transcript are not independent, which the bootstrap
@@ -127,7 +246,16 @@ time. The number of runs is the number of `start` events. `calls` counts attempt
 call is included. Changing a prompt or a setting between a stop and the next start makes it a
 different run, which needs a reason.
 
-<!-- result: test-runs -->
+Each split has one run. The log for the published results:
+
+| Time (UTC, 2026-12-24) | Split | Event | Calls | Note |
+|---|---|---|---|---|
+| 08:45:07 | `test` | `start` | | |
+| 08:46:00 | `test` | `stop` | 8 | `KeyboardInterrupt`: stopped by the operator |
+| 08:46:23 | `test` | `resume` | | |
+| 08:53:20 | `test` | `complete` | 53 | |
+| 08:53:20 | `longmemeval` | `start` | | Dirty tree |
+| 09:02:10 | `longmemeval` | `complete` | 87 | |
 
 ## Reproduce
 

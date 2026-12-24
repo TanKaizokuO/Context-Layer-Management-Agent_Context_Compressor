@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "Anything holding details about the people they support must be hosted in the EU, with no exceptions.",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "Its per-ticket billing meter would spike the bill during the winter appeal, when the inbox triples and money is tightest.",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q3"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q4"
+    },
+    {
+     "answer": "The messages came across but every attachment was dropped, so referral forms (attachments) were lost.",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "Femi, the treasurer.",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "It passed the trustees' review with no follow-up actions.",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "1 March (moved from 1 February), at the same price.",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "Brightdesk.",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"Anything holding details about the people they support must be hosted in the EU, with no exceptions.\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"Its per-ticket billing meter would spike the bill during the winter appeal, when the inbox triples and money is tightest.\"},{\"id\":\"q3\",\"found\":false,\"answer\":\"\"},{\"id\":\"q4\",\"found\":false,\"answer\":\"\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"The messages came across but every attachment was dropped, so referral forms (attachments) were lost.\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"Femi, the treasurer.\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"It passed the trustees' review with no follow-up actions.\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"1 March (moved from 1 February), at the same price.\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"Brightdesk.\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00124747,
+   "input_tokens": 4748,
+   "latency_s": 4.15,
+   "output_tokens": 861
+  }
+ },
+ "tag": "answer:test-charity-helpdesk:random_turns@0.25"
+}

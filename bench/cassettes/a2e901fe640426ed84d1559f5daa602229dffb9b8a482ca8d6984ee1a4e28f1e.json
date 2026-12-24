@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "RabbitMQ",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "INC-5531",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "231904 (11-10 snapshot, from the older log block)",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "Rolling back image-resizer to 2.40.3",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "New profile photos in the mobile app (they appear as grey circles)",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "SEV2",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "Each worker holds a Postgres connection during a resize; the database is at 188 of 200 connections, so more workers would risk exhausting the limit and affecting the rest of the site",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "Setting the bulk_regen feature flag to false",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "The 37 dead-lettered messages were replayed to resize.requests and all 37 were resized (0 failed); no uploads were lost and the originals were never touched",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"RabbitMQ\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"INC-5531\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"231904 (11-10 snapshot, from the older log block)\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"Rolling back image-resizer to 2.40.3\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"New profile photos in the mobile app (they appear as grey circles)\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"SEV2\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"Each worker holds a Postgres connection during a resize; the database is at 188 of 200 connections, so more workers would risk exhausting the limit and affecting the rest of the site\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"Setting the bulk_regen feature flag to false\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"The 37 dead-lettered messages were replayed to resize.requests and all 37 were resized (0 failed); no uploads were lost and the originals were never touched\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00126517,
+   "input_tokens": 3554,
+   "latency_s": 5.991,
+   "output_tokens": 1374
+  }
+ },
+ "tag": "answer:test-thumbnail-backlog:summary@0.25"
+}

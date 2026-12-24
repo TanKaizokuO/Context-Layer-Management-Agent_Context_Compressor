@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "Anything holding details about the people the charity supports must be hosted in the EU (pass/fail, no exceptions).",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "Zenora Support's nonprofit plan bills 0.45 EUR per ticket, and the inbox roughly triples during the winter appeal, so costs would spike when money is tightest.",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "BD-Q-7741",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "4260 EUR",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "The built-in importer brought in 8,904 messages but 0 attachments, because attachments are not supported. Referral forms are attachments, so this is a problem.",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "Treasurer Femi",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "PASSED, with no follow-up actions.",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "1 March (the year is not stated)",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "Brightdesk (nonprofit plan)",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"Anything holding details about the people the charity supports must be hosted in the EU (pass/fail, no exceptions).\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"Zenora Support's nonprofit plan bills 0.45 EUR per ticket, and the inbox roughly triples during the winter appeal, so costs would spike when money is tightest.\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"BD-Q-7741\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"4260 EUR\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"The built-in importer brought in 8,904 messages but 0 attachments, because attachments are not supported. Referral forms are attachments, so this is a problem.\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"Treasurer Femi\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"PASSED, with no follow-up actions.\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"1 March (the year is not stated)\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"Brightdesk (nonprofit plan)\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00076727,
+   "input_tokens": 2652,
+   "latency_s": 3.385,
+   "output_tokens": 739
+  }
+ },
+ "tag": "answer:test-charity-helpdesk:summary@0.1"
+}

@@ -1,0 +1,38 @@
+{
+  "run_id": "test-claude-code-658dfc18",
+  "complete": true,
+  "config": {
+    "split": "test",
+    "compressors": [
+      "truncate_recent",
+      "random_turns",
+      "summary",
+      "ledger"
+    ],
+    "budgets": [
+      0.25,
+      0.1
+    ],
+    "provider": "claude-code",
+    "model": "claude-haiku-5-5",
+    "seed": 7,
+    "counter": "TiktokenCounter",
+    "dataset_version": 1,
+    "dataset_sha256": "3ba19e2a658a2d4149b959dfee8a9f93ca42bfeb3cd52e98f113ee8b538778a6",
+    "prompts_sha256": {
+      "answer.system": "33b06cd40a1536753db5161deb77c3d9b38bd6d29c958f71cde57ad9f5cfba96",
+      "answer.schema": "93be5eeece7d9a44c61559c7b89355b16d7df872d963891e4233f37df37c231e",
+      "prompts/ledger_extract.md": "135b387ce5de460c9709af705a603934fec02c1d1797feaeb514944dd076a835",
+      "prompts/summary.md": "da101cd353321a077902364e352d6985496081455289299c6cb0251c7b452cf1"
+    }
+  },
+  "models": {
+    "answerer": "claude-haiku-5-5",
+    "compressor": "claude-haiku-5-5"
+  },
+  "expected_calls": 70,
+  "planned_rows": 500,
+  "ctxlayer_version": "0.1.0",
+  "cli_version": "2.1.358 (Claude Code)",
+  "git_commit": "903b6b40e161aa347503414a660b6b14a88db593"
+}

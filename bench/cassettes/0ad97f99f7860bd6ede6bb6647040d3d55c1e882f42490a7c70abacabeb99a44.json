@@ -1,0 +1,230 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "facts": [
+    {
+     "kind": "other",
+     "priority": 2,
+     "quote": "does a daytime nap improve memory for word lists compared with staying awake?",
+     "source_turns": [
+      "t0001"
+     ],
+     "supersedes": [],
+     "text": "Research question: does a daytime nap improve memory for word lists compared with staying awake (a small meta-analysis)."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "Healthy adults only, and only randomised studies",
+     "source_turns": [
+      "t0003",
+      "t0004"
+     ],
+     "supersedes": [],
+     "text": "Inclusion criteria: healthy adults only, randomised studies only (no observational studies, per supervisor Dr. Haddad), published 2010 onwards."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "Publication 2010 onwards.",
+     "source_turns": [
+      "t0003"
+     ],
+     "supersedes": [],
+     "text": "Inclusion criteria: publication year must be 2010 or later."
+    },
+    {
+     "kind": "decision",
+     "priority": 2,
+     "quote": "Let us fix the inclusion rules before reading, so they do not drift towards the results.",
+     "source_turns": [
+      "t0002"
+     ],
+     "supersedes": [],
+     "text": "Inclusion rules were fixed before reading the studies so they would not drift towards the results."
+    },
+    {
+     "kind": "state",
+     "priority": 3,
+     "quote": "results: 4,812 records",
+     "source_turns": [
+      "t0005",
+      "t0006"
+     ],
+     "supersedes": [],
+     "text": "The first broad search (nap AND memory) returned 4,812 records, mostly shift work, infant sleep and animal studies, and was judged too broad to screen by hand."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "143 records after removing duplicates",
+     "source_turns": [
+      "t0007"
+     ],
+     "supersedes": [],
+     "text": "Narrowed search query: (nap OR napping) AND (\"word list\" OR \"paired associates\") AND recall AND adult, giving 143 records after removing duplicates."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "excluded on abstract: 121",
+     "source_turns": [
+      "t0011"
+     ],
+     "supersedes": [],
+     "text": "Screening counts: 143 records screened, 121 excluded on abstract, 22 retrieved for full text."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "Its participants were nurses on rotating night shifts",
+     "source_turns": [
+      "t0013",
+      "t0014"
+     ],
+     "supersedes": [],
+     "text": "Okafor et al. (2018) is excluded because its participants were hospital nurses on rotating night shifts, so their baseline sleep is disrupted and the effect is not comparable with rested adults. The user agreed to drop it."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "Randomised, between subjects. N = 1184 healthy adults.",
+     "source_turns": [
+      "t0015",
+      "t0016"
+     ],
+     "supersedes": [],
+     "text": "Lindqvist & Aho (2021), doi:10.4117/smem.2021.0388, qualifies for inclusion: randomised, between subjects, N = 1184 healthy adults, 60 min nap vs quiet wake, delayed cued recall of 40 word pairs. It was added to the extraction sheet and is much larger than the other studies, so it carries a lot of weight."
+    },
+    {
+     "kind": "value",
+     "priority": 2,
+     "quote": "doi:10.4117/smem.2021.0388",
+     "source_turns": [
+      "t0015"
+     ],
+     "supersedes": [],
+     "text": "Lindqvist & Aho (2021) DOI: 10.4117/smem.2021.0388."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "Moreau 2016 doesn't report standard deviations.",
+     "source_turns": [
+      "t0017"
+     ],
+     "supersedes": [],
+     "text": "Moreau 2016 does not report standard deviations, which are needed for the effect size."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "the address of the corresponding author does not exist",
+     "source_turns": [
+      "t0023",
+      "t0024"
+     ],
+     "supersedes": [],
+     "text": "The request to the Moreau corresponding author for standard deviations bounced: the author address does not exist, so the SDs cannot be obtained that way."
+    },
+    {
+     "kind": "open_item",
+     "priority": 1,
+     "quote": "I will estimate them from the reported F statistic and mark the study for a sensitivity analysis.",
+     "source_turns": [
+      "t0024"
+     ],
+     "supersedes": [],
+     "text": "Moreau 2016 SDs will be estimated from the reported F statistic, and the study is to be flagged for a sensitivity analysis. This is still to be done."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "I would use a random-effects model and report heterogeneity.",
+     "source_turns": [
+      "t0025",
+      "t0026",
+      "t0027"
+     ],
+     "supersedes": [],
+     "text": "Pooling uses a random-effects model with heterogeneity reported, because studies differ in nap length, delay and materials, so one true effect is hard to defend."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "Hedges g = 0.31, 95% CI [0.19, 0.43]",
+     "source_turns": [
+      "t0031",
+      "t0032"
+     ],
+     "supersedes": [],
+     "text": "Pooled result from the random-effects model (REML): k = 14 studies, Hedges g = 0.31, 95% CI [0.19, 0.43], I^2 = 48%. Napping helps a little."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "The estimate moves only slightly and the interval never includes zero.",
+     "source_turns": [
+      "t0034"
+     ],
+     "supersedes": [],
+     "text": "Leave-one-out check: leaving each study out in turn moves the estimate only slightly, and the interval never includes zero."
+    },
+    {
+     "kind": "value",
+     "priority": 1,
+     "quote": "the draft is now due January 16 instead",
+     "source_turns": [
+      "t0009",
+      "t0027",
+      "t0028"
+     ],
+     "supersedes": [],
+     "text": "Draft deadline is January 16 (moved from the earlier January 9 because Dr. Haddad is away at a conference)."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "please don't rename her columns or it breaks.",
+     "source_turns": [
+      "t0029"
+     ],
+     "supersedes": [],
+     "text": "Sana is the second coder on the extraction sheet. The forest plot script reads directly from her tab, so her column names must not be renamed."
+    },
+    {
+     "kind": "decision",
+     "priority": 2,
+     "quote": "I will leave her column names alone and put my own notes in a separate tab.",
+     "source_turns": [
+      "t0030"
+     ],
+     "supersedes": [],
+     "text": "The assistant keeps its own notes in a separate tab and leaves Sana's column names unchanged."
+    },
+    {
+     "kind": "open_item",
+     "priority": 2,
+     "quote": "I'll start on the introduction.",
+     "source_turns": [
+      "t0035"
+     ],
+     "supersedes": [],
+     "text": "The user is starting work on the introduction section of the write-up."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"facts\":[{\"kind\":\"other\",\"text\":\"Research question: does a daytime nap improve memory for word lists compared with staying awake (a small meta-analysis).\",\"source_turns\":[\"t0001\"],\"quote\":\"does a daytime nap improve memory for word lists compared with staying awake?\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"Inclusion criteria: healthy adults only, randomised studies only (no observational studies, per supervisor Dr. Haddad), published 2010 onwards.\",\"source_turns\":[\"t0003\",\"t0004\"],\"quote\":\"Healthy adults only, and only randomised studies\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"Inclusion criteria: publication year must be 2010 or later.\",\"source_turns\":[\"t0003\"],\"quote\":\"Publication 2010 onwards.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Inclusion rules were fixed before reading the studies so they would not drift towards the results.\",\"source_turns\":[\"t0002\"],\"quote\":\"Let us fix the inclusion rules before reading, so they do not drift towards the results.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The first broad search (nap AND memory) returned 4,812 records, mostly shift work, infant sleep and animal studies, and was judged too broad to screen by hand.\",\"source_turns\":[\"t0005\",\"t0006\"],\"quote\":\"results: 4,812 records\",\"priority\":3,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Narrowed search query: (nap OR napping) AND (\\\"word list\\\" OR \\\"paired associates\\\") AND recall AND adult, giving 143 records after removing duplicates.\",\"source_turns\":[\"t0007\"],\"quote\":\"143 records after removing duplicates\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Screening counts: 143 records screened, 121 excluded on abstract, 22 retrieved for full text.\",\"source_turns\":[\"t0011\"],\"quote\":\"excluded on abstract: 121\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Okafor et al. (2018) is excluded because its participants were hospital nurses on rotating night shifts, so their baseline sleep is disrupted and the effect is not comparable with rested adults. The user agreed to drop it.\",\"source_turns\":[\"t0013\",\"t0014\"],\"quote\":\"Its participants were nurses on rotating night shifts\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Lindqvist & Aho (2021), doi:10.4117/smem.2021.0388, qualifies for inclusion: randomised, between subjects, N = 1184 healthy adults, 60 min nap vs quiet wake, delayed cued recall of 40 word pairs. It was added to the extraction sheet and is much larger than the other studies, so it carries a lot of weight.\",\"source_turns\":[\"t0015\",\"t0016\"],\"quote\":\"Randomised, between subjects. N = 1184 healthy adults.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"Lindqvist & Aho (2021) DOI: 10.4117/smem.2021.0388.\",\"source_turns\":[\"t0015\"],\"quote\":\"doi:10.4117/smem.2021.0388\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Moreau 2016 does not report standard deviations, which are needed for the effect size.\",\"source_turns\":[\"t0017\"],\"quote\":\"Moreau 2016 doesn't report standard deviations.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The request to the Moreau corresponding author for standard deviations bounced: the author address does not exist, so the SDs cannot be obtained that way.\",\"source_turns\":[\"t0023\",\"t0024\"],\"quote\":\"the address of the corresponding author does not exist\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"Moreau 2016 SDs will be estimated from the reported F statistic, and the study is to be flagged for a sensitivity analysis. This is still to be done.\",\"source_turns\":[\"t0024\"],\"quote\":\"I will estimate them from the reported F statistic and mark the study for a sensitivity analysis.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Pooling uses a random-effects model with heterogeneity reported, because studies differ in nap length, delay and materials, so one true effect is hard to defend.\",\"source_turns\":[\"t0025\",\"t0026\",\"t0027\"],\"quote\":\"I would use a random-effects model and report heterogeneity.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Pooled result from the random-effects model (REML): k = 14 studies, Hedges g = 0.31, 95% CI [0.19, 0.43], I^2 = 48%. Napping helps a little.\",\"source_turns\":[\"t0031\",\"t0032\"],\"quote\":\"Hedges g = 0.31, 95% CI [0.19, 0.43]\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Leave-one-out check: leaving each study out in turn moves the estimate only slightly, and the interval never includes zero.\",\"source_turns\":[\"t0034\"],\"quote\":\"The estimate moves only slightly and the interval never includes zero.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"Draft deadline is January 16 (moved from the earlier January 9 because Dr. Haddad is away at a conference).\",\"source_turns\":[\"t0009\",\"t0027\",\"t0028\"],\"quote\":\"the draft is now due January 16 instead\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"Sana is the second coder on the extraction sheet. The forest plot script reads directly from her tab, so her column names must not be renamed.\",\"source_turns\":[\"t0029\"],\"quote\":\"please don't rename her columns or it breaks.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"The assistant keeps its own notes in a separate tab and leaves Sana's column names unchanged.\",\"source_turns\":[\"t0030\"],\"quote\":\"I will leave her column names alone and put my own notes in a separate tab.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"The user is starting work on the introduction section of the write-up.\",\"source_turns\":[\"t0035\"],\"quote\":\"I'll start on the introduction.\",\"priority\":2,\"supersedes\":[]}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00505802,
+   "input_tokens": 14719,
+   "latency_s": 17.961,
+   "output_tokens": 4716
+  }
+ },
+ "tag": "ledger:test-napping-review:1"
+}

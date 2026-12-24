@@ -232,4 +232,59 @@ Notes for later phases:
 ## P12: Agent Skill packaging (2026-12-24)
 
 - `make skill-check`: valid skill. The bundled copy matches `src/`.
-- The two live agent runs are not done yet.
+- Two live runs with `claude -p` in a temporary project, on an invented 10-turn session. Allowed tools:
+  the skill, file tools, sub-agents and `python3`. That is wider than the plan's list, which allows
+  only the script.
+  - Main agent, budget 200: a verified packet of 136 tokens with 9 facts. It dropped only the
+    replaced cutover date.
+  - Sub-agent, budget 120: it returned a packet with the same 9 facts, and the main agent saved it.
+    The main agent did not count its tokens.
+
+  Main agent's packet:
+
+  ```
+  - [constraint] Customer names must never appear in logs (t0004)
+  - [constraint] No downtime 05:00-09:00 (t0001)
+  - [decision] Switched to logical replication, slot bakery_slot_2 (t0006)
+  - [value] Cutover Thursday 16 October 14:00 (t0007, t0009)
+  - [other] Moving bakery order system from old PHP box to a Go service (t0001)
+  - [state] pg_dump --data-only copy failed: orders_id_seq not reset (t0005)
+  - [value] orders: 48,212 rows, max id 90417 (t0003)
+  - [state] Replication lag was 0.4 s (t0008)
+  - [open_item] Who approves the DNS change? (t0010)
+  ```
+
+  Sub-agent's packet:
+
+  ```
+  - [constraint] Never log customer names (t0004)
+  - [constraint] No downtime 05:00-09:00 (t0001)
+  - [decision] Using logical replication, slot bakery_slot_2 (t0006)
+  - [state] pg_dump --data-only failed: orders_id_seq not reset (t0005)
+  - [state] Moving bakery orders from PHP to Go (t0001)
+  - [value] Cutover: Thu 16 October 14:00 (t0007, t0009)
+  - [value] orders: 48,212 rows, max id 90417 (t0003)
+  - [state] Replication lag 0.4 s (t0008)
+  - [open_item] Who approves DNS change? (t0010)
+  ```
+
+## P09: LLMLingua-2 and extractive (2026-12-24)
+
+- `make check` passes without the extra. `make setup-lingua && make test-lingua`: 1 passed in 124 s; the
+  lockfile holds no CUDA package.
+- Measured numbers are in `docs/lingua.md`. The kill rule was not needed.
+
+## P08: Published results (2026-12-24)
+
+- Synthetic test split (`test-claude-code-658dfc18`): stopped after 8 calls by the operator and
+  resumed; 53 calls after the resume, 70 expected. 43 of 50 questions eligible.
+- LongMemEval subset (`longmemeval-claude-code-0776cb6b`): 87 calls, 10 of 12 questions eligible.
+  It started from a dirty tree with only docs changed and result files added.
+- Fact recall at 0.25, synthetic / LongMemEval: `summary` 0.95 / 0.90, `ledger` 0.84 / 0.70,
+  `truncate_recent` 0.23 / 0.10. At 0.10 on synthetic: `summary` 1.00, `ledger` 0.84,
+  `truncate_recent` 0.09.
+- `summary` beat `ledger` on both sets. The dev lead of `ledger` (0.96 against 0.92) did not hold.
+- `random_turns` scored 0.70 and 0.79. Each test transcript has exactly 5 turns over 100 tokens
+  (generated tool output) holding 92% to 94% of the tokens, so the synthetic set mainly measures
+  leaving those out.
+- No prompt was changed after the test run.

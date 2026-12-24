@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "At least six months",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "Cursor-based, ordered by start time and id",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "Offset pagination (page/per_page) let clients see a booking twice and miss another, because bookings are inserted all day and inserts shift rows between requests",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "250",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "GraphQL",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "409 Conflict",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "X-Request-Token",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "Ines's calendar sync worker",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "Signed off and asked only for the room timezone field, which was added as an IANA timezone name",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"At least six months\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"Cursor-based, ordered by start time and id\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"Offset pagination (page/per_page) let clients see a booking twice and miss another, because bookings are inserted all day and inserts shift rows between requests\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"250\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"GraphQL\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"409 Conflict\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"X-Request-Token\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"Ines's calendar sync worker\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"Signed off and asked only for the room timezone field, which was added as an IANA timezone name\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00077107,
+   "input_tokens": 3081,
+   "latency_s": 2.728,
+   "output_tokens": 575
+  }
+ },
+ "tag": "answer:test-room-booking-api:summary@0.1"
+}

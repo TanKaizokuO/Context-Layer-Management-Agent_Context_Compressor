@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "RabbitMQ",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "INC-5531",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "184220",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q4"
+    },
+    {
+     "answer": "Profile photos",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "SEV2",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q7"
+    },
+    {
+     "answer": "Turn off thumbnail regeneration for bulk imports via the feature flag bulk_regen (set to false), keeping interactive uploads running",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "They were replayed from resize.dead to resize.requests; all 37 resized with 0 failed. No uploads were lost and the originals were never touched.",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"RabbitMQ\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"INC-5531\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"184220\"},{\"id\":\"q4\",\"found\":false,\"answer\":\"\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"Profile photos\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"SEV2\"},{\"id\":\"q7\",\"found\":false,\"answer\":\"\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"Turn off thumbnail regeneration for bulk imports via the feature flag bulk_regen (set to false), keeping interactive uploads running\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"They were replayed from resize.dead to resize.requests; all 37 resized with 0 failed. No uploads were lost and the originals were never touched.\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00075117,
+   "input_tokens": 2599,
+   "latency_s": 3.374,
+   "output_tokens": 728
+  }
+ },
+ "tag": "answer:test-thumbnail-backlog:ledger@0.25"
+}

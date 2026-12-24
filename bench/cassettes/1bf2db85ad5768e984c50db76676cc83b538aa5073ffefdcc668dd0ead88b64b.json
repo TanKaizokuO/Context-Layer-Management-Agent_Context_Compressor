@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "Randomised designs only; observational studies are not accepted.",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "Too broad: it returned 4,812 mostly irrelevant records (shift work, infant sleep, animal studies).",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "Participants were hospital nurses on rotating night shifts, so baseline sleep was disrupted and the effect is not comparable with rested adults.",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "N = 1184",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "Random-effects model (REML)",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "January 16",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "Sana's tab (second coder)",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "Hedges g = 0.31, 95% CI [0.19, 0.43], I\u00b2 = 48% (k = 14)",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "10.4117/smem.2021.0388",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"Randomised designs only; observational studies are not accepted.\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"Too broad: it returned 4,812 mostly irrelevant records (shift work, infant sleep, animal studies).\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"Participants were hospital nurses on rotating night shifts, so baseline sleep was disrupted and the effect is not comparable with rested adults.\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"N = 1184\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"Random-effects model (REML)\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"January 16\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"Sana's tab (second coder)\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"Hedges g = 0.31, 95% CI [0.19, 0.43], I\u00b2 = 48% (k = 14)\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"10.4117/smem.2021.0388\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00078297,
+   "input_tokens": 2903,
+   "latency_s": 2.846,
+   "output_tokens": 670
+  }
+ },
+ "tag": "answer:test-napping-review:summary@0.1"
+}

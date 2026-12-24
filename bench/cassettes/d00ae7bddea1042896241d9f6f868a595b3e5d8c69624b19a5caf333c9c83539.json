@@ -1,0 +1,201 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "facts": [
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "v1 has to keep working unchanged alongside whatever you design, for at least six months",
+     "source_turns": [
+      "t0003"
+     ],
+     "supersedes": [],
+     "text": "v1 must keep working unchanged alongside v2 for at least six months, because the lobby kiosks cannot be updated quickly."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "new paths under /v2 and no change to v1 behaviour during those six months",
+     "source_turns": [
+      "t0004"
+     ],
+     "supersedes": [],
+     "text": "v2 is additive: new paths under /v2, with no change to v1 behaviour during the six-month window."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "(returns every booking, unpaginated)",
+     "source_turns": [
+      "t0005",
+      "t0006"
+     ],
+     "supersedes": [],
+     "text": "The v1 spec at openapi/v1.yaml has GET /bookings (returns every booking, unpaginated), POST /bookings, GET /rooms and POST /bookings/{id}/cancel. The unpaginated GET /bookings is the main problem to fix in v2."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "I recommend cursor pagination, ordered by start time and id.",
+     "source_turns": [
+      "t0008",
+      "t0009"
+     ],
+     "supersedes": [],
+     "text": "v2 list endpoints use cursor pagination ordered by start time and id, not offset pagination (page/per_page). Offset pages break when bookings are inserted between requests, causing duplicates and missed rows."
+    },
+    {
+     "kind": "value",
+     "priority": 1,
+     "quote": "max page size set to 250",
+     "source_turns": [
+      "t0011",
+      "t0012"
+     ],
+     "supersedes": [],
+     "text": "The maximum page size in the v2 draft is 250."
+    },
+    {
+     "kind": "value",
+     "priority": 3,
+     "quote": "harbour-yard | 2214",
+     "source_turns": [
+      "t0011"
+     ],
+     "supersedes": [],
+     "text": "The largest site, harbour-yard, had 2214 bookings in the last 30 days, which is the sizing basis for the page cap."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "I am dropping the GraphQL prototype.",
+     "source_turns": [
+      "t0014",
+      "t0015",
+      "t0016"
+     ],
+     "supersedes": [],
+     "text": "GraphQL was dropped. Every read would become a POST that the partner gateway cannot cache, and the lobby availability screens poll constantly. The API stays REST with cacheable GETs."
+    },
+    {
+     "kind": "other",
+     "priority": 2,
+     "quote": "partner gateway: responses to POST /graphql bypass edge cache",
+     "source_turns": [
+      "t0015"
+     ],
+     "supersedes": [],
+     "text": "Gateway findings from the GraphQL spike: responses to POST /graphql bypass the edge cache, and every lobby availability screen poll reaches the database."
+    },
+    {
+     "kind": "other",
+     "priority": 2,
+     "quote": "v1 returns a 500",
+     "source_turns": [
+      "t0017"
+     ],
+     "supersedes": [],
+     "text": "In v1, when two people book the same room at once, the API returns a 500."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "A clash now returns 409 in the draft",
+     "source_turns": [
+      "t0022",
+      "t0023",
+      "t0024"
+     ],
+     "supersedes": [],
+     "text": "A room clash in v2 returns 409 Conflict with the machine-readable code room_unavailable in the body, plus the clashing time range. 400 is reserved for invalid input and is not used for clashes."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "POST /v2/bookings will accept the same header and replay the original response for a repeat",
+     "source_turns": [
+      "t0025",
+      "t0027"
+     ],
+     "supersedes": [],
+     "text": "Safe retries on POST /v2/bookings use the X-Request-Token header, matching the payments team. A repeated request with the same token replays the original response."
+    },
+    {
+     "kind": "value",
+     "priority": 2,
+     "quote": "deduplicated server side for 24h",
+     "source_turns": [
+      "t0026"
+     ],
+     "supersedes": [],
+     "text": "The payments service deduplicates X-Request-Token server side for 24 hours."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "If the payload shape changes, people's calendars silently stop updating.",
+     "source_turns": [
+      "t0028"
+     ],
+     "supersedes": [],
+     "text": "The booking.created event payload must not change shape. Ines's calendar sync worker consumes it, and a shape change silently stops calendar updates."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "new fields go only into a separate v2 event",
+     "source_turns": [
+      "t0029"
+     ],
+     "supersedes": [],
+     "text": "booking.created keeps its current payload. New v2 fields go only into a separate v2 event that the calendar sync worker can adopt when ready."
+    },
+    {
+     "kind": "state",
+     "priority": 3,
+     "quote": "0 errors, 2 warnings (missing example on 2 responses)",
+     "source_turns": [
+      "t0030",
+      "t0031"
+     ],
+     "supersedes": [],
+     "text": "The v2 draft is at openapi/v2.yaml. It lints with 0 errors. The two missing response examples were added."
+    },
+    {
+     "kind": "decision",
+     "priority": 2,
+     "quote": "Added timezone to the room object as an IANA name.",
+     "source_turns": [
+      "t0032",
+      "t0033"
+     ],
+     "supersedes": [],
+     "text": "Rooms in the v2 draft have a timezone field, given as an IANA timezone name. This was requested by Yusuf, the biggest partner, who signed off on the draft."
+    },
+    {
+     "kind": "open_item",
+     "priority": 2,
+     "quote": "Ship the doc to the channel. I'll collect comments.",
+     "source_turns": [
+      "t0033",
+      "t0034"
+     ],
+     "supersedes": [],
+     "text": "Post the v2 draft doc to the channel and collect team comments on it. The draft is awaiting review."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"facts\":[{\"kind\":\"constraint\",\"text\":\"v1 must keep working unchanged alongside v2 for at least six months, because the lobby kiosks cannot be updated quickly.\",\"source_turns\":[\"t0003\"],\"quote\":\"v1 has to keep working unchanged alongside whatever you design, for at least six months\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"v2 is additive: new paths under /v2, with no change to v1 behaviour during the six-month window.\",\"source_turns\":[\"t0004\"],\"quote\":\"new paths under /v2 and no change to v1 behaviour during those six months\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The v1 spec at openapi/v1.yaml has GET /bookings (returns every booking, unpaginated), POST /bookings, GET /rooms and POST /bookings/{id}/cancel. The unpaginated GET /bookings is the main problem to fix in v2.\",\"source_turns\":[\"t0005\",\"t0006\"],\"quote\":\"(returns every booking, unpaginated)\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"v2 list endpoints use cursor pagination ordered by start time and id, not offset pagination (page/per_page). Offset pages break when bookings are inserted between requests, causing duplicates and missed rows.\",\"source_turns\":[\"t0008\",\"t0009\"],\"quote\":\"I recommend cursor pagination, ordered by start time and id.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"The maximum page size in the v2 draft is 250.\",\"source_turns\":[\"t0011\",\"t0012\"],\"quote\":\"max page size set to 250\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"The largest site, harbour-yard, had 2214 bookings in the last 30 days, which is the sizing basis for the page cap.\",\"source_turns\":[\"t0011\"],\"quote\":\"harbour-yard | 2214\",\"priority\":3,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"GraphQL was dropped. Every read would become a POST that the partner gateway cannot cache, and the lobby availability screens poll constantly. The API stays REST with cacheable GETs.\",\"source_turns\":[\"t0014\",\"t0015\",\"t0016\"],\"quote\":\"I am dropping the GraphQL prototype.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"other\",\"text\":\"Gateway findings from the GraphQL spike: responses to POST /graphql bypass the edge cache, and every lobby availability screen poll reaches the database.\",\"source_turns\":[\"t0015\"],\"quote\":\"partner gateway: responses to POST /graphql bypass edge cache\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"other\",\"text\":\"In v1, when two people book the same room at once, the API returns a 500.\",\"source_turns\":[\"t0017\"],\"quote\":\"v1 returns a 500\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"A room clash in v2 returns 409 Conflict with the machine-readable code room_unavailable in the body, plus the clashing time range. 400 is reserved for invalid input and is not used for clashes.\",\"source_turns\":[\"t0022\",\"t0023\",\"t0024\"],\"quote\":\"A clash now returns 409 in the draft\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Safe retries on POST /v2/bookings use the X-Request-Token header, matching the payments team. A repeated request with the same token replays the original response.\",\"source_turns\":[\"t0025\",\"t0027\"],\"quote\":\"POST /v2/bookings will accept the same header and replay the original response for a repeat\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"The payments service deduplicates X-Request-Token server side for 24 hours.\",\"source_turns\":[\"t0026\"],\"quote\":\"deduplicated server side for 24h\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"The booking.created event payload must not change shape. Ines's calendar sync worker consumes it, and a shape change silently stops calendar updates.\",\"source_turns\":[\"t0028\"],\"quote\":\"If the payload shape changes, people's calendars silently stop updating.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"booking.created keeps its current payload. New v2 fields go only into a separate v2 event that the calendar sync worker can adopt when ready.\",\"source_turns\":[\"t0029\"],\"quote\":\"new fields go only into a separate v2 event\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The v2 draft is at openapi/v2.yaml. It lints with 0 errors. The two missing response examples were added.\",\"source_turns\":[\"t0030\",\"t0031\"],\"quote\":\"0 errors, 2 warnings (missing example on 2 responses)\",\"priority\":3,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Rooms in the v2 draft have a timezone field, given as an IANA timezone name. This was requested by Yusuf, the biggest partner, who signed off on the draft.\",\"source_turns\":[\"t0032\",\"t0033\"],\"quote\":\"Added timezone to the room object as an IANA name.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"Post the v2 draft doc to the channel and collect team comments on it. The draft is awaiting review.\",\"source_turns\":[\"t0033\",\"t0034\"],\"quote\":\"Ship the doc to the channel. I'll collect comments.\",\"priority\":2,\"supersedes\":[]}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.005447520000000001,
+   "input_tokens": 17409,
+   "latency_s": 17.892,
+   "output_tokens": 4419
+  }
+ },
+ "tag": "ledger:test-room-booking-api:1"
+}

@@ -54,7 +54,20 @@ torch 2.16.0+cpu, transformers 5.27.1.
 
 ## Measured with this wrapper
 
-Not run yet. The command below compresses the transcript that `make test-lingua` uses, to 0.25:
+One run on 2026-12-24 (Intel Core Ultra 9 285H, other programs running), on the transcript that
+`make test-lingua` uses, at a budget of 0.25:
+
+| Item | Value |
+|---|---|
+| Source tokens | 8,636 |
+| Budget | 2,159 |
+| Output tokens | 2,119 |
+| Passes, final rate | 3, 0.168 |
+| Compression time, all passes | 109.7 s |
+| Model load time | 3.4 s |
+| Warnings | none |
+
+It is slow because each pass compresses every turn again. `make test-lingua` took 124 s. The command:
 
 ```sh
 TIKTOKEN_CACHE_DIR=$PWD/.cache/tiktoken HF_HUB_OFFLINE=1 uv run --frozen --offline python -c "

@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "EU hosting for anything holding details about the people the charity supports, with no exceptions",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "Its per-ticket billing (0.45 EUR per ticket) would spike costs during the busy winter appeal months",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "BD-Q-7741",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "4260 EUR",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "Only 8,904 messages came across; 0 attachments, because the built-in importer doesn't support attachments, so referral forms were lost",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "Treasurer Femi",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "Passed with no follow-up actions; the result is recorded in the board folder",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "1 March",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "Brightdesk",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"EU hosting for anything holding details about the people the charity supports, with no exceptions\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"Its per-ticket billing (0.45 EUR per ticket) would spike costs during the busy winter appeal months\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"BD-Q-7741\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"4260 EUR\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"Only 8,904 messages came across; 0 attachments, because the built-in importer doesn't support attachments, so referral forms were lost\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"Treasurer Femi\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"Passed with no follow-up actions; the result is recorded in the board folder\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"1 March\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"Brightdesk\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0007475700000000001,
+   "input_tokens": 2646,
+   "latency_s": 3.172,
+   "output_tokens": 702
+  }
+ },
+ "tag": "answer:test-charity-helpdesk:ledger@0.25"
+}

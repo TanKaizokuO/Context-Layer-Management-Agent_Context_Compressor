@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "Public function names, arguments, and import path (reports/report.py)",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "1874 lines",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "Air-gapped finance box; installing a package there takes about a month",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "Standard-library dataclasses",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "fiscal_week_offset() (it reads the local timezone)",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "A circular import between load.py and aggregate.py (ImportError: cannot import name 'aggregate_by_region')",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "85% coverage",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "The Monday summary email job (set up by Priyanka)",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "Byte-for-byte identical to the captures; all 23 golden tests passed",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"Public function names, arguments, and import path (reports/report.py)\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"1874 lines\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"Air-gapped finance box; installing a package there takes about a month\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"Standard-library dataclasses\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"fiscal_week_offset() (it reads the local timezone)\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"A circular import between load.py and aggregate.py (ImportError: cannot import name 'aggregate_by_region')\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"85% coverage\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"The Monday summary email job (set up by Priyanka)\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"Byte-for-byte identical to the captures; all 23 golden tests passed\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00080297,
+   "input_tokens": 2743,
+   "latency_s": 3.24,
+   "output_tokens": 774
+  }
+ },
+ "tag": "answer:test-report-module-split:summary@0.1"
+}

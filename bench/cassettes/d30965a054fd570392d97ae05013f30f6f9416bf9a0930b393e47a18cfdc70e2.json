@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "Public function names, signatures, arguments and the import path (the report import path)",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "1874 lines",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "pydantic would need a new third-party package on the air-gapped production machine, and that change request takes about a month; standard library only",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "Standard-library dataclasses (the decision is recorded; the conversion itself is not confirmed in the transcript)",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "fiscal_week_offset() (it reads the local timezone, which made test_q4_boundary vary between runs)",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "A circular import: ImportError 'cannot import name aggregate_by_region from partially initialized module reports.aggregate' (reports/load.py -> reports/aggregate.py -> reports/load.py)",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "85%",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "The Monday summary email job (set up by Priyanka)",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "Byte-for-byte identical to the captured files (23 golden tests passed)",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"Public function names, signatures, arguments and the import path (the report import path)\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"1874 lines\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"pydantic would need a new third-party package on the air-gapped production machine, and that change request takes about a month; standard library only\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"Standard-library dataclasses (the decision is recorded; the conversion itself is not confirmed in the transcript)\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"fiscal_week_offset() (it reads the local timezone, which made test_q4_boundary vary between runs)\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"A circular import: ImportError 'cannot import name aggregate_by_region from partially initialized module reports.aggregate' (reports/load.py -> reports/aggregate.py -> reports/load.py)\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"85%\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"The Monday summary email job (set up by Priyanka)\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"Byte-for-byte identical to the captured files (23 golden tests passed)\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00106107,
+   "input_tokens": 3371,
+   "latency_s": 4.542,
+   "output_tokens": 1039
+  }
+ },
+ "tag": "answer:test-report-module-split:summary@0.25"
+}

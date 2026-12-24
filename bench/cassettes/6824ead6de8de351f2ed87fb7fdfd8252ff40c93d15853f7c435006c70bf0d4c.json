@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "",
+     "found": false,
+     "id": "q1"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q2"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q3"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q4"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q5"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q6"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q7"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q8"
+    },
+    {
+     "answer": "Brightdesk",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":false,\"answer\":\"\"},{\"id\":\"q2\",\"found\":false,\"answer\":\"\"},{\"id\":\"q3\",\"found\":false,\"answer\":\"\"},{\"id\":\"q4\",\"found\":false,\"answer\":\"\"},{\"id\":\"q5\",\"found\":false,\"answer\":\"\"},{\"id\":\"q6\",\"found\":false,\"answer\":\"\"},{\"id\":\"q7\",\"found\":false,\"answer\":\"\"},{\"id\":\"q8\",\"found\":false,\"answer\":\"\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"Brightdesk\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00080787,
+   "input_tokens": 3310,
+   "latency_s": 2.786,
+   "output_tokens": 557
+  }
+ },
+ "tag": "answer:test-charity-helpdesk:truncate_recent@0.1"
+}

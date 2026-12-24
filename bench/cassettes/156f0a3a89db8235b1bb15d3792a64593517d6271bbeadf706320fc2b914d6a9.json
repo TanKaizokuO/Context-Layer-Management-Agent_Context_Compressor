@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "",
+     "found": false,
+     "id": "q1"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q2"
+    },
+    {
+     "answer": "96415",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q4"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q5"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q6"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q7"
+    },
+    {
+     "answer": "Turned off thumbnail regeneration for bulk imports via the bulk_regen feature flag (set to false, propagated to 6/6 workers), with no deploy.",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "All dead-letter messages were replayed and resized: 37 replayed, 37 resized, 0 failed; no uploads were lost and the originals were never touched.",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":false,\"answer\":\"\"},{\"id\":\"q2\",\"found\":false,\"answer\":\"\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"96415\"},{\"id\":\"q4\",\"found\":false,\"answer\":\"\"},{\"id\":\"q5\",\"found\":false,\"answer\":\"\"},{\"id\":\"q6\",\"found\":false,\"answer\":\"\"},{\"id\":\"q7\",\"found\":false,\"answer\":\"\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"Turned off thumbnail regeneration for bulk imports via the bulk_regen feature flag (set to false, propagated to 6/6 workers), with no deploy.\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"All dead-letter messages were replayed and resized: 37 replayed, 37 resized, 0 failed; no uploads were lost and the originals were never touched.\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0016074700000000002,
+   "input_tokens": 6093,
+   "latency_s": 5.057,
+   "output_tokens": 1043
+  }
+ },
+ "tag": "answer:test-thumbnail-backlog:truncate_recent@0.25"
+}

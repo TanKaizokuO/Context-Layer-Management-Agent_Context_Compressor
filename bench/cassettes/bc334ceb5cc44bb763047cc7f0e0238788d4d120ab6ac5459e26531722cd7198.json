@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "RabbitMQ",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "INC-5531",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "184220 messages (resize.requests)",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "Rolling back image-resizer 2.41.0 to 2.40.3",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "Profile photos in the mobile app",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "SEV2",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "Each worker holds a Postgres connection; the database was already at 188 of 200 connections, so more workers would exhaust the limit and take down the rest of the site.",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "Turning off the bulk_regen feature flag (thumbnail regeneration for bulk imports), set true -> false",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "All 37 were replayed from resize.dead and resized successfully (0 failed); no uploads were lost and the originals were never touched.",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"RabbitMQ\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"INC-5531\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"184220 messages (resize.requests)\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"Rolling back image-resizer 2.41.0 to 2.40.3\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"Profile photos in the mobile app\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"SEV2\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"Each worker holds a Postgres connection; the database was already at 188 of 200 connections, so more workers would exhaust the limit and take down the rest of the site.\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"Turning off the bulk_regen feature flag (thumbnail regeneration for bulk imports), set true -> false\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"All 37 were replayed from resize.dead and resized successfully (0 failed); no uploads were lost and the originals were never touched.\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00408177,
+   "input_tokens": 19207,
+   "latency_s": 4.273,
+   "output_tokens": 746
+  }
+ },
+ "tag": "answer:test-thumbnail-backlog:full"
+}

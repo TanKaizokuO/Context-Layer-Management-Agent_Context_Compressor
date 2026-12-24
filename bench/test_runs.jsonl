@@ -1,0 +1,6 @@
+{"at": "2026-12-24T08:45:07+00:00", "run_id": "test-claude-code-658dfc18", "split": "test", "event": "start", "git_commit": "903b6b40e161aa347503414a660b6b14a88db593", "dataset_sha256": "3ba19e2a658a2d4149b959dfee8a9f93ca42bfeb3cd52e98f113ee8b538778a6"}
+{"at": "2026-12-24T08:46:00+00:00", "run_id": "test-claude-code-658dfc18", "split": "test", "event": "stop", "calls": 8, "cause": "KeyboardInterrupt"}
+{"at": "2026-12-24T08:46:23+00:00", "run_id": "test-claude-code-658dfc18", "split": "test", "event": "resume", "git_commit": "903b6b40e161aa347503414a660b6b14a88db593", "dataset_sha256": "3ba19e2a658a2d4149b959dfee8a9f93ca42bfeb3cd52e98f113ee8b538778a6"}
+{"at": "2026-12-24T08:53:20+00:00", "run_id": "test-claude-code-658dfc18", "split": "test", "event": "complete", "calls": 53}
+{"at": "2026-12-24T08:53:20+00:00", "run_id": "longmemeval-claude-code-0776cb6b", "split": "longmemeval", "event": "start", "git_commit": "903b6b40e161aa347503414a660b6b14a88db593-dirty", "dataset_sha256": "821a2034d219ab45846873dd14c14f12cfe7776e73527a483f9dac095d38620c"}
+{"at": "2026-12-24T09:02:10+00:00", "run_id": "longmemeval-claude-code-0776cb6b", "split": "longmemeval", "event": "complete", "calls": 87}

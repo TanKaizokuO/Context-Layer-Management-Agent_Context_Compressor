@@ -66,7 +66,16 @@ uv run ctxlayer compress session.jsonl --with summary --budget 1500 --max-calls 
 
 ## Results
 
-<!-- result: headline -->
+**The one-call `summary` beat our `ledger` on both sets.** Fact recall at a budget of 0.25:
+
+| Set | `summary` | `ledger` | `truncate_recent` |
+|---|---|---|---|
+| Synthetic transcripts | 0.95 | 0.84 | 0.23 |
+| LongMemEval subset | 0.90 | 0.70 | 0.10 |
+
+On the development transcripts the ledger had been ahead (0.96 against 0.92). That lead did not
+hold. The reports give no interval for `summary` minus `ledger`, so we do not claim that the
+difference is significant.
 
 Fact recall is the share of the eligible facts that are still answered correctly. A fact is
 eligible if it is answered correctly with the full transcript and not without it, so `full` is 1
@@ -79,20 +88,67 @@ Where the interval of a difference includes 0, there is no measurable difference
 
 5 test transcripts with 10 questions each, scored by code.
 
-<!-- result: synthetic-table -->
+43 of the 50 questions are eligible.
+
+| Condition | Fact recall (95% Wilson) | Minus truncate_recent (95% bootstrap) | Corruption | False memory | Raw accuracy | Size / source | Over budget |
+|---|---|---|---|---|---|---|---|
+| full | 1.00 [0.92, 1.00] | - | 0.00 | 0.00 | 0.96 | 1.00 | 0 |
+| none | 0.00 [0.00, 0.08] | - | 0.00 | 0.00 | 0.10 | 0.00 | 0 |
+| truncate_recent@0.25 | 0.23 [0.13, 0.38] | - | 0.02 | 0.00 | 0.32 | 0.25 | 0 |
+| truncate_recent@0.1 | 0.09 [0.04, 0.22] | - | 0.00 | 0.00 | 0.20 | 0.10 | 0 |
+| random_turns@0.25 | 0.70 [0.55, 0.81] | +0.47 [+0.34, +0.57] | 0.07 | 0.00 | 0.72 | 0.23 | 0 |
+| random_turns@0.1 | 0.79 [0.65, 0.89] | +0.70 [+0.60, +0.77] | 0.00 | 0.00 | 0.80 | 0.08 | 0 |
+| summary@0.25 | 0.95 [0.85, 0.99] | +0.72 [+0.68, +0.76] | 0.05 | 0.00 | 0.94 | 0.11 | 0 |
+| summary@0.1 | 1.00 [0.92, 1.00] | +0.91 [+0.88, +0.95] | 0.00 | 0.00 | 0.98 | 0.07 | 0 |
+| ledger@0.25 | 0.84 [0.70, 0.92] | +0.60 [+0.45, +0.73] | 0.05 | 0.00 | 0.84 | 0.07 | 0 |
+| ledger@0.1 | 0.84 [0.70, 0.92] | +0.74 [+0.64, +0.85] | 0.05 | 0.00 | 0.84 | 0.07 | 0 |
+
+`ledger@0.25` and `ledger@0.1` are the same packets, because the ledger fitted under the smaller
+budget. `summary@0.1` scoring above `summary@0.25` is within noise.
 
 ### LongMemEval subset
 
 12 questions written by other people, scored by an LLM judge.
 
-<!-- result: longmemeval-table -->
+10 of the 12 questions are eligible.
+
+| Condition | Fact recall (95% Wilson) | Minus truncate_recent (95% bootstrap) | Corruption | False memory | Raw accuracy | Size / source | Over budget |
+|---|---|---|---|---|---|---|---|
+| full | 1.00 [0.72, 1.00] | - | 0.00 | n/a | 0.83 | 1.00 | 0 |
+| none | 0.00 [0.00, 0.28] | - | 0.00 | n/a | 0.00 | 0.00 | 0 |
+| truncate_recent@0.25 | 0.10 [0.02, 0.40] | - | 0.00 | n/a | 0.08 | 0.25 | 0 |
+| summary@0.25 | 0.90 [0.60, 0.98] | +0.80 [+0.50, +1.00] | 0.10 | n/a | 0.75 | 0.13 | 0 |
+| ledger@0.25 | 0.70 [0.40, 0.89] | +0.60 [+0.30, +0.90] | 0.10 | n/a | 0.58 | 0.10 | 0 |
 
 ### How far to trust this
 
 The samples are small, so the intervals are wide. An LLM wrote the synthetic transcripts, and the
-same model family compresses and answers. [docs/benchmark.md](docs/benchmark.md) has the setup,
-the losses per category, a lost fact in full and all the limits.
-[docs/metric.md](docs/metric.md) defines every number.
+same model family compresses and answers. Most tokens of the synthetic transcripts are bulky tool
+output, so their scores mainly measure leaving it out, not how well a long conversation is
+compressed (keeping random turns alone scored 0.70 and 0.79).
+[docs/benchmark.md](docs/benchmark.md) has the setup, the losses per category, a lost fact in full
+and all the limits. [docs/metric.md](docs/metric.md) defines every number.
+
+## Use it as an agent skill
+
+[skills/compress-context](skills/compress-context/SKILL.md) is the ledger's checks as an Agent
+Skill. Copy the folder into your project:
+
+```sh
+mkdir -p your-project/.claude/skills
+cp -r skills/compress-context your-project/.claude/skills/
+```
+
+It needs Python 3.11+. The agent writes the facts itself, and the script checks and packs them with
+no model call of its own. The tables above do not measure the skill. Its limits:
+
+- It does not shrink the agent's live context window.
+- A fact the agent did not write down is not detected.
+- It checks the quote and the numbers, not that the sentence means what the source says.
+- Facts checked against the agent's own notes are not checked against the original.
+- It does not parse Claude Code's own session files.
+
+`make skill` rebuilds the skill's copy of the pack code from `src/`.
 
 ## Reproduce
 
@@ -108,8 +164,6 @@ in [docs/benchmark.md](docs/benchmark.md#run-it-live).
 
 ## More
 
-- [skills/compress-context](skills/compress-context/SKILL.md): the ledger's checks as an Agent
-  Skill. The agent writes the facts, so it needs no extra model call.
 - [docs/providers.md](docs/providers.md): where model calls go.
 - [docs/lingua.md](docs/lingua.md): the optional LLMLingua-2 compressor, not in the tables above.
 - [docs/decisions.md](docs/decisions.md): design decisions and their reasons.

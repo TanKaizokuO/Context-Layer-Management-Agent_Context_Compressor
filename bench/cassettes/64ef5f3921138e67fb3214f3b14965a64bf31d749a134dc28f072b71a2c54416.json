@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "",
+     "found": false,
+     "id": "q1"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q2"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q3"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q4"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q5"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q6"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q7"
+    },
+    {
+     "answer": "The Monday summary email job, set up by Priyanka",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "All golden outputs were byte-for-byte identical to the captured files",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":false,\"answer\":\"\"},{\"id\":\"q2\",\"found\":false,\"answer\":\"\"},{\"id\":\"q3\",\"found\":false,\"answer\":\"\"},{\"id\":\"q4\",\"found\":false,\"answer\":\"\"},{\"id\":\"q5\",\"found\":false,\"answer\":\"\"},{\"id\":\"q6\",\"found\":false,\"answer\":\"\"},{\"id\":\"q7\",\"found\":false,\"answer\":\"\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"The Monday summary email job, set up by Priyanka\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"All golden outputs were byte-for-byte identical to the captured files\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00133037,
+   "input_tokens": 5715,
+   "latency_s": 3.145,
+   "output_tokens": 640
+  }
+ },
+ "tag": "answer:test-report-module-split:truncate_recent@0.25"
+}

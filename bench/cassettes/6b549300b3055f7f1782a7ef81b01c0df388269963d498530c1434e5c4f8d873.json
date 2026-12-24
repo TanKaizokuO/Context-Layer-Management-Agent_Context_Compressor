@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "RabbitMQ",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "INC-5531",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q3"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q4"
+    },
+    {
+     "answer": "Profile photos",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "SEV2",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "Five of six workers wait on a row lock on the same per-account counter row, which a bulk importer account floods, so more workers would just queue on that lock.",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "Turning off thumbnail regeneration for bulk imports via the bulk_regen feature flag (set to false)",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "All were replayed and resized successfully; no uploads were lost and the originals were never touched.",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"RabbitMQ\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"INC-5531\"},{\"id\":\"q3\",\"found\":false,\"answer\":\"\"},{\"id\":\"q4\",\"found\":false,\"answer\":\"\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"Profile photos\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"SEV2\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"Five of six workers wait on a row lock on the same per-account counter row, which a bulk importer account floods, so more workers would just queue on that lock.\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"Turning off thumbnail regeneration for bulk imports via the bulk_regen feature flag (set to false)\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"All were replayed and resized successfully; no uploads were lost and the originals were never touched.\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0015573700000000002,
+   "input_tokens": 6025,
+   "latency_s": 4.547,
+   "output_tokens": 970
+  }
+ },
+ "tag": "answer:test-thumbnail-backlog:random_turns@0.25"
+}

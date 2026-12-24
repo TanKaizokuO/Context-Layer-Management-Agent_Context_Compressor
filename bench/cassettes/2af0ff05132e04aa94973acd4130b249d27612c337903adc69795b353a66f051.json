@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "",
+     "found": false,
+     "id": "q1"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q2"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q3"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q4"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q5"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q6"
+    },
+    {
+     "answer": "X-Request-Token",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "The calendar sync worker (run by Ines)",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "Yusuf signed off on the draft and only asked for a timezone field on rooms (added as an IANA name).",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":false,\"answer\":\"\"},{\"id\":\"q2\",\"found\":false,\"answer\":\"\"},{\"id\":\"q3\",\"found\":false,\"answer\":\"\"},{\"id\":\"q4\",\"found\":false,\"answer\":\"\"},{\"id\":\"q5\",\"found\":false,\"answer\":\"\"},{\"id\":\"q6\",\"found\":false,\"answer\":\"\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"X-Request-Token\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"The calendar sync worker (run by Ines)\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"Yusuf signed off on the draft and only asked for a timezone field on rooms (added as an IANA name).\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0014029700000000001,
+   "input_tokens": 5933,
+   "latency_s": 3.572,
+   "output_tokens": 698
+  }
+ },
+ "tag": "answer:test-room-booking-api:truncate_recent@0.25"
+}

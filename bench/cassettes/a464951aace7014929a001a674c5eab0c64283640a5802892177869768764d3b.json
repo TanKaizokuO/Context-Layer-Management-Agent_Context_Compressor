@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "Randomised studies only; Dr. Haddad won't look at observational studies.",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "Far too broad: 'nap AND memory' returned 4,812 records, mostly shift work, infant sleep and animal studies.",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "Participants were nurses on rotating night shifts, so their baseline sleep was disrupted and not comparable with rested adults.",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q4"
+    },
+    {
+     "answer": "Random-effects model.",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "January 16.",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "Sana's tab (second coder on the extraction sheet).",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "Hedges g of 0.31.",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"Randomised studies only; Dr. Haddad won't look at observational studies.\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"Far too broad: 'nap AND memory' returned 4,812 records, mostly shift work, infant sleep and animal studies.\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"Participants were nurses on rotating night shifts, so their baseline sleep was disrupted and not comparable with rested adults.\"},{\"id\":\"q4\",\"found\":false,\"answer\":\"\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"Random-effects model.\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"January 16.\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"Sana's tab (second coder on the extraction sheet).\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"Hedges g of 0.31.\"},{\"id\":\"q9\",\"found\":false,\"answer\":\"\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0014415200000000002,
+   "input_tokens": 10400,
+   "latency_s": 4.567,
+   "output_tokens": 864
+  }
+ },
+ "tag": "answer:test-napping-review:random_turns@0.25"
+}

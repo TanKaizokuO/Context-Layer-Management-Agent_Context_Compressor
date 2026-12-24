@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "The public function signatures: same names, same arguments, and the same import path (report.py stays a re-exporting fa\u00e7ade).",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q2"
+    },
+    {
+     "answer": "The machine is air-gapped, and getting a new package onto it takes a change request and about a month.",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "Standard-library dataclasses.",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "fiscal_week_offset() (it reads the local timezone; the unstable output was test_q4_boundary).",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "It caused a circular import between the loader and the aggregator.",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "85% (raised from the proposed 70%).",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "The Monday summary email job, set up by Priyanka.",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "All golden outputs were byte-for-byte identical after the split.",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"The public function signatures: same names, same arguments, and the same import path (report.py stays a re-exporting fa\u00e7ade).\"},{\"id\":\"q2\",\"found\":false,\"answer\":\"\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"The machine is air-gapped, and getting a new package onto it takes a change request and about a month.\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"Standard-library dataclasses.\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"fiscal_week_offset() (it reads the local timezone; the unstable output was test_q4_boundary).\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"It caused a circular import between the loader and the aggregator.\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"85% (raised from the proposed 70%).\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"The Monday summary email job, set up by Priyanka.\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"All golden outputs were byte-for-byte identical after the split.\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00136867,
+   "input_tokens": 5494,
+   "latency_s": 3.875,
+   "output_tokens": 805
+  }
+ },
+ "tag": "answer:test-report-module-split:random_turns@0.25"
+}

@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "RabbitMQ",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "INC-5531",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "184220 messages",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "Rolling back image-resizer 2.41.0 to 2.40.3",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "Profile photos",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "SEV2",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "Postgres connection limit: 188 of 200 connections in use, each worker holds a connection, so more workers would exhaust the limit and take the rest of the site down",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "Disabling the bulk_regen feature flag (true to false)",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "Replayed from resize.dead to resize.requests: 37 replayed, 37 resized, 0 failed; no uploads lost and originals untouched",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"RabbitMQ\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"INC-5531\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"184220 messages\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"Rolling back image-resizer 2.41.0 to 2.40.3\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"Profile photos\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"SEV2\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"Postgres connection limit: 188 of 200 connections in use, each worker holds a connection, so more workers would exhaust the limit and take the rest of the site down\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"Disabling the bulk_regen feature flag (true to false)\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"Replayed from resize.dead to resize.requests: 37 replayed, 37 resized, 0 failed; no uploads lost and originals untouched\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0008492700000000001,
+   "input_tokens": 3057,
+   "latency_s": 3.325,
+   "output_tokens": 741
+  }
+ },
+ "tag": "answer:test-thumbnail-backlog:summary@0.1"
+}

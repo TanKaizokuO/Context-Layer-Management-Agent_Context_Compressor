@@ -1,0 +1,184 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "facts": [
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "has to be hosted in the EU. No exceptions",
+     "source_turns": [
+      "t0003"
+     ],
+     "supersedes": [],
+     "text": "Trustees require that anything holding details about the people the charity supports must be hosted in the EU, with no exceptions. This is a pass/fail test for any helpdesk product."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "QuillAssist is out: it only hosts in the US.",
+     "source_turns": [
+      "t0006"
+     ],
+     "supersedes": [],
+     "text": "QuillAssist was ruled out because it only hosts in the US, so it fails the EU hosting requirement."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "Brightdesk nonprofit plan: per agent, EU hosting included.",
+     "source_turns": [
+      "t0005",
+      "t0007"
+     ],
+     "supersedes": [],
+     "text": "Brightdesk hosts in Frankfurt and Dublin, and its nonprofit plan is priced per agent with EU hosting included."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "billed per ticket, 0.45 EUR each, unlimited staff seats",
+     "source_turns": [
+      "t0007",
+      "t0009"
+     ],
+     "supersedes": [],
+     "text": "Zenora Support's nonprofit plan is billed per ticket at 0.45 EUR each, with unlimited staff seats. It was rejected because the per-ticket billing would spike costs during the busy winter appeal months."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "Its nonprofit tier has no EU region, so it fails the trustees' test unless you pay the full commercial price.",
+     "source_turns": [
+      "t0007",
+      "t0011"
+     ],
+     "supersedes": [],
+     "text": "Helpmoor's nonprofit tier has no EU region, so it fails the trustees' test unless the full commercial price is paid."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "So we're going with Brightdesk.",
+     "source_turns": [
+      "t0032"
+     ],
+     "supersedes": [],
+     "text": "The charity chose Brightdesk as its helpdesk supplier, ruling out Zenora Support, Helpmoor and QuillAssist."
+    },
+    {
+     "kind": "value",
+     "priority": 1,
+     "quote": "Quote reference: BD-Q-7741",
+     "source_turns": [
+      "t0013"
+     ],
+     "supersedes": [],
+     "text": "Brightdesk quote reference BD-Q-7741: nonprofit plan, annual cost 4260 EUR, valid for 45 days."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "start on 1 March instead",
+     "source_turns": [
+      "t0012",
+      "t0028",
+      "t0029",
+      "t0030"
+     ],
+     "supersedes": [],
+     "text": "The original requested start date for the Brightdesk subscription was 1 February. It has since been changed to 1 March at the same price, because volunteer training is not yet booked."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "Start date changed to 1 March as requested. Price unchanged.",
+     "source_turns": [
+      "t0029",
+      "t0030",
+      "t0013"
+     ],
+     "supersedes": [],
+     "text": "The Brightdesk subscription now starts on 1 March at the same price of 4260 EUR (annual nonprofit plan)."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "warning: attachments are not supported by this importer",
+     "source_turns": [
+      "t0016",
+      "t0017"
+     ],
+     "supersedes": [],
+     "text": "A trial import of a mailbox export with the built-in importer brought across 8,904 messages but 0 attachments, because the importer does not support attachments. This is a problem because referral forms are attachments."
+    },
+    {
+     "kind": "open_item",
+     "priority": 1,
+     "quote": "asked about a migration service that keeps attachments",
+     "source_turns": [
+      "t0017",
+      "t0023",
+      "t0033"
+     ],
+     "supersedes": [],
+     "text": "Migrating attachments (such as referral forms) to Brightdesk is still unresolved. Brightdesk was asked about a migration service that keeps attachments, and the answer is pending."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "Trustee review result recorded in board folder: PASSED, no follow-up actions.",
+     "source_turns": [
+      "t0026",
+      "t0027"
+     ],
+     "supersedes": [],
+     "text": "Brightdesk's security questionnaire was completed and the trustees' review passed with no follow-up actions. The result is recorded in the board folder."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "Femi needs to move the rule to the new system before we redirect the inbox.",
+     "source_turns": [
+      "t0024",
+      "t0025"
+     ],
+     "supersedes": [],
+     "text": "Treasurer Femi maintains a forwarding rule on the shared inbox that feeds donation notices into the receipting spreadsheet. Femi must move this rule to the new system before the inbox is redirected, or donors stop getting receipts."
+    },
+    {
+     "kind": "open_item",
+     "priority": 2,
+     "quote": "the volunteer training isn't booked",
+     "source_turns": [
+      "t0028"
+     ],
+     "supersedes": [],
+     "text": "Volunteer training has not been booked yet, which is why the start moved to 1 March."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "Drafted. It recommends Brightdesk",
+     "source_turns": [
+      "t0033",
+      "t0034"
+     ],
+     "supersedes": [],
+     "text": "A one-page board summary was drafted recommending Brightdesk, explaining why the other three were ruled out, giving the annual cost and noting the open attachment-migration question. The user is sending it to the board."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"facts\":[{\"kind\":\"constraint\",\"text\":\"Trustees require that anything holding details about the people the charity supports must be hosted in the EU, with no exceptions. This is a pass/fail test for any helpdesk product.\",\"source_turns\":[\"t0003\"],\"quote\":\"has to be hosted in the EU. No exceptions\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"QuillAssist was ruled out because it only hosts in the US, so it fails the EU hosting requirement.\",\"source_turns\":[\"t0006\"],\"quote\":\"QuillAssist is out: it only hosts in the US.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Brightdesk hosts in Frankfurt and Dublin, and its nonprofit plan is priced per agent with EU hosting included.\",\"source_turns\":[\"t0005\",\"t0007\"],\"quote\":\"Brightdesk nonprofit plan: per agent, EU hosting included.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Zenora Support's nonprofit plan is billed per ticket at 0.45 EUR each, with unlimited staff seats. It was rejected because the per-ticket billing would spike costs during the busy winter appeal months.\",\"source_turns\":[\"t0007\",\"t0009\"],\"quote\":\"billed per ticket, 0.45 EUR each, unlimited staff seats\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Helpmoor's nonprofit tier has no EU region, so it fails the trustees' test unless the full commercial price is paid.\",\"source_turns\":[\"t0007\",\"t0011\"],\"quote\":\"Its nonprofit tier has no EU region, so it fails the trustees' test unless you pay the full commercial price.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"The charity chose Brightdesk as its helpdesk supplier, ruling out Zenora Support, Helpmoor and QuillAssist.\",\"source_turns\":[\"t0032\"],\"quote\":\"So we're going with Brightdesk.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"Brightdesk quote reference BD-Q-7741: nonprofit plan, annual cost 4260 EUR, valid for 45 days.\",\"source_turns\":[\"t0013\"],\"quote\":\"Quote reference: BD-Q-7741\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The original requested start date for the Brightdesk subscription was 1 February. It has since been changed to 1 March at the same price, because volunteer training is not yet booked.\",\"source_turns\":[\"t0012\",\"t0028\",\"t0029\",\"t0030\"],\"quote\":\"start on 1 March instead\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The Brightdesk subscription now starts on 1 March at the same price of 4260 EUR (annual nonprofit plan).\",\"source_turns\":[\"t0029\",\"t0030\",\"t0013\"],\"quote\":\"Start date changed to 1 March as requested. Price unchanged.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"A trial import of a mailbox export with the built-in importer brought across 8,904 messages but 0 attachments, because the importer does not support attachments. This is a problem because referral forms are attachments.\",\"source_turns\":[\"t0016\",\"t0017\"],\"quote\":\"warning: attachments are not supported by this importer\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"Migrating attachments (such as referral forms) to Brightdesk is still unresolved. Brightdesk was asked about a migration service that keeps attachments, and the answer is pending.\",\"source_turns\":[\"t0017\",\"t0023\",\"t0033\"],\"quote\":\"asked about a migration service that keeps attachments\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Brightdesk's security questionnaire was completed and the trustees' review passed with no follow-up actions. The result is recorded in the board folder.\",\"source_turns\":[\"t0026\",\"t0027\"],\"quote\":\"Trustee review result recorded in board folder: PASSED, no follow-up actions.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"Treasurer Femi maintains a forwarding rule on the shared inbox that feeds donation notices into the receipting spreadsheet. Femi must move this rule to the new system before the inbox is redirected, or donors stop getting receipts.\",\"source_turns\":[\"t0024\",\"t0025\"],\"quote\":\"Femi needs to move the rule to the new system before we redirect the inbox.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"Volunteer training has not been booked yet, which is why the start moved to 1 March.\",\"source_turns\":[\"t0028\"],\"quote\":\"the volunteer training isn't booked\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"A one-page board summary was drafted recommending Brightdesk, explaining why the other three were ruled out, giving the annual cost and noting the open attachment-migration question. The user is sending it to the board.\",\"source_turns\":[\"t0033\",\"t0034\"],\"quote\":\"Drafted. It recommends Brightdesk\",\"priority\":2,\"supersedes\":[]}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0051689200000000005,
+   "input_tokens": 16646,
+   "latency_s": 15.748,
+   "output_tokens": 4167
+  }
+ },
+ "tag": "ledger:test-charity-helpdesk:1"
+}

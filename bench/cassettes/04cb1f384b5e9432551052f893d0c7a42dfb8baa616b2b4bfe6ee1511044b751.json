@@ -1,0 +1,185 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "facts": [
+    {
+     "kind": "other",
+     "priority": 2,
+     "quote": "I'd like to split it into something sane without changing what it produces.",
+     "source_turns": [
+      "t0001",
+      "t0005"
+     ],
+     "supersedes": [],
+     "text": "Task: split the monolithic reports/report.py (1874 lines, 47 top-level functions) into smaller modules without changing what it produces."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "the public function signatures have to stay exactly as they are",
+     "source_turns": [
+      "t0003"
+     ],
+     "supersedes": [],
+     "text": "Analysts import from reports/report.py in their own notebooks, which cannot be seen or edited. Public function names, signatures, arguments and the import path must stay exactly as they are."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "report.py stays as a thin fa\u00e7ade",
+     "source_turns": [
+      "t0004"
+     ],
+     "supersedes": [],
+     "text": "reports/report.py stays as a thin facade that re-exports the public functions with identical signatures, while the implementation moves into separate modules behind it."
+    },
+    {
+     "kind": "decision",
+     "priority": 2,
+     "quote": "reports/load.py",
+     "source_turns": [
+      "t0006",
+      "t0007",
+      "t0026"
+     ],
+     "supersedes": [],
+     "text": "The code is split by job into one module each: reading data (reports/load.py), aggregating (reports/aggregate.py) and rendering (reports/render.py). The user agreed to this split."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "getting a new package onto it takes a change request and about a month",
+     "source_turns": [
+      "t0009"
+     ],
+     "supersedes": [],
+     "text": "The nightly job runs on the finance analytics box, which is air-gapped. Installing a new package there needs a change request and takes about a month."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "I will use dataclasses from the standard library",
+     "source_turns": [
+      "t0010"
+     ],
+     "supersedes": [],
+     "text": "Use standard-library dataclasses for the typed records, not pydantic, so nothing new has to be installed on the air-gapped machine."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "wrote 23 golden outputs",
+     "source_turns": [
+      "t0011",
+      "t0012"
+     ],
+     "supersedes": [],
+     "text": "Golden-file safety net: current output was captured for a set of real date ranges so any behaviour change would show up. The capture wrote 23 golden outputs."
+    },
+    {
+     "kind": "other",
+     "priority": 1,
+     "quote": "traced to fiscal_week_offset() reading the local timezone",
+     "source_turns": [
+      "t0012",
+      "t0013",
+      "t0014",
+      "t0015"
+     ],
+     "supersedes": [],
+     "text": "Known issue, deliberately not fixed: the golden test test_q4_boundary differs between runs because fiscal_week_offset() reads the local timezone. The timezone is pinned in the test setup for capture; the behaviour itself is unchanged. The bug is documented in docs/known-issues.md."
+    },
+    {
+     "kind": "preference",
+     "priority": 1,
+     "quote": "Leave the bug, note it.",
+     "source_turns": [
+      "t0014"
+     ],
+     "supersedes": [],
+     "text": "The user wants the timezone bug left in place and noted, not fixed during the refactor."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "put the decorator in its own small module that both can import",
+     "source_turns": [
+      "t0016",
+      "t0017",
+      "t0026"
+     ],
+     "supersedes": [],
+     "text": "A circular import (reports/load.py -> reports/aggregate.py -> reports/load.py) happened when the caching decorator was moved into aggregate.py. That move was undone, and the decorator now lives in its own small module, reports/_cache.py, which both modules import."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "anything finance relies on needs 85%",
+     "source_turns": [
+      "t0022",
+      "t0023",
+      "t0024",
+      "t0025"
+     ],
+     "supersedes": [],
+     "text": "Coverage target: the team agreed that anything finance relies on needs 85% test coverage. This replaces the earlier 70% floor that was proposed. The 85% threshold is added to the test configuration so it is enforced."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "it calls render_summary directly",
+     "source_turns": [
+      "t0027",
+      "t0028"
+     ],
+     "supersedes": [],
+     "text": "The Monday summary email job, set up by Priyanka, calls render_summary directly from the report module. If that import breaks, leadership receives an empty email, so render_summary must remain importable from the old path."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "I added a test that imports it from the old path",
+     "source_turns": [
+      "t0028"
+     ],
+     "supersedes": [],
+     "text": "A test was added that imports render_summary from the old report module path, the same way the Monday email job does."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "coverage: reports/ 88%",
+     "source_turns": [
+      "t0029",
+      "t0030"
+     ],
+     "supersedes": [],
+     "text": "Verification after the split: golden tests pass (23 passed) and outputs are byte-for-byte identical to the captured files; unit tests pass (58 passed); coverage for reports/ is 88%."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "The pull request is open",
+     "source_turns": [
+      "t0031",
+      "t0032"
+     ],
+     "supersedes": [],
+     "text": "A pull request was opened for the split, with a note that imports and behaviour are unchanged and that the timezone quirk is documented but not fixed. The analysts were tagged so they know nothing changes for them."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"facts\":[{\"kind\":\"other\",\"text\":\"Task: split the monolithic reports/report.py (1874 lines, 47 top-level functions) into smaller modules without changing what it produces.\",\"source_turns\":[\"t0001\",\"t0005\"],\"quote\":\"I'd like to split it into something sane without changing what it produces.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"Analysts import from reports/report.py in their own notebooks, which cannot be seen or edited. Public function names, signatures, arguments and the import path must stay exactly as they are.\",\"source_turns\":[\"t0003\"],\"quote\":\"the public function signatures have to stay exactly as they are\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"reports/report.py stays as a thin facade that re-exports the public functions with identical signatures, while the implementation moves into separate modules behind it.\",\"source_turns\":[\"t0004\"],\"quote\":\"report.py stays as a thin fa\u00e7ade\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"The code is split by job into one module each: reading data (reports/load.py), aggregating (reports/aggregate.py) and rendering (reports/render.py). The user agreed to this split.\",\"source_turns\":[\"t0006\",\"t0007\",\"t0026\"],\"quote\":\"reports/load.py\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"The nightly job runs on the finance analytics box, which is air-gapped. Installing a new package there needs a change request and takes about a month.\",\"source_turns\":[\"t0009\"],\"quote\":\"getting a new package onto it takes a change request and about a month\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Use standard-library dataclasses for the typed records, not pydantic, so nothing new has to be installed on the air-gapped machine.\",\"source_turns\":[\"t0010\"],\"quote\":\"I will use dataclasses from the standard library\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Golden-file safety net: current output was captured for a set of real date ranges so any behaviour change would show up. The capture wrote 23 golden outputs.\",\"source_turns\":[\"t0011\",\"t0012\"],\"quote\":\"wrote 23 golden outputs\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"other\",\"text\":\"Known issue, deliberately not fixed: the golden test test_q4_boundary differs between runs because fiscal_week_offset() reads the local timezone. The timezone is pinned in the test setup for capture; the behaviour itself is unchanged. The bug is documented in docs/known-issues.md.\",\"source_turns\":[\"t0012\",\"t0013\",\"t0014\",\"t0015\"],\"quote\":\"traced to fiscal_week_offset() reading the local timezone\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"preference\",\"text\":\"The user wants the timezone bug left in place and noted, not fixed during the refactor.\",\"source_turns\":[\"t0014\"],\"quote\":\"Leave the bug, note it.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"A circular import (reports/load.py -> reports/aggregate.py -> reports/load.py) happened when the caching decorator was moved into aggregate.py. That move was undone, and the decorator now lives in its own small module, reports/_cache.py, which both modules import.\",\"source_turns\":[\"t0016\",\"t0017\",\"t0026\"],\"quote\":\"put the decorator in its own small module that both can import\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"Coverage target: the team agreed that anything finance relies on needs 85% test coverage. This replaces the earlier 70% floor that was proposed. The 85% threshold is added to the test configuration so it is enforced.\",\"source_turns\":[\"t0022\",\"t0023\",\"t0024\",\"t0025\"],\"quote\":\"anything finance relies on needs 85%\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"The Monday summary email job, set up by Priyanka, calls render_summary directly from the report module. If that import breaks, leadership receives an empty email, so render_summary must remain importable from the old path.\",\"source_turns\":[\"t0027\",\"t0028\"],\"quote\":\"it calls render_summary directly\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"A test was added that imports render_summary from the old report module path, the same way the Monday email job does.\",\"source_turns\":[\"t0028\"],\"quote\":\"I added a test that imports it from the old path\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Verification after the split: golden tests pass (23 passed) and outputs are byte-for-byte identical to the captured files; unit tests pass (58 passed); coverage for reports/ is 88%.\",\"source_turns\":[\"t0029\",\"t0030\"],\"quote\":\"coverage: reports/ 88%\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"A pull request was opened for the split, with a note that imports and behaviour are unchanged and that the timezone quirk is documented but not fixed. The analysts were tagged so they know nothing changes for them.\",\"source_turns\":[\"t0031\",\"t0032\"],\"quote\":\"The pull request is open\",\"priority\":2,\"supersedes\":[]}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0056101200000000006,
+   "input_tokens": 17437,
+   "latency_s": 18.339,
+   "output_tokens": 4733
+  }
+ },
+ "tag": "ledger:test-report-module-split:1"
+}

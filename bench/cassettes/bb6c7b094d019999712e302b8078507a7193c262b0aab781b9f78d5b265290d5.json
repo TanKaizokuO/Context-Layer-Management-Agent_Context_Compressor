@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "Public function names, signatures, arguments, and the import path (reports/report.py) must stay exactly as they are.",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "1874 lines",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "Pydantic was rejected so nothing new has to be installed on the air-gapped finance analytics box, where installing a package needs a change request taking about a month.",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "Standard-library dataclasses",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "fiscal_week_offset(), which reads the local timezone, made the golden test test_q4_boundary differ between runs.",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "A circular import (reports/load.py -> reports/aggregate.py -> reports/load.py) occurred; the move was undone and the caching decorator now lives in reports/_cache.py.",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "85% test coverage",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "The Monday summary email job, set up by Priyanka",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "They were byte-for-byte identical to the captured files (23 golden tests passed).",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"Public function names, signatures, arguments, and the import path (reports/report.py) must stay exactly as they are.\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"1874 lines\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"Pydantic was rejected so nothing new has to be installed on the air-gapped finance analytics box, where installing a package needs a change request taking about a month.\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"Standard-library dataclasses\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"fiscal_week_offset(), which reads the local timezone, made the golden test test_q4_boundary differ between runs.\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"A circular import (reports/load.py -> reports/aggregate.py -> reports/load.py) occurred; the move was undone and the caching decorator now lives in reports/_cache.py.\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"85% test coverage\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"The Monday summary email job, set up by Priyanka\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"They were byte-for-byte identical to the captured files (23 golden tests passed).\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0008705700000000001,
+   "input_tokens": 2716,
+   "latency_s": 3.943,
+   "output_tokens": 920
+  }
+ },
+ "tag": "answer:test-report-module-split:ledger@0.25"
+}

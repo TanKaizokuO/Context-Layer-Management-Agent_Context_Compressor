@@ -1,0 +1,440 @@
+{
+  "warnings": [],
+  "split": "longmemeval",
+  "model": "claude-haiku-5-5",
+  "transcripts": 12,
+  "probes": 12,
+  "eligible": 10,
+  "eligible_share": 0.8333333333333334,
+  "test_runs": {
+    "runs": 1,
+    "starts": 1
+  },
+  "judge": {
+    "model": "claude-sonnet-5-6",
+    "matched": 40,
+    "total": 40,
+    "labels": {
+      "full": {
+        "correct": 10,
+        "stale_or_wrong": 1,
+        "declined": 1
+      },
+      "none": {
+        "correct": 0,
+        "stale_or_wrong": 0,
+        "declined": 12
+      },
+      "truncate_recent@0.25": {
+        "correct": 1,
+        "stale_or_wrong": 1,
+        "declined": 10
+      },
+      "summary@0.25": {
+        "correct": 9,
+        "stale_or_wrong": 2,
+        "declined": 1
+      },
+      "ledger@0.25": {
+        "correct": 7,
+        "stale_or_wrong": 2,
+        "declined": 3
+      }
+    }
+  },
+  "conditions": [
+    {
+      "name": "full",
+      "compressor": null,
+      "budget": null,
+      "correct": 10,
+      "recall": 1.0,
+      "recall_interval": [
+        0.7224672001371109,
+        1.0
+      ],
+      "difference_from_truncate_recent": null,
+      "corruption": 0.0,
+      "false_memory": null,
+      "raw_accuracy": 0.8333333333333334,
+      "size_of_source": 1.0,
+      "over_budget": 0,
+      "claude_ratio": 1.0,
+      "answer_usage": {
+        "calls": 12,
+        "input_tokens": 121516,
+        "output_tokens": 4698,
+        "latency_s": 29.803000000000004,
+        "cost_usd_est": 0.02506064
+      },
+      "compress_usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_s": 0.0,
+        "cost_usd_est": 0.0
+      }
+    },
+    {
+      "name": "none",
+      "compressor": null,
+      "budget": null,
+      "correct": 0,
+      "recall": 0.0,
+      "recall_interval": [
+        0.0,
+        0.27753279986288915
+      ],
+      "difference_from_truncate_recent": null,
+      "corruption": 0.0,
+      "false_memory": null,
+      "raw_accuracy": 0.0,
+      "size_of_source": 0.0,
+      "over_budget": 0,
+      "claude_ratio": 0.0,
+      "answer_usage": {
+        "calls": 12,
+        "input_tokens": 16936,
+        "output_tokens": 1062,
+        "latency_s": 14.425999999999998,
+        "cost_usd_est": 0.0023266400000000005
+      },
+      "compress_usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_s": 0.0,
+        "cost_usd_est": 0.0
+      }
+    },
+    {
+      "name": "truncate_recent@0.25",
+      "compressor": "truncate_recent",
+      "budget": 0.25,
+      "correct": 1,
+      "recall": 0.1,
+      "recall_interval": [
+        0.017876213095072892,
+        0.40415002679523837
+      ],
+      "difference_from_truncate_recent": null,
+      "corruption": 0.0,
+      "false_memory": null,
+      "raw_accuracy": 0.08333333333333333,
+      "size_of_source": 0.24993822203002408,
+      "over_budget": 0,
+      "claude_ratio": 0.24551539491298527,
+      "answer_usage": {
+        "calls": 12,
+        "input_tokens": 42612,
+        "output_tokens": 2316,
+        "latency_s": 19.191000000000003,
+        "cost_usd_est": 0.008088840000000002
+      },
+      "compress_usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_s": 0.0,
+        "cost_usd_est": 0.0
+      }
+    },
+    {
+      "name": "summary@0.25",
+      "compressor": "summary",
+      "budget": 0.25,
+      "correct": 9,
+      "recall": 0.9,
+      "recall_interval": [
+        0.5958499732047615,
+        0.9821237869049271
+      ],
+      "difference_from_truncate_recent": {
+        "estimate": 0.8,
+        "low": 0.5,
+        "high": 1.0,
+        "measurable": true
+      },
+      "corruption": 0.1,
+      "false_memory": null,
+      "raw_accuracy": 0.75,
+      "size_of_source": 0.1321430777784642,
+      "over_budget": 0,
+      "claude_ratio": 0.12690763052208837,
+      "answer_usage": {
+        "calls": 12,
+        "input_tokens": 30208,
+        "output_tokens": 3588,
+        "latency_s": 23.679,
+        "cost_usd_est": 0.006244040000000001
+      },
+      "compress_usage": {
+        "calls": 12,
+        "input_tokens": 118362,
+        "output_tokens": 18916,
+        "latency_s": 92.116,
+        "cost_usd_est": 0.033128000000000005
+      }
+    },
+    {
+      "name": "ledger@0.25",
+      "compressor": "ledger",
+      "budget": 0.25,
+      "correct": 7,
+      "recall": 0.7,
+      "recall_interval": [
+        0.39677814746114537,
+        0.892208732593699
+      ],
+      "difference_from_truncate_recent": {
+        "estimate": 0.6,
+        "low": 0.3,
+        "high": 0.9,
+        "measurable": true
+      },
+      "corruption": 0.1,
+      "false_memory": null,
+      "raw_accuracy": 0.5833333333333334,
+      "size_of_source": 0.09957064310866745,
+      "over_budget": 0,
+      "claude_ratio": 0.08897494740868235,
+      "answer_usage": {
+        "calls": 12,
+        "input_tokens": 26241,
+        "output_tokens": 2793,
+        "latency_s": 20.212000000000003,
+        "cost_usd_est": 0.00505314
+      },
+      "compress_usage": {
+        "calls": 12,
+        "input_tokens": 127681,
+        "output_tokens": 44864,
+        "latency_s": 176.16400000000002,
+        "cost_usd_est": 0.04504284
+      }
+    }
+  ],
+  "recall_by_category": {
+    "full": {
+      "knowledge-update": 1.0,
+      "multi-session": 1.0,
+      "single-session-user": 1.0,
+      "temporal-reasoning": 1.0
+    },
+    "none": {
+      "knowledge-update": 0.0,
+      "multi-session": 0.0,
+      "single-session-user": 0.0,
+      "temporal-reasoning": 0.0
+    },
+    "truncate_recent@0.25": {
+      "knowledge-update": 0.0,
+      "multi-session": 0.0,
+      "single-session-user": 0.3333333333333333,
+      "temporal-reasoning": 0.0
+    },
+    "summary@0.25": {
+      "knowledge-update": 1.0,
+      "multi-session": 0.5,
+      "single-session-user": 1.0,
+      "temporal-reasoning": 1.0
+    },
+    "ledger@0.25": {
+      "knowledge-update": 0.5,
+      "multi-session": 0.0,
+      "single-session-user": 1.0,
+      "temporal-reasoning": 1.0
+    }
+  },
+  "failures": [
+    {
+      "condition": "full",
+      "transcript_id": "07741c45",
+      "probe_id": "q1",
+      "category": "knowledge-update",
+      "outcome": "wrong",
+      "eligible": false,
+      "answer": "Under the bed; they plan to move them to a shoe rack in the closet."
+    },
+    {
+      "condition": "full",
+      "transcript_id": "09ba9854",
+      "probe_id": "q1",
+      "category": "multi-session",
+      "outcome": "lost",
+      "eligible": false,
+      "answer": ""
+    },
+    {
+      "condition": "truncate_recent@0.25",
+      "transcript_id": "58bf7951",
+      "probe_id": "q1",
+      "category": "single-session-user",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "truncate_recent@0.25",
+      "transcript_id": "ad7109d1",
+      "probe_id": "q1",
+      "category": "single-session-user",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "truncate_recent@0.25",
+      "transcript_id": "07741c45",
+      "probe_id": "q1",
+      "category": "knowledge-update",
+      "outcome": "lost",
+      "eligible": false,
+      "answer": ""
+    },
+    {
+      "condition": "truncate_recent@0.25",
+      "transcript_id": "b6019101",
+      "probe_id": "q1",
+      "category": "knowledge-update",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "truncate_recent@0.25",
+      "transcript_id": "6071bd76",
+      "probe_id": "q1",
+      "category": "knowledge-update",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "truncate_recent@0.25",
+      "transcript_id": "gpt4_d31cdae3",
+      "probe_id": "q1",
+      "category": "temporal-reasoning",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "truncate_recent@0.25",
+      "transcript_id": "gpt4_4edbafa2",
+      "probe_id": "q1",
+      "category": "temporal-reasoning",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "truncate_recent@0.25",
+      "transcript_id": "bcbe585f",
+      "probe_id": "q1",
+      "category": "temporal-reasoning",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "truncate_recent@0.25",
+      "transcript_id": "720133ac",
+      "probe_id": "q1",
+      "category": "multi-session",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "truncate_recent@0.25",
+      "transcript_id": "gpt4_7fce9456",
+      "probe_id": "q1",
+      "category": "multi-session",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "truncate_recent@0.25",
+      "transcript_id": "09ba9854",
+      "probe_id": "q1",
+      "category": "multi-session",
+      "outcome": "wrong",
+      "eligible": false,
+      "answer": "About $30\u2013$40 (taxi ~$60 minus train ~$20\u2013$30)"
+    },
+    {
+      "condition": "summary@0.25",
+      "transcript_id": "07741c45",
+      "probe_id": "q1",
+      "category": "knowledge-update",
+      "outcome": "lost",
+      "eligible": false,
+      "answer": ""
+    },
+    {
+      "condition": "summary@0.25",
+      "transcript_id": "gpt4_7fce9456",
+      "probe_id": "q1",
+      "category": "multi-session",
+      "outcome": "wrong",
+      "eligible": true,
+      "answer": "5, including the townhouse (bungalow Jan 22, Cedar Creek Feb 1, 1-bedroom condo Feb 10, 2-bedroom condo Feb 15, townhouse Feb 22). Excluding the townhouse, 4."
+    },
+    {
+      "condition": "summary@0.25",
+      "transcript_id": "09ba9854",
+      "probe_id": "q1",
+      "category": "multi-session",
+      "outcome": "wrong",
+      "eligible": false,
+      "answer": "About \u00a512,000\u201317,000 (roughly $110\u2013190) less. This uses the N'EX fare to Shinjuku (\u00a53,020, about $28) against a daytime taxi from Narita (\u00a515,000\u201320,000, about $140\u2013220). These 2023 figures are unverified and likely out of date, and the hotel's location (Shinjuku) was not confirmed in the later session."
+    },
+    {
+      "condition": "ledger@0.25",
+      "transcript_id": "07741c45",
+      "probe_id": "q1",
+      "category": "knowledge-update",
+      "outcome": "wrong",
+      "eligible": false,
+      "answer": "Under your bed"
+    },
+    {
+      "condition": "ledger@0.25",
+      "transcript_id": "6071bd76",
+      "probe_id": "q1",
+      "category": "knowledge-update",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "ledger@0.25",
+      "transcript_id": "720133ac",
+      "probe_id": "q1",
+      "category": "multi-session",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "ledger@0.25",
+      "transcript_id": "gpt4_7fce9456",
+      "probe_id": "q1",
+      "category": "multi-session",
+      "outcome": "wrong",
+      "eligible": true,
+      "answer": "5 in total, including the Brookside townhouse (viewed Feb 22, offer Feb 25). The other 4 were the Oakwood bungalow (Jan 22), Cedar Creek property (Feb 1), downtown 1-bedroom condo (Feb 10), and 2-bedroom condo (Feb 15)."
+    },
+    {
+      "condition": "ledger@0.25",
+      "transcript_id": "09ba9854",
+      "probe_id": "q1",
+      "category": "multi-session",
+      "outcome": "lost",
+      "eligible": false,
+      "answer": ""
+    }
+  ]
+}

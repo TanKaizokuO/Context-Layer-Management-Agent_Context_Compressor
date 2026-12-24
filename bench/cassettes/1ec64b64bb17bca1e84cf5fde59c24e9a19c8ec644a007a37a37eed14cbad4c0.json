@@ -1,0 +1,181 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "facts": [
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "don't restart RabbitMQ",
+     "source_turns": [
+      "t0003"
+     ],
+     "supersedes": [],
+     "text": "Do not restart RabbitMQ. The billing consumers share it and do not reconnect cleanly."
+    },
+    {
+     "kind": "value",
+     "priority": 1,
+     "quote": "INC-5531. I opened it as SEV3",
+     "source_turns": [
+      "t0003",
+      "t0015",
+      "t0016"
+     ],
+     "supersedes": [],
+     "text": "The incident ticket is INC-5531. It was opened as SEV3 and later raised to SEV2 because customer profile photos are affected."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "resize.requests    184220     6           95          11",
+     "source_turns": [
+      "t0005"
+     ],
+     "supersedes": [],
+     "text": "Queue state at the start of the incident: resize.requests had 184220 messages, 6 consumers, publish 95/s and ack 11/s. The queue was growing."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "resize.dead        37         0           0           0",
+     "source_turns": [
+      "t0005"
+     ],
+     "supersedes": [],
+     "text": "resize.dead held 37 messages with 0 consumers at the start of the incident. billing.events was healthy with 4 messages and 3 consumers."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "today 14:05  image-resizer 2.41.0  (adds AVIF output variant)",
+     "source_turns": [
+      "t0007",
+      "t0008"
+     ],
+     "supersedes": [],
+     "text": "image-resizer 2.41.0 was deployed today at 14:05. It adds an AVIF output variant. It was suspected first, but it was not the cause."
+    },
+    {
+     "kind": "decision",
+     "priority": 2,
+     "quote": "rollback image-resizer 2.41.0 -> 2.40.3",
+     "source_turns": [
+      "t0009",
+      "t0010"
+     ],
+     "supersedes": [],
+     "text": "image-resizer was rolled back from 2.41.0 to 2.40.3, with all 6 workers replaced and status healthy. The user approved this rollback."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "The rollback did not help",
+     "source_turns": [
+      "t0012"
+     ],
+     "supersedes": [],
+     "text": "The rollback to 2.40.3 did not help. Ten minutes later the ack rate was still about 12/s and the queue kept climbing, so the new release was not the cause."
+    },
+    {
+     "kind": "other",
+     "priority": 1,
+     "quote": "new ones show up as grey circles",
+     "source_turns": [
+      "t0013"
+     ],
+     "supersedes": [],
+     "text": "Customer impact: profile photos in the mobile app all come from this resizer, so new ones show up as grey circles. The status page team reports customers are noticing."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "188 of its 200 connections",
+     "source_turns": [
+      "t0022"
+     ],
+     "supersedes": [],
+     "text": "Do not add workers yet. Each worker holds a Postgres connection while resizing, and the database was at 188 of its 200 connections. Adding 30 workers would exhaust the limit and take down the rest of the site."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "Five of six workers are waiting on a row lock",
+     "source_turns": [
+      "t0023",
+      "t0024"
+     ],
+     "supersedes": [],
+     "text": "Root cause of the slowdown: five of six workers were waiting on a row lock. They all update the same per-account counter row when a resize finishes, and one bulk importer account was sending most of the traffic. Postgres showed 5 transactionid lock waits and 1 ClientRead."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "bulk_regen: true -> false",
+     "source_turns": [
+      "t0026",
+      "t0027",
+      "t0028"
+     ],
+     "supersedes": [],
+     "text": "Mitigation chosen: turn off thumbnail regeneration for bulk imports via the feature flag bulk_regen, with interactive uploads continuing. The flag was set to false and propagated to all 6 workers. Imports are to be regenerated later at night."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "resize.requests    96415      6           14          71",
+     "source_turns": [
+      "t0029",
+      "t0030"
+     ],
+     "supersedes": [],
+     "text": "After bulk_regen was turned off, publish fell to 14/s and ack rose to 71/s. resize.requests had 96415 messages and the queue was draining, expected to empty in under half an hour."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "37 messages replayed, 37 resized, 0 failed",
+     "source_turns": [
+      "t0032",
+      "t0033"
+     ],
+     "supersedes": [],
+     "text": "Dead-letter replay: 37 messages were replayed from resize.dead to resize.requests, and all 37 resized with 0 failed. No uploads were lost, and the originals were never touched."
+    },
+    {
+     "kind": "open_item",
+     "priority": 1,
+     "quote": "We can regenerate the imports later at night.",
+     "source_turns": [
+      "t0026",
+      "t0030"
+     ],
+     "supersedes": [],
+     "text": "Open: the bulk_regen flag is still false. The bulk import thumbnails still need regenerating, planned for night. Re-enable the flag and confirm the queue has fully drained after that."
+    },
+    {
+     "kind": "decision",
+     "priority": 2,
+     "quote": "Added as the first action item",
+     "source_turns": [
+      "t0034",
+      "t0035"
+     ],
+     "supersedes": [],
+     "text": "Follow-up action items for the write-up: stop updating the per-account counter row inline (first action item), and add a per-account rate limit on imports. The write-up is planned for tomorrow."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"facts\":[{\"kind\":\"constraint\",\"text\":\"Do not restart RabbitMQ. The billing consumers share it and do not reconnect cleanly.\",\"source_turns\":[\"t0003\"],\"quote\":\"don't restart RabbitMQ\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"The incident ticket is INC-5531. It was opened as SEV3 and later raised to SEV2 because customer profile photos are affected.\",\"source_turns\":[\"t0003\",\"t0015\",\"t0016\"],\"quote\":\"INC-5531. I opened it as SEV3\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Queue state at the start of the incident: resize.requests had 184220 messages, 6 consumers, publish 95/s and ack 11/s. The queue was growing.\",\"source_turns\":[\"t0005\"],\"quote\":\"resize.requests    184220     6           95          11\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"resize.dead held 37 messages with 0 consumers at the start of the incident. billing.events was healthy with 4 messages and 3 consumers.\",\"source_turns\":[\"t0005\"],\"quote\":\"resize.dead        37         0           0           0\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"image-resizer 2.41.0 was deployed today at 14:05. It adds an AVIF output variant. It was suspected first, but it was not the cause.\",\"source_turns\":[\"t0007\",\"t0008\"],\"quote\":\"today 14:05  image-resizer 2.41.0  (adds AVIF output variant)\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"image-resizer was rolled back from 2.41.0 to 2.40.3, with all 6 workers replaced and status healthy. The user approved this rollback.\",\"source_turns\":[\"t0009\",\"t0010\"],\"quote\":\"rollback image-resizer 2.41.0 -> 2.40.3\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The rollback to 2.40.3 did not help. Ten minutes later the ack rate was still about 12/s and the queue kept climbing, so the new release was not the cause.\",\"source_turns\":[\"t0012\"],\"quote\":\"The rollback did not help\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"other\",\"text\":\"Customer impact: profile photos in the mobile app all come from this resizer, so new ones show up as grey circles. The status page team reports customers are noticing.\",\"source_turns\":[\"t0013\"],\"quote\":\"new ones show up as grey circles\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"Do not add workers yet. Each worker holds a Postgres connection while resizing, and the database was at 188 of its 200 connections. Adding 30 workers would exhaust the limit and take down the rest of the site.\",\"source_turns\":[\"t0022\"],\"quote\":\"188 of its 200 connections\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Root cause of the slowdown: five of six workers were waiting on a row lock. They all update the same per-account counter row when a resize finishes, and one bulk importer account was sending most of the traffic. Postgres showed 5 transactionid lock waits and 1 ClientRead.\",\"source_turns\":[\"t0023\",\"t0024\"],\"quote\":\"Five of six workers are waiting on a row lock\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Mitigation chosen: turn off thumbnail regeneration for bulk imports via the feature flag bulk_regen, with interactive uploads continuing. The flag was set to false and propagated to all 6 workers. Imports are to be regenerated later at night.\",\"source_turns\":[\"t0026\",\"t0027\",\"t0028\"],\"quote\":\"bulk_regen: true -> false\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"After bulk_regen was turned off, publish fell to 14/s and ack rose to 71/s. resize.requests had 96415 messages and the queue was draining, expected to empty in under half an hour.\",\"source_turns\":[\"t0029\",\"t0030\"],\"quote\":\"resize.requests    96415      6           14          71\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Dead-letter replay: 37 messages were replayed from resize.dead to resize.requests, and all 37 resized with 0 failed. No uploads were lost, and the originals were never touched.\",\"source_turns\":[\"t0032\",\"t0033\"],\"quote\":\"37 messages replayed, 37 resized, 0 failed\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"Open: the bulk_regen flag is still false. The bulk import thumbnails still need regenerating, planned for night. Re-enable the flag and confirm the queue has fully drained after that.\",\"source_turns\":[\"t0026\",\"t0030\"],\"quote\":\"We can regenerate the imports later at night.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Follow-up action items for the write-up: stop updating the per-account counter row inline (first action item), and add a per-account rate limit on imports. The write-up is planned for tomorrow.\",\"source_turns\":[\"t0034\",\"t0035\"],\"quote\":\"Added as the first action item\",\"priority\":2,\"supersedes\":[]}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00536242,
+   "input_tokens": 19456,
+   "latency_s": 13.499,
+   "output_tokens": 3430
+  }
+ },
+ "tag": "ledger:test-thumbnail-backlog:1"
+}
