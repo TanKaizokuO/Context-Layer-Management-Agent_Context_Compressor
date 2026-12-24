@@ -285,6 +285,11 @@ def _bench_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _bench_tradeoff(args: argparse.Namespace) -> int:
+    print(f"wrote {report.write_tradeoff(args.bench_dir)}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="ctxlayer",
@@ -368,9 +373,12 @@ def build_parser() -> argparse.ArgumentParser:
     show.add_argument(
         "--publish",
         action="store_true",
-        help="copy the run to <bench-dir>/results/tier1 and write its report there",
+        help="copy the run to <bench-dir>/results/tier1 (or tier2) and write its report there",
     )
     show.set_defaults(handler=_bench_report)
+    merge = actions.add_parser("tradeoff", help="merge tier 1 and tier 2 into one table")
+    merge.add_argument("--bench-dir", type=Path, default=Path("bench"), help="default: %(default)s")
+    merge.set_defaults(handler=_bench_tradeoff)
     fetch = actions.add_parser("fetch", help="download LongMemEval and check the subset ids")
     fetch.add_argument(
         "--cache-dir",

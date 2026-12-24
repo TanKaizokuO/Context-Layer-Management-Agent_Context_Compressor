@@ -129,6 +129,27 @@ compressed (keeping random turns alone scored 0.70 and 0.79).
 [docs/benchmark.md](docs/benchmark.md) has the setup, the losses per category, a lost fact in full
 and all the limits. [docs/metric.md](docs/metric.md) defines every number.
 
+## Trade-off
+
+What each compressor costs and takes, next to what it keeps. This adds two compressors that call
+no model: `extractive` (standard library) and `lingua` (LLMLingua-2 on the CPU). They were added
+after the tables above were published, so running them is a further use of the test data:
+[docs/benchmark.md](docs/benchmark.md#test-runs) counts every run.
+
+Cost is a list-price estimate, not a bill. Break-even turns is the number of later requests that
+must send the packet instead of the source to repay compressing; it ignores prompt caching. Local
+and API latency are not comparable. `not run` means there is no result.
+
+Synthetic transcripts:
+
+<!-- result: tier2-tradeoff-synthetic -->
+
+LongMemEval subset:
+
+<!-- result: tier2-tradeoff-longmemeval -->
+
+Which one to use: see [When to use which](docs/benchmark.md#when-to-use-which).
+
 ## Use it as an agent skill
 
 [skills/compress-context](skills/compress-context/SKILL.md) is the ledger's checks as an Agent
@@ -165,7 +186,7 @@ in [docs/benchmark.md](docs/benchmark.md#run-it-live).
 ## More
 
 - [docs/providers.md](docs/providers.md): where model calls go.
-- [docs/lingua.md](docs/lingua.md): the optional LLMLingua-2 compressor, not in the tables above.
+- [docs/lingua.md](docs/lingua.md): the optional LLMLingua-2 compressor, not in the tier 1 tables.
 - [docs/decisions.md](docs/decisions.md): design decisions and their reasons.
 
 ## What I'd do next

@@ -24,6 +24,7 @@ from ctxlayer.tokens import HeuristicCounter
 
 ROOT = Path(__file__).resolve().parents[2]
 TIER1 = ROOT / "bench/results/tier1"
+TIER2 = ROOT / "bench/results/tier2"
 FIXTURE = ROOT / "tests/fixtures/longmemeval_mini.json"
 COMPRESSORS = ("truncate_recent", "summary", "ledger")
 CALLS = 87  # 12 questions x 5 answers, 12 x 2 compressions, 60 answers / 20 per judge call
@@ -311,7 +312,24 @@ def test_the_committed_rows_give_the_committed_report(name: str) -> None:
     assert report.markdown(data) == (TIER1 / name / "report.md").read_text(encoding="utf-8")
 
 
+tier2_published = all((TIER2 / name / "rows.jsonl").exists() for name in SECTIONS)
+
+
 @published_only
 @pytest.mark.parametrize("path", ["README.md", "docs/benchmark.md"])
 def test_no_result_is_left_to_fill_in(path: str) -> None:
-    assert "<!-- result:" not in (ROOT / path).read_text(encoding="utf-8")
+    text = (ROOT / path).read_text(encoding="utf-8")
+    left = re.findall(r"<!-- result: (\S+) -->", text)
+    assert [name for name in left if tier2_published or not name.startswith("tier2-")] == []
+
+
+@pytest.mark.skipif(not tier2_published, reason="tier 2 is not published yet")
+def test_the_committed_trade_off_is_current_and_in_the_docs() -> None:
+    data = report.tradeoff(ROOT / "bench")
+    committed = (TIER2 / "tradeoff.json").read_text(encoding="utf-8")
+    assert json.dumps(data, indent=2) + "\n" == committed
+    assert report.tradeoff_markdown(data) == (TIER2 / "tradeoff.md").read_text(encoding="utf-8")
+    for path in ("README.md", "docs/benchmark.md"):
+        text = (ROOT / path).read_text(encoding="utf-8")
+        for split in data["splits"].values():
+            assert "\n".join(report.tradeoff_table(split["conditions"])) in text, path

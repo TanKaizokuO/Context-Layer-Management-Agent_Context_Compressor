@@ -11,6 +11,7 @@ import re
 from bisect import insort
 from collections import Counter
 from collections.abc import Sequence
+from time import perf_counter
 
 from ctxlayer.compressors.base import (
     Body,
@@ -21,7 +22,7 @@ from ctxlayer.compressors.base import (
     register,
 )
 from ctxlayer.tokens import TokenCounter
-from ctxlayer.types import Budget, Transcript, Turn
+from ctxlayer.types import Budget, Transcript, Turn, Usage
 
 # The space after a sentence. A list number that opens a line ("2. ") does not end one.
 SENTENCE_END = re.compile(r"(?<=[.!?])(?<!^\d\.)(?<!^\d\d\.)\s+")
@@ -76,6 +77,7 @@ class Extractive:
         self, transcript: Transcript, budget: Budget, *, pins: Sequence[str] = ()
     ) -> CompressionResult:
         def shrink(frame: Frame) -> Body:
+            started = perf_counter()
             turns = transcript.turns
             units = [(at, text) for at, turn in enumerate(turns) for text in _units(turn.content)]
             scores = _scores([text for _, text in units])
@@ -119,7 +121,8 @@ class Extractive:
                 for at, turn in enumerate(turns)
                 if not have[at] or have[at] < total[at]
             )
-            return Body(render(kept), dropped=dropped)
+            usage = Usage(latency_s=perf_counter() - started)
+            return Body(render(kept), usage=usage, dropped=dropped)
 
         return compress_within(transcript, budget, pins, self.counter, shrink)
 

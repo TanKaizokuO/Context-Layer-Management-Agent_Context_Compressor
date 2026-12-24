@@ -288,3 +288,9 @@ Notes for later phases:
   (generated tool output) holding 92% to 94% of the tokens, so the synthetic set mainly measures
   leaving those out.
 - No prompt was changed after the test run.
+
+## P10: Trade-off table, code only (2026-12-24)
+
+- `ctxlayer bench tradeoff` merges the tier 1 and tier 2 runs. `make check` (1149 passed) and
+  `make bench-replay` pass; tier 1 is unchanged byte for byte.
+- The live run (47 calls) has not been made. Until then the table shows `not run`.

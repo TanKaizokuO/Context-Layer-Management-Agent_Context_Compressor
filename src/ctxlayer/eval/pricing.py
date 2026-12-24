@@ -27,13 +27,27 @@ PRICES: dict[str, tuple[Price, Price]] = {
 }
 
 
-def cost_usd(model: str, input_tokens: int, output_tokens: int) -> float | None:
-    """Cost of one request, or None for a model that is not in the table.
+def cost_usd(model: str, input_tokens: int, output_tokens: int, requests: int = 1) -> float | None:
+    """Cost of `requests` requests with these token totals, or None for an unknown model.
 
-    The long-prompt price depends on each request, so do not pass the summed tokens of several.
+    The long-prompt price depends on each request, so several requests are priced at their mean
+    prompt size.
     """
     prices = PRICES.get(model)
     if prices is None:
         return None
-    price = prices[input_tokens > LONG_PROMPT_TOKENS]
+    price = prices[input_tokens > requests * LONG_PROMPT_TOKENS]
     return (input_tokens * price.input + output_tokens * price.output) / 1_000_000
+
+
+def break_even_turns(
+    compression_usd: float | None, saved_usd_per_turn: float | None
+) -> float | None:
+    """Later requests that must send the packet instead of the source to repay compression.
+
+    0 when compression cost nothing and saves something. None (shown as "n/a") when a price is
+    unknown or nothing is saved. Prompt caching is ignored.
+    """
+    if compression_usd is None or saved_usd_per_turn is None or saved_usd_per_turn <= 0:
+        return None
+    return compression_usd / saved_usd_per_turn

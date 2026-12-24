@@ -8,13 +8,14 @@ from __future__ import annotations
 import json
 import shutil
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict
 from pathlib import Path
+from statistics import median
 from typing import Any
 
 from ctxlayer.errors import CtxError
-from ctxlayer.eval import longmemeval, stats
+from ctxlayer.eval import longmemeval, pricing, stats
 from ctxlayer.eval.judge import LABELS
 from ctxlayer.eval.score import Outcome
 from ctxlayer.types import Usage
@@ -24,8 +25,11 @@ TEST_RUNS_NAME = "test_runs.jsonl"
 MARKDOWN_NAME = "report.md"
 JSON_NAME = "report.json"
 MANIFEST_NAME = "manifest.json"
-# The splits no prompt was tuned on, and the directory under `results/tier1/` each goes to.
+# The splits no prompt was tuned on, and the directory under `results/tier<n>/` each goes to.
 PUBLISHED = {"test": "synthetic", longmemeval.SPLIT: "longmemeval"}
+TIER2_COMPRESSORS = frozenset({"extractive", "lingua"})  # every other compressor is tier 1
+TRADEOFF_NAME = "tradeoff"
+NOT_RUN = "not run"
 FAKE_WATERMARK = "FAKE PROVIDER: NOT A RESULT"
 BASELINE = "truncate_recent"
 _ANSWER_LIMIT = 120
@@ -63,10 +67,20 @@ def read_test_runs(bench_dir: Path) -> list[dict[str, Any]]:
     return entries
 
 
-def count_test_runs(bench_dir: Path, split: str) -> dict[str, int]:
-    """Live runs of `split` so far, and how often they were started (resumes included)."""
+def tier_of(compressors: Iterable[str | None]) -> int:
+    return 2 if TIER2_COMPRESSORS.intersection(compressors) else 1
+
+
+def count_test_runs(bench_dir: Path, split: str, tier: int = 1) -> dict[str, int]:
+    """Live runs of `split` so far, and how often they were started (resumes included).
+
+    Counts the runs up to `tier`: a tier 1 report keeps its count when tier 2 is run later, and
+    tier 2 counts every run. An entry that names no compressors is from tier 1.
+    """
     events = Counter(
-        entry["event"] for entry in read_test_runs(bench_dir) if entry["split"] == split
+        entry["event"]
+        for entry in read_test_runs(bench_dir)
+        if entry["split"] == split and tier_of(entry.get("compressors", ())) <= tier
     )
     return {"runs": events["start"], "starts": events["start"] + events["resume"]}
 
@@ -110,6 +124,13 @@ def _judge(by_condition: Mapping[str, Sequence[Row]]) -> dict[str, Any]:
     }
 
 
+def _by_condition(rows: Sequence[Row]) -> dict[str, list[Row]]:
+    grouped: dict[str, list[Row]] = {}
+    for row in rows:
+        grouped.setdefault(row["condition"], []).append(row)
+    return grouped
+
+
 def build(rows: Sequence[Row], *, test_runs: Mapping[str, int] | None = None) -> dict[str, Any]:
     """The report as data. Refuses rows of a run that did not finish."""
     if not rows:
@@ -123,9 +144,7 @@ def build(rows: Sequence[Row], *, test_runs: Mapping[str, int] | None = None) ->
         if len({row[field] for row in rows}) != 1:
             raise CtxError(f"rows mix more than one {field}")
 
-    by_condition: dict[str, list[Row]] = {}
-    for row in rows:
-        by_condition.setdefault(row["condition"], []).append(row)
+    by_condition = _by_condition(rows)
     if not {"full", "none"} <= set(by_condition):
         raise CtxError("rows need the `full` and `none` conditions")
     answers = {name: [scored(row) for row in group] for name, group in by_condition.items()}
@@ -396,7 +415,10 @@ def markdown(data: Mapping[str, Any]) -> str:
 def write(run_dir: Path, bench_dir: Path) -> Path:
     """Write `report.md` and `report.json` next to the rows. Returns the Markdown path."""
     rows = load_rows(run_dir)
-    runs = count_test_runs(bench_dir, rows[0]["split"]) if rows else None
+    runs = None
+    if rows:
+        tier = tier_of(row["compressor"] for row in rows)
+        runs = count_test_runs(bench_dir, rows[0]["split"], tier)
     data = build(rows, test_runs=runs)
     (run_dir / JSON_NAME).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     path = run_dir / MARKDOWN_NAME
@@ -405,13 +427,21 @@ def write(run_dir: Path, bench_dir: Path) -> Path:
 
 
 def publish(run_dir: Path, bench_dir: Path) -> Path:
-    """Copy a finished run to `results/tier1/` and write its report there. Returns its path."""
-    data = build(load_rows(run_dir))
+    """Copy a finished run to `results/tier1/` or `tier2/` and write its report there.
+
+    Returns the report's path.
+    """
+    rows = load_rows(run_dir)
+    data = build(rows)
     if "watermark" in data:
         raise CtxError(f"{run_dir} has fake replies: not a result, so not published")
     if data["split"] not in PUBLISHED:
         raise CtxError(f"the {data['split']} split is not published")
-    target = bench_dir / "results" / "tier1" / PUBLISHED[data["split"]]
+    used = {row["compressor"] for row in rows if row["compressor"] is not None}
+    tier = tier_of(used)
+    if tier == 2 and used - TIER2_COMPRESSORS:
+        raise CtxError(f"{run_dir} mixes tier 1 and tier 2 compressors, so it is not published")
+    target = bench_dir / "results" / f"tier{tier}" / PUBLISHED[data["split"]]
     target.mkdir(parents=True, exist_ok=True)
     try:
         for name in (MANIFEST_NAME, ROWS_NAME):
@@ -419,3 +449,229 @@ def publish(run_dir: Path, bench_dir: Path) -> Path:
     except OSError as error:
         raise CtxError(f"cannot publish {run_dir}: {error}") from error
     return write(target, bench_dir)
+
+
+# The trade-off table: tier 1 and tier 2 side by side
+
+# What two runs must share before their rows go into one table: name, key in the manifest's config.
+# The judge keys are absent, so equal, on the split that code scores.
+_SHARED = (
+    ("dataset hash", ("dataset_sha256",)),
+    ("answerer model", ("model",)),
+    ("answer-prompt hash", ("prompts_sha256", "answer.system")),
+    ("answer-prompt hash", ("prompts_sha256", "answer.schema")),
+    ("judge model", ("judge", "model")),
+    ("judge-prompt hash", ("judge", "prompt_sha256")),
+)
+_SPLIT_TITLES = {"synthetic": "Synthetic transcripts", "longmemeval": "LongMemEval subset"}
+_TRADEOFF_HEADER = (
+    "Condition",
+    "Size / source",
+    "ratio_claude",
+    "Fact recall (95% Wilson)",
+    "Corruption",
+    "Local latency, median / max (s)",
+    "API latency, median / max (s)",
+    "Model calls",
+    "Compression cost per transcript (USD)",
+    "Break-even turns",
+)
+
+
+def _read_published(run_dir: Path) -> tuple[Mapping[str, Any], list[dict[str, Any]]]:
+    """The settings and rows of a finished live run."""
+    path = run_dir / MANIFEST_NAME
+    try:
+        config = json.loads(path.read_text(encoding="utf-8"))["config"]
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise CtxError(f"cannot read {path}: {error}") from error
+    rows = load_rows(run_dir)
+    if not rows or len(rows) != rows[0]["planned_rows"]:
+        raise CtxError(f"{run_dir} holds an incomplete run")
+    if any("fake" in row["providers"] for row in rows):
+        raise CtxError(f"{run_dir} has fake replies: not a result")
+    return config, rows
+
+
+def _setting(config: Mapping[str, Any], keys: Sequence[str]) -> Any:
+    value: Any = config
+    for key in keys:
+        value = value.get(key) if isinstance(value, Mapping) else None
+    return value
+
+
+def _trade_off_condition(
+    group: Sequence[Row],
+    full: Sequence[Row],
+    none: Sequence[Row],
+    eligible: frozenset[tuple[str, str]],
+    model: str,
+) -> dict[str, Any]:
+    """The figures of one compressor at one budget. `model` compresses and reads the packet."""
+    calls = _calls(group)
+    answers = [scored(row) for row in group]
+    correct = sum(s.key in eligible and s.outcome == Outcome.CORRECT for s in answers)
+    interval = stats.wilson_interval(correct, len(eligible))
+    source = sum(row["source_tokens"] for row in calls)
+
+    usages = [Usage.from_dict(row["compress_usage"]) for row in calls]
+    used = sum(usages, Usage())
+    api = used.calls > 0
+    # A packet that needed no compressing has no call and no time.
+    times = [u.latency_s for u in usages if (u.calls if api else u.latency_s > 0)]
+    latency = {"median": median(times), "max": max(times)} if times else None
+
+    costs = [
+        pricing.cost_usd(model, u.input_tokens, u.output_tokens, u.calls) if u.calls else 0.0
+        for u in usages
+    ]
+    known = [cost for cost in costs if cost is not None]
+    cost = sum(known) if len(known) == len(costs) else None
+    saved: float | None = 0.0
+    for row in calls:
+        before = pricing.cost_usd(model, row["source_tokens"], 0)
+        after = pricing.cost_usd(model, row["context_tokens"], 0)
+        saved = None if saved is None or before is None or after is None else saved + before - after
+
+    return {
+        "size_of_source": sum(row["context_tokens"] for row in calls) / source if source else None,
+        "claude_ratio": _claude_ratio(calls, _calls(full), _calls(none)),
+        "recall": stats.recall(answers, eligible),
+        "recall_interval": None if interval is None else list(interval),
+        "corruption": stats.corruption_rate(answers, eligible),
+        "local_latency_s": None if api else latency,
+        "api_latency_s": latency if api else None,
+        "compression_calls": used.calls,
+        "cost_usd_per_transcript": None if cost is None else cost / len(calls),
+        "break_even_turns": pricing.break_even_turns(cost, saved),
+    }
+
+
+def tradeoff(bench_dir: Path) -> dict[str, Any]:
+    """Tier 1 and tier 2 rows as one table per split. `full`, `none` and so E are tier 1's."""
+    splits = {}
+    for split, name in PUBLISHED.items():
+        config, rows = _read_published(bench_dir / "results" / "tier1" / name)
+        grouped = _by_condition(rows)
+        full, none = grouped["full"], grouped["none"]
+        second = bench_dir / "results" / "tier2" / name
+        if second.exists():
+            other, more = _read_published(second)
+            for field, keys in _SHARED:
+                if _setting(config, keys) != _setting(other, keys):
+                    raise CtxError(
+                        f"{name}: tier 1 and tier 2 differ in {field} "
+                        f"(config.{'.'.join(keys)}), so they are not merged"
+                    )
+            grouped |= {
+                condition: group
+                for condition, group in _by_condition(more).items()
+                if group[0]["compressor"] in TIER2_COMPRESSORS
+            }
+        eligible = stats.eligibility([scored(r) for r in full], [scored(r) for r in none])
+
+        conditions: list[dict[str, Any]] = []
+        for compressor in dict.fromkeys([*config["compressors"], *sorted(TIER2_COMPRESSORS)]):
+            for budget in config["budgets"]:
+                condition = f"{compressor}@{budget:g}"
+                found = grouped.get(condition)
+                head = {"name": condition, "compressor": compressor, "budget": budget}
+                if found is None:
+                    conditions.append({**head, "status": NOT_RUN})
+                    continue
+                figures = _trade_off_condition(found, full, none, eligible, config["model"])
+                conditions.append({**head, "status": "run", **figures})
+        splits[name] = {
+            "model": config["model"],
+            "dataset_sha256": config["dataset_sha256"],
+            "probes": len(full),
+            "eligible": len(eligible),
+            "test_runs": count_test_runs(bench_dir, split, tier=2),
+            "tier1_test_runs": count_test_runs(bench_dir, split),
+            "conditions": conditions,
+        }
+    prices = {"source_url": pricing.SOURCE_URL, "read_on": pricing.READ_ON}
+    return {"prices": prices, "splits": splits}
+
+
+def _latency(found: Mapping[str, float] | None, other_kind: bool) -> str:
+    if found is None:
+        return "-" if other_kind else "n/a"
+    return f"{found['median']:.2f} / {found['max']:.2f}"
+
+
+def tradeoff_table(conditions: Sequence[Mapping[str, Any]]) -> list[str]:
+    """The Markdown table of one split. The README and `docs/benchmark.md` hold the same lines."""
+    body = []
+    for item in conditions:
+        if item["status"] == NOT_RUN:
+            blank = ["-"] * len(_TRADEOFF_HEADER)
+            blank[0], blank[3] = item["name"], NOT_RUN
+            body.append(blank)
+            continue
+        interval = item["recall_interval"]
+        span = "" if interval is None else f" [{interval[0]:.2f}, {interval[1]:.2f}]"
+        api = item["compression_calls"] > 0
+        cost, turns = item["cost_usd_per_transcript"], item["break_even_turns"]
+        body.append(
+            [
+                item["name"],
+                _number(item["size_of_source"]),
+                _number(item["claude_ratio"]),
+                _number(item["recall"]) + span,
+                _number(item["corruption"]),
+                _latency(item["local_latency_s"], api),
+                _latency(item["api_latency_s"], not api),
+                str(item["compression_calls"]),
+                "n/a" if cost is None else f"{cost:.4f}",
+                "n/a" if turns is None else f"{turns:.1f}",
+            ]
+        )
+    return _table(_TRADEOFF_HEADER, body)
+
+
+def tradeoff_markdown(data: Mapping[str, Any]) -> str:
+    lines = ["# Trade-off table"]
+    for name, split in data["splits"].items():
+        runs, first = split["test_runs"], split["tier1_test_runs"]
+        lines += [
+            "",
+            f"## {_SPLIT_TITLES[name]}",
+            "",
+            f"{split['eligible']} of {split['probes']} questions are eligible. Model: "
+            f"{split['model']}. Live runs on this split, all compressors: {runs['runs']} "
+            f"(started {runs['starts']} times). The count in the tier 1 report, {first['runs']}, "
+            "holds only the runs without `extractive` or `lingua`.",
+            "",
+            *tradeoff_table(split["conditions"]),
+        ]
+    prices = data["prices"]
+    lines += [
+        "",
+        "## How to read it",
+        "",
+        f"- Cost is an estimate from the list prices ({prices['source_url']}, read "
+        f"{prices['read_on']}), not a bill. `n/a`: the model is not in the price table.",
+        "- Break-even turns = compression cost / (tokens saved x input price per token): the "
+        "number of later requests that must send the packet instead of the source before "
+        "compressing has paid for itself. It ignores prompt caching. Cached input is cheaper, so "
+        "with caching the real break-even comes later. 0.0: compressing cost nothing. `n/a`: a "
+        "price is unknown or nothing was saved.",
+        "- Local latency is elapsed compute time on the machine that ran the benchmark, without "
+        "model loading. API latency includes the network. The two are not comparable. `n/a`: not "
+        "timed.",
+        "- Sizes and saved tokens are benchmark token counts, a proxy for Claude's tokenizer.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def write_tradeoff(bench_dir: Path) -> Path:
+    """Write `tradeoff.json` and `tradeoff.md` to `results/tier2/`. Returns the Markdown path."""
+    data = tradeoff(bench_dir)
+    target = bench_dir / "results" / "tier2"
+    target.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(data, indent=2) + "\n"
+    (target / f"{TRADEOFF_NAME}.json").write_text(text, encoding="utf-8")
+    path = target / f"{TRADEOFF_NAME}.md"
+    path.write_text(tradeoff_markdown(data), encoding="utf-8")
+    return path

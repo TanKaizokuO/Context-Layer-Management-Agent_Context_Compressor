@@ -626,7 +626,11 @@ def run(
     run_dir.mkdir(parents=True, exist_ok=True)
     _write_json(manifest_path, manifest)
     if logged is not None:
-        origin = {"git_commit": commit, "dataset_sha256": plan.dataset_sha256}
+        origin = {
+            "git_commit": commit,
+            "dataset_sha256": plan.dataset_sha256,
+            "compressors": list(plan.config.compressors),
+        }
         _log_run(bench_dir, {**logged, **start, **origin})
 
     def calls_made() -> int:

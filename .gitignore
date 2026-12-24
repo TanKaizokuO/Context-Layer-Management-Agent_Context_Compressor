@@ -19,3 +19,4 @@ bench/cassettes-longmemeval/
 # Run output. Only the published tier 1 run is committed (P08).
 bench/results/*
 !bench/results/tier1/
+!bench/results/tier2/

@@ -196,6 +196,68 @@ always lost.
   questions, so a cell says little.
 - With 10 eligible questions, one question moves recall by 0.10.
 
+## Trade-off
+
+The tier 2 run adds two compressors that call no model, at the same budgets:
+
+| Compressor | What it keeps |
+|---|---|
+| `extractive` | Baseline: the sentences and lines that score best by TF-IDF, digits, identifiers and paths |
+| `lingua` | The words that the LLMLingua-2 model keeps, turn by turn ([lingua.md](lingua.md)) |
+
+`ctxlayer bench tradeoff` merges their rows with tier 1's into
+`bench/results/tier2/tradeoff.{md,json}`. `full` and `none`, and so the eligible set, are tier 1's.
+It refuses when the dataset hash, the answerer model or the answer-prompt hash differ, or on
+LongMemEval the judge model or judge prompt, and names the field. A compressor with no result shows
+`not run`.
+
+- Cost is an estimate from Anthropic's
+  [list prices](https://platform.claude.com/docs/en/about-claude/pricing), read on 2026-12-24, not a
+  bill. A model that is not in the price table shows `n/a`.
+- Break-even turns = compression cost / (tokens saved x input price per token): the number of later
+  requests that must send the packet instead of the source to repay compressing. It ignores prompt
+  caching. Cached input is cheaper, so with caching the real break-even comes later. A compressor
+  that costs nothing and saves tokens has 0.0. It is `n/a` when a price is unknown or nothing is
+  saved.
+- Local latency is elapsed compute time without model loading. API latency includes the network.
+  They are not comparable.
+
+Local latency was measured on: <!-- result: tier2-machine -->
+
+### Synthetic transcripts, trade-off
+
+<!-- result: tier2-tradeoff-synthetic -->
+
+### LongMemEval subset, trade-off
+
+<!-- result: tier2-tradeoff-longmemeval -->
+
+<!-- result: tier2-findings -->
+
+## When to use which
+
+This holds what the tier 1 results and Anthropic's documentation support.
+
+- **`summary` or `ledger`:** `summary` had the higher fact recall on both sets (0.95 against 0.84,
+  and 0.90 against 0.70, at a budget of 0.25). There is no interval for that difference. The
+  `ledger` packets were smaller (0.07 against 0.11 of the source, and 0.10 against 0.13), but
+  making them took more output tokens and more time. The ledger also cites the turns behind each
+  fact and drops facts whose quote or numbers are not in them; the benchmark does not measure the
+  value of that.
+- **Keeping only the end** (`truncate_recent`) lost most of the facts: recall 0.23 and 0.10.
+- **When the bulk is tool output**, much is gained by leaving it out: on the synthetic set, keeping
+  random turns alone scored 0.70 and 0.79. That set mainly measures this, so it does not say how
+  the compressors do on a long conversation.
+- **Anthropic's built-in [compaction](https://platform.claude.com/docs/en/build-with-claude/compaction)**
+  was not measured. It is a beta feature of the API, run by the server, either
+  [on demand](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand) or at a
+  token threshold (by default 150,000 tokens, at least 50,000, as read on 2026-12-24). It accepts
+  custom instructions. Prefer it if you call the API yourself and want the live conversation
+  compacted, which this tool cannot do. The transcripts here are all below that minimum, so these
+  results say nothing about which of the two keeps more.
+
+<!-- result: tier2-when-to-use -->
+
 ## Limits
 
 What was done so that the benchmark does not flatter our own compressors:
@@ -203,7 +265,8 @@ What was done so that the benchmark does not flatter our own compressors:
 1. **Frozen first.** The scenarios and questions were written before any compressor.
    `bench/FROZEN.json` holds their SHA-256, and a run refuses changed data.
 2. **Separate test split.** Prompts were tuned on 3 other transcripts. Every live run on test data
-   or on the LongMemEval subset is logged, and each report prints how many there were.
+   or on the LongMemEval subset is logged, and each report prints how many there were. A tier 1
+   report counts the tier 1 runs only; see [Test runs](#test-runs).
 3. **No leak path.** A test checks that the compressors import nothing from the evaluation code and
    that no prompt holds a scenario name or a gold answer. Compressors get the transcript and the
    budget, and no pinned text.
@@ -232,7 +295,8 @@ What remains:
 
 ## Test runs
 
-Test data is run once. `bench/test_runs.jsonl` logs every live run on it as events:
+Each compressor is run on test data once. `bench/test_runs.jsonl` logs every live run on it as
+events:
 
 | Event | Meaning |
 |---|---|
@@ -246,7 +310,14 @@ time. The number of runs is the number of `start` events. `calls` counts attempt
 call is included. Changing a prompt or a setting between a stop and the next start makes it a
 different run, which needs a reason.
 
-Each split has one run. The log for the published results:
+Each split has one run of the tier 1 compressors. Running the tier 2 compressors is a further run
+on the same data, and needs `--rerun-reason`. A tier 1 report counts only the runs without
+`extractive` or `lingua`: its "1" is the tier 1 run, not every use of the test data. The
+trade-off table counts all runs.
+
+Live runs on each split, all compressors: <!-- result: tier2-test-runs -->
+
+The log for the tier 1 results:
 
 | Time (UTC, 2026-12-24) | Split | Event | Calls | Note |
 |---|---|---|---|---|
@@ -256,6 +327,10 @@ Each split has one run. The log for the published results:
 | 08:53:20 | `test` | `complete` | 53 | |
 | 08:53:20 | `longmemeval` | `start` | | Dirty tree |
 | 09:02:10 | `longmemeval` | `complete` | 87 | |
+
+The log for tier 2:
+
+<!-- result: tier2-run-log -->
 
 ## Reproduce
 
@@ -288,4 +363,36 @@ In this repository both splits have a `complete` run in the log once results are
 further one needs `--rerun-reason "..."`. It also reuses the recorded replies; for new ones, add
 `--cassettes` with an empty directory.
 
-`uv run ctxlayer bench report RUN_DIR --publish` copies a finished run to `bench/results/tier1/`.
+`uv run ctxlayer bench report RUN_DIR --publish` copies a finished run to `bench/results/tier1/`,
+or to `tier2/` for a run of `extractive` and `lingua`. It refuses a run that mixes the two.
+
+### Run tier 2 live
+
+```sh
+make setup-lingua
+
+uv run ctxlayer bench run --split test \
+  --compressors lingua,extractive --budgets 0.25,0.10 \
+  --provider claude-code --max-calls 30 \
+  --rerun-reason "tier 2 compressors, added after the tier 1 run"
+
+uv run ctxlayer bench fetch
+uv run ctxlayer bench run --split longmemeval \
+  --compressors lingua,extractive --budgets 0.25 \
+  --provider claude-code --max-calls 51 \
+  --rerun-reason "tier 2 compressors, added after the tier 1 run"
+
+# for each of the two run directories that were written
+uv run ctxlayer bench report bench/results/RUN_ID --publish
+
+uv run ctxlayer bench tradeoff
+```
+
+| Run | Planned calls (`--max-calls` must cover them) | Expected live calls |
+|---|---|---|
+| Synthetic | 30 answers | 20: `full` and `none` come from `bench/cassettes/` |
+| LongMemEval | 48 answers + 3 judge | 27: `full` and `none` come from `bench/cassettes-longmemeval/` |
+
+Without the local LongMemEval replies, `full` and `none` are asked again, 51 calls in all. The
+table still uses tier 1's rows for them. The judge labels all answers of a run together, so it is
+asked again for every pair.
