@@ -134,3 +134,64 @@ Notes for later phases:
   `score` result into a `stats.Scored`, and compute `eligibility` once per dataset and model.
   Print "no interval" when `paired_bootstrap` returns None.
 - `ratio_claude` (section 3.4) is not part of `stats.py`; the runner or report has to compute it.
+
+## P04: Compressor interface, baselines, runner, report (2026-12-24)
+
+Acceptance:
+- `make check`: ruff clean, 37 files formatted, mypy clean on 22 source files,
+  `446 passed, 1 deselected`, 20 s.
+- `uv run ctxlayer bench run --split dev --compressors truncate_recent,random_turns --budgets 0.25
+  --provider fake --max-calls 0`: `expected model calls: 12 (12 answer + 0 compression)`,
+  `expected live calls: 0`, a report that starts `FAKE PROVIDER: NOT A RESULT`.
+- `--dry-run`: 12 at budget 0.25 and 18 at `0.25,0.10`. By hand: 3 dev transcripts x (`full`,
+  `none`, 2 compressors x 1 or 2 budgets) = 3 x 4 or 3 x 6.
+- With the looking-up fake answerer `full` has recall 1.00 and is 30 of 30 correct; |E| is 27.
+- A fake run interrupted after 5 calls, then resumed from the command line: `model calls made: 7`,
+  12 cassettes. The live path (cap refusal, quota stop, resume, replay) is tested against a stub
+  `claude` script.
+- No model calls. No test-split scenario was opened by hand.
+
+Readings where the plan leaves a point open:
+- `--max-calls` caps live calls, and fake and replay calls are not live, so `--max-calls 0` works
+  with them. Any provider object other than the fake counts as live.
+- The refusal compares the whole plan with the cap, also on a resume. A resume with a cap below
+  the plan refuses, even if most replies are already recorded. This errs towards not calling.
+- The expected count leaves out retries (the cap still counts them), and counts a compressor's
+  calls once per budget, although an identical request replays its cassette. So it can be higher
+  than what is made, not lower, unless a call is retried.
+- Run id: `<split>-<provider>-<hash of settings, dataset and prompts>`, so the same command
+  resumes. `--run-id` overrides it and refuses a directory holding other settings.
+- Fake cassettes stay inside their run directory. A fake reply has the same key as a live one, so
+  the runner refuses to write one into `bench/cassettes/`.
+- Pins go above the source also when it fits unchanged. An empty transcript gives the pins alone,
+  which without pins is empty text.
+- `truncate_recent` keeps a suffix of the rendered text and may start inside a turn.
+  `random_turns` skips a turn that does not fit and keeps trying the others.
+- A budget fraction becomes `max(1, floor(fraction x source tokens))`.
+- A report is refused until the run has all its rows.
+- `ratio_claude` (section 3.4): every row carries the answer call's input tokens
+  (`answer_usage`), and `report.py` computes the ratio from the sums over transcripts, for
+  conditions whose answers came from `claude-code` only. It prints `n/a` otherwise, so it has
+  been tested on built rows but never on a live reply.
+- Test-split runs (section 3.6): the runner appends to `bench/test_runs.jsonl` at each start of a
+  live test-split run, and the report prints the number of runs and of starts.
+- The leak check follows imports through other `ctxlayer` modules too. It treats every
+  non-docstring string in `compressors/`, `ledger/` and `prompts/` as a prompt.
+
+Deviations and choices the plan did not fix:
+- `bench/results/` is git-ignored except `tier1/`.
+- The rows hold no time, run id or commit, so a replay writes the same report byte for byte (P08
+  needs this).
+- `compress` counts with the heuristic counter, `bench` with `o200k_base`.
+
+Notes for later phases:
+- P05, P06: register with `compressors.base.register(name, factory, calls)` and import the module
+  in `compressors/__init__.py`. Build the result with `compress_within`, which handles pins and
+  passthrough. `compress --max-calls` already works for a compressor whose `calls` is above 0.
+- P05, P06: the leak rule is literal, and some gold aliases are ordinary words. From the dev
+  split: `new`, `changes`, `different`, `attempts`, `retries`, `confirmed`, `accepted`. A prompt
+  with one fails `test_no_leak.py`, which names the probe; reword it (for "failed attempts", say
+  what was tried and did not work). Do not loosen the test.
+- P05, P06: a cassette is written before the reply is checked. A reply that the code rejects
+  (an empty summary, say) is replayed on resume until its file is deleted.
+- P08: `bench/test_runs.jsonl` has to be committed for `bench-replay` to print the same count.
