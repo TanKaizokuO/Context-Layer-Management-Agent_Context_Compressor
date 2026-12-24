@@ -83,3 +83,54 @@ Notes for later phases:
 - P03: `number` golds are strings; parse them as `Decimal`. `dataset.normalise` is the
   normalisation from section 3.5 plus removal of thousands separators.
 - Prompt and compressor work must not open `bench/scenarios/test/`.
+
+## P03: Answering, scoring, statistics (2026-12-24)
+
+Acceptance:
+- `make check`: ruff clean, 27 files formatted, mypy clean on 17 source files,
+  `349 passed, 1 deselected`, 34 s.
+- Branch coverage: `score.py` 100%, `stats.py` 100%, `answer.py` 100%, measured with
+  `uv run --frozen --with coverage coverage run --branch -m pytest`, then `coverage report`.
+  Coverage is not a locked dependency.
+- Each scoring rule of section 3.5, and each outcome, eligibility and interval rule, was removed
+  in turn in a scratch copy of the code: 42 changes, and a test failed for every one.
+- No model calls. `test_score.py` also scores all 72 non-abstain frozen probes: every gold value
+  is `correct` and every listed wrong value is `stale`. No flaw found in the data.
+
+Readings of section 3 where it leaves a point open:
+- Abstain probes: `found=false` is `correct`, `found=true` is `wrong` (and a false memory), and an
+  answer missing from the reply is `lost`.
+- `found=true` with an empty answer is `lost` (except on an abstain probe).
+- `stale` is decided before `correct`, for all three scorers; section 3.5 does not repeat
+  `wrong_values` under `number`. A numeric wrong value also matches by value ("5432.0").
+- "Whole token": a letter, digit or underscore continues a token, and so does a decimal point
+  between digits. A hyphen or apostrophe ends one, so `keywords` finds "knee" in "knee-friendly".
+  "36-hour" does not match the alias "36 hour".
+- "The unit, if present" (`number`): a currency symbol or code before the number, a symbol after
+  it, or the word after it. That word is not a unit if it only carries the sentence on ("1438
+  were billed"), and a listed unit may follow within 3 words ("1438 affected baskets"), except
+  after a scale word ("thousand", "k", "percent"). Known limit: "1438 affected", with no listed
+  unit, is `wrong`.
+- Thousands separators are commas only.
+- **"not 5432" (named in the P03 test list):** section 3.5 has no negation rule, and one would
+  also reject right answers such as "no duplicates". So "not 5432" is `stale` when 5432 is a
+  listed wrong value, but passes when 5432 is the gold value. A test pins this.
+- |E|/N counts abstain probes in N, so it cannot exceed 0.9 on the synthetic data.
+- The bootstrap pools the eligible probes of the drawn transcripts. Transcripts with none take
+  no part. With fewer than 2 left it returns None, because one cluster has no spread and would
+  give a zero-width interval.
+
+Deviations and choices the plan did not fix:
+- `dataset.py` gained `fold` (normalisation without the outer strip), used by the scorer.
+  `normalise` behaves as before and the frozen hashes match.
+- A reply entry that breaks the schema raises `ProviderError`; it is not scored as `lost`.
+- The answerer escapes a closing `</context>` tag inside the context.
+- Wilson is tested on the four examples of Table I in Newcombe (1998). The table itself was not
+  retrieved: a second source confirms the four examples come from it, and the limits in the test
+  agree with the formula.
+
+Notes for later phases:
+- P04: pass `transcript.render()` for `full` and None for `none` to `answer_probes`, turn each
+  `score` result into a `stats.Scored`, and compute `eligibility` once per dataset and model.
+  Print "no interval" when `paired_bootstrap` returns None.
+- `ratio_claude` (section 3.4) is not part of `stats.py`; the runner or report has to compute it.

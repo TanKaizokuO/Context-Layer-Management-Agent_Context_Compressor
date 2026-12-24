@@ -314,12 +314,15 @@ def render(scenario: Scenario) -> Rendered:
 # Linting
 
 
-def normalise(text: str) -> str:
-    """NFKC, casefold, one space between words, no thousands separators, no outer punctuation."""
+def fold(text: str) -> str:
+    """NFKC, casefold, one space between words, no thousands separators."""
     folded = " ".join(unicodedata.normalize("NFKC", text).casefold().split())
-    folded = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", folded)
-    folded = folded.strip(" .,;:!?\"'`()[]{}")
-    return re.sub(r"^(a|an|the) ", "", folded)
+    return re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", folded)
+
+
+def normalise(text: str) -> str:
+    """`fold`, then no outer punctuation and no leading article."""
+    return re.sub(r"^(a|an|the) ", "", fold(text).strip(" .,;:!?\"'`()[]{}"))
 
 
 def contains(text: str, value: str) -> bool:
