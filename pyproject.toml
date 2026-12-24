@@ -10,6 +10,8 @@ dependencies = []
 
 [project.optional-dependencies]
 eval = ["tiktoken>=0.7"]
+lingua = ["llmlingua==0.2.2", "torch==2.16.0", "transformers==5.27.1"]
+anthropic = ["anthropic>=1.0"]
 
 [project.scripts]
 ctxlayer = "ctxlayer.cli:main"
@@ -32,8 +34,20 @@ packages = ["src/ctxlayer"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = ["--disable-socket", "--strict-markers", "-m", "not live"]
-markers = ["live: makes real model calls; deselected by default"]
+addopts = ["--disable-socket", "--strict-markers", "-m", "not live and not lingua"]
+markers = [
+    "live: makes real model calls; deselected by default",
+    "lingua: runs the LLMLingua-2 model, needs `make setup-lingua`; deselected by default",
+]
+
+# torch comes from the CPU index, so the lockfile holds no CUDA packages.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.ruff]
 line-length = 100
@@ -52,5 +66,5 @@ python_version = "3.11"
 strict = true
 
 [[tool.mypy.overrides]]
-module = ["tiktoken", "tiktoken.*"]
+module = ["tiktoken", "tiktoken.*", "anthropic", "anthropic.*", "llmlingua", "huggingface_hub"]
 ignore_missing_imports = true

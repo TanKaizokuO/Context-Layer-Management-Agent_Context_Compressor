@@ -2,7 +2,7 @@ SHELL := /bin/sh
 export TIKTOKEN_CACHE_DIR := $(CURDIR)/.cache/tiktoken
 RUN := uv run --frozen --offline
 
-.PHONY: setup fmt lint type test check live-check
+.PHONY: setup fmt lint type test check live-check setup-lingua test-lingua
 
 setup:
 	uv sync --frozen --extra eval
@@ -25,6 +25,40 @@ test:
 
 check: lint type test
 
+# The lingua extra, the pinned LLMLingua-2 model and the token encodings. Downloads about 1 GB.
+setup-lingua:
+	uv sync --frozen --inexact --extra eval --extra lingua
+	mkdir -p "$(TIKTOKEN_CACHE_DIR)"
+	$(RUN) python -c "import tiktoken; tiktoken.get_encoding('o200k_base')"
+	$(RUN) python -c "from ctxlayer.compressors.lingua import download; download()"
+
+# The real model, offline. Needs setup-lingua.
+test-lingua:
+	HF_HUB_OFFLINE=1 $(RUN) pytest -m lingua
+
+# Rebuild the published synthetic report from the committed cassettes and compare every byte.
+# No network and no model.
+.PHONY: bench-replay
+REPLAY_DIR := .cache/bench-replay
+PUBLISHED_DIR := bench/results/tier1/synthetic
+bench-replay:
+	rm -rf $(REPLAY_DIR)
+	$(RUN) ctxlayer bench run --split test --provider replay --budgets 0.25,0.10 \
+		--compressors truncate_recent,random_turns,summary,ledger \
+		--results-dir $(REPLAY_DIR) --run-id synthetic
+	cmp $(REPLAY_DIR)/synthetic/rows.jsonl $(PUBLISHED_DIR)/rows.jsonl
+	cmp $(REPLAY_DIR)/synthetic/report.json $(PUBLISHED_DIR)/report.json
+	cmp $(REPLAY_DIR)/synthetic/report.md $(PUBLISHED_DIR)/report.md
+
 # Real model calls. Only run when a phase allows it.
 live-check:
 	$(RUN) pytest -m live
+
+.PHONY: skill skill-check
+
+# Regenerate the skill's copy of the pack code from src/.
+skill:
+	python3 scripts/build_skill.py
+
+skill-check:
+	uvx --from skills-ref==0.1.1 agentskills validate skills/compress-context

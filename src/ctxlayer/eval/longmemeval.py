@@ -29,6 +29,8 @@ URL = (
     f"https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/{REVISION}/{FILENAME}"
 )
 SHA256 = "821a2034d219ab45846873dd14c14f12cfe7776e73527a483f9dac095d38620c"
+SPLIT = "longmemeval"  # its name in `bench run`
+CACHE_DIR = Path(".cache/longmemeval")
 IDS_NAME = "longmemeval_ids.json"
 TYPES = ("single-session-user", "knowledge-update", "temporal-reasoning", "multi-session")
 PER_TYPE = 3
@@ -222,3 +224,16 @@ def convert(record: Mapping[str, Any]) -> Question:
         )
     except (KeyError, TypeError, ValueError) as error:
         raise DatasetError(f"malformed question: {error!r}") from error
+
+
+def load_subset(cache_dir: Path, bench_dir: Path) -> tuple[Question, ...]:
+    """The committed subset, from the verified download. Never downloads or writes anything."""
+    path = cache_dir / FILENAME
+    ids_path = bench_dir / IDS_NAME
+    if not path.exists() or _file_sha256(path) != SHA256:
+        raise DatasetError(f"{path} is missing or damaged; run `ctxlayer bench fetch`")
+    if not ids_path.exists():
+        raise DatasetError(f"{ids_path} is missing; run `ctxlayer bench fetch`")
+    records = load_records(path)
+    sync_ids(ids_path, records)
+    return tuple(convert(record) for record in select(records))

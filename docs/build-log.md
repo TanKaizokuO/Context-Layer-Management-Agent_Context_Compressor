@@ -222,3 +222,14 @@ Notes for later phases:
 - `ctxlayer bench calibrate --max-calls 4`: 2 calls, agreement 40 of 40 (needs 0.90).
 - The calibration set has 14 correct, 13 stale or wrong and 13 declined pairs. Section 3.5 says 20 right
   and 20 not.
+
+## P11: Anthropic API provider (2026-12-24)
+
+- `make check`: 1128 passed, 37 skipped (the SDK cases, without the extra). With the `anthropic` extra
+  all 76 tests in `test_anthropic_api.py` pass, over a mock transport. Not run against the live API.
+- `eval/pricing.py` was written here and not in P10, because the provider needs it.
+
+## P12: Agent Skill packaging (2026-12-24)
+
+- `make skill-check`: valid skill. The bundled copy matches `src/`.
+- The two live agent runs are not done yet.

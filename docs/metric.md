@@ -60,3 +60,16 @@ Known remaining bias, stated in the report: an LLM wrote the synthetic data, and
 
 Where this text leaves a point open, the reading the code takes is listed under P03 in
 `docs/build-log.md`.
+
+### Known limit of the scoring rules
+The rules for synthetic probes look for values and do not understand negation. If the expected value
+is 5432, the answer "not 5432" scores as `correct`. (If 5432 is a listed superseded value, the same
+answer scores as `stale`.) The owner decided to keep the rule and state the limit: a negation rule
+would also reject right answers that contain a negation, such as "no duplicates". So recall can be
+too high where an answer denies the right value. To check for this, read the raw answers in the
+published `rows.jsonl`.
+
+### Judge labels as outcomes
+For LongMemEval, `correct` stays `correct`, `declined` becomes `lost`, and `stale_or_wrong` becomes
+`wrong`, because the judge does not tell the two apart. The corruption rate counts both, so it is not
+affected. An answer with `found=false`, or with no text, is `lost` whatever the label.

@@ -15,6 +15,7 @@ from ctxlayer.errors import BudgetError, CtxError, ProviderError
 from ctxlayer.eval import dataset, judge, longmemeval, report, runner
 from ctxlayer.ledger.model import load_facts
 from ctxlayer.ledger.pack import pack
+from ctxlayer.providers.anthropic_api import AnthropicProvider
 from ctxlayer.providers.base import (
     DEFAULT_JUDGE_MODEL,
     DEFAULT_MODEL,
@@ -246,7 +247,7 @@ def _bench_run(args: argparse.Namespace) -> int:
         seed=args.seed,
     )
     counter = _benchmark_counter()
-    plan = runner.build_plan(config, args.bench_dir, counter)
+    plan = runner.build_plan(config, args.bench_dir, counter, args.cache_dir)
     if args.dry_run:
         for line in plan.describe():
             print(line)
@@ -254,10 +255,12 @@ def _bench_run(args: argparse.Namespace) -> int:
     inner: ModelProvider | None = None
     version = None
     if args.provider == "fake":
-        inner = FakeProvider(runner.lookup_answerer(plan))
+        inner = FakeProvider(runner.offline_model(plan))
     elif args.provider == "claude-code":
         inner = ClaudeCodeProvider()
         version = claude_version()
+    elif args.provider == "anthropic":
+        inner = AnthropicProvider()
     result = runner.run(
         plan,
         inner=inner,
@@ -269,6 +272,7 @@ def _bench_run(args: argparse.Namespace) -> int:
         run_id=args.run_id,
         cassette_dir=args.cassettes,
         cli_version=version,
+        rerun_reason=args.rerun_reason,
     )
     print(f"model calls made: {result.calls}")
     print(f"wrote {report.write(result.run_dir, args.bench_dir)}")
@@ -276,7 +280,8 @@ def _bench_run(args: argparse.Namespace) -> int:
 
 
 def _bench_report(args: argparse.Namespace) -> int:
-    print(f"wrote {report.write(args.run_dir, args.bench_dir)}")
+    write = report.publish if args.publish else report.write
+    print(f"wrote {write(args.run_dir, args.bench_dir)}")
     return 0
 
 
@@ -329,13 +334,13 @@ def build_parser() -> argparse.ArgumentParser:
         )
         action.set_defaults(handler=handler)
     run = actions.add_parser("run", help="run conditions and write rows and a report")
-    run.add_argument("--split", choices=tuple(dataset.SPLITS), required=True)
+    run.add_argument("--split", choices=runner.SPLITS, required=True)
     run.add_argument("--compressors", required=True, help="comma separated")
     run.add_argument(
         "--budgets", default="0.25,0.10", help="fractions of the source; default: %(default)s"
     )
     run.add_argument("--provider", choices=runner.PROVIDERS, required=True)
-    run.add_argument("--max-calls", type=int, help="cap on live calls; needed for claude-code")
+    run.add_argument("--max-calls", type=int, help="cap on live calls; needed for a live provider")
     run.add_argument("--dry-run", action="store_true", help="print the plan and call nothing")
     run.add_argument("--model", default=DEFAULT_MODEL, help="default: %(default)s")
     run.add_argument("--seed", type=int, default=compressors.DEFAULT_SEED)
@@ -344,11 +349,27 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument(
         "--cassettes",
         type=Path,
-        help="default: <bench-dir>/cassettes; inside the run for the fake provider",
+        help="default: <bench-dir>/cassettes, or cassettes-longmemeval for that split; "
+        "inside the run for the fake provider",
+    )
+    run.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=longmemeval.CACHE_DIR,
+        help="the LongMemEval download of `bench fetch`; default: %(default)s",
+    )
+    run.add_argument(
+        "--rerun-reason",
+        help="why held-out data is run live again; goes into <bench-dir>/test_runs.jsonl",
     )
     run.set_defaults(handler=_bench_run)
     show = actions.add_parser("report", help="write the report of a finished run again")
     show.add_argument("run_dir", type=Path, help="the directory holding rows.jsonl")
+    show.add_argument(
+        "--publish",
+        action="store_true",
+        help="copy the run to <bench-dir>/results/tier1 and write its report there",
+    )
     show.set_defaults(handler=_bench_report)
     fetch = actions.add_parser("fetch", help="download LongMemEval and check the subset ids")
     fetch.add_argument(

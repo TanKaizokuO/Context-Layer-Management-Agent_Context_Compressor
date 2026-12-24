@@ -227,7 +227,8 @@ def calibrate(
     return result
 
 
-def _require_calibrated(path: Path, model: str) -> None:
+def require_calibrated(path: Path, model: str) -> tuple[int, int]:
+    """(matched, total) of the recorded calibration. Raises unless it passed for this judge."""
     calibration = load_calibration(path)
     record = calibration.data.get("result")
     if not isinstance(record, Mapping):
@@ -247,6 +248,7 @@ def _require_calibrated(path: Path, model: str) -> None:
         raise CtxError(
             f"not scored: judge agreement {matched}/{total} is below {MIN_AGREEMENT:.2f}"
         )
+    return matched, len(calibration.pairs)
 
 
 def score_pairs(
@@ -257,5 +259,5 @@ def score_pairs(
     model: str = DEFAULT_JUDGE_MODEL,
 ) -> dict[str, str]:
     """Label each pair, if this judge passed calibration. Returns labels by pair id."""
-    _require_calibrated(calibration_path, model)
+    require_calibrated(calibration_path, model)
     return _judge(provider, pairs, model)

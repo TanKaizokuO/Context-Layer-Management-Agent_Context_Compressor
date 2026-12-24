@@ -119,6 +119,7 @@ def test_changed_benchmark_data_is_refused(tmp_path: Path) -> None:
 
 
 def test_the_whole_pipeline_runs_offline_and_full_keeps_everything(tmp_path: Path) -> None:
+    committed = sorted((BENCH / "cassettes").glob("*"))
     plan = plan_for()
     provider = fake(plan)
     result = execute(tmp_path, plan, provider, max_calls=0)  # fake calls are not live calls
@@ -132,7 +133,7 @@ def test_the_whole_pipeline_runs_offline_and_full_keeps_everything(tmp_path: Pat
     assert (data["eligible"], data["probes"]) == (27, 30)
     assert 0 < found["truncate_recent@0.25"]["recall"] < 1
     assert data["watermark"] == report.FAKE_WATERMARK
-    assert not (BENCH / "cassettes").exists() or not list((BENCH / "cassettes").glob("*.json"))
+    assert sorted((BENCH / "cassettes").glob("*")) == committed
     assert len(list((result.run_dir / "cassettes").glob("*.json"))) == DEV_CALLS
     manifest = json.loads((result.run_dir / "manifest.json").read_text())
     assert manifest["complete"] is True
@@ -364,7 +365,16 @@ def test_compression_calls_are_planned_capped_and_recorded(
         assert found[name]["compress_usage"]["input_tokens"] == 300
 
 
-def test_live_test_split_runs_are_logged(tmp_path: Path) -> None:
+def test_the_fake_provider_covers_the_model_compressors(tmp_path: Path) -> None:
+    plan = plan_for(compressors=("summary", "ledger"))
+    result = execute(tmp_path, plan, FakeProvider(runner.offline_model(plan)))
+    assert result.calls == plan.expected_calls == 18  # 3 x (4 answers + 1 summary + 1 ledger)
+    assert report.build(report.load_rows(result.run_dir))["watermark"]
+
+
+def test_a_stopped_test_split_run_is_resumed_and_a_second_one_needs_a_reason(
+    tmp_path: Path,
+) -> None:
     bench = tmp_path / "bench"
     shutil.copytree(BENCH / "scenarios", bench / "scenarios")
     shutil.copy(BENCH / "FROZEN.json", bench)
@@ -380,10 +390,35 @@ def test_live_test_split_runs_are_logged(tmp_path: Path) -> None:
     with pytest.raises(QuotaError):
         execute(tmp_path, plan, Live(plan, stop_after=2), bench, max_calls=20)
     result = execute(tmp_path, plan, Live(plan), bench, max_calls=20)
-    entries = [json.loads(line) for line in log.read_text().splitlines()]
-    assert [entry["resumed"] for entry in entries] == [False, True]
-    assert {entry["run_id"] for entry in entries} == {result.run_dir.name}
-    assert report.count_test_runs(bench) == {"runs": 1, "starts": 2}
+    entries = report.read_test_runs(bench)
+    assert [entry["event"] for entry in entries] == ["start", "stop", "resume", "complete"]
+    assert entries[1]["cause"] == "QuotaError"
+    # The refused call counts as an attempt, so 3 + 18 for a plan of 20.
+    assert (entries[1]["calls"], entries[3]["calls"]) == (3, 18)
+    assert {(entry["run_id"], entry["split"]) for entry in entries} == {
+        (result.run_dir.name, "test")
+    }
     assert "- Live test-split runs: 1 (started 2 times)" in (
         report.write(result.run_dir, bench).read_text()
     )
+
+    # The run is over: the same command, or one with other settings, would be a second run.
+    before = (result.run_dir / "rows.jsonl").read_bytes()
+    other = runner.build_plan(
+        config(split="test", provider="claude-code", budgets=(0.1,)), bench, COUNTER
+    )
+    for second in (plan, other):
+        provider = Live(second)
+        with pytest.raises(CtxError, match="already been run"):
+            execute(tmp_path, second, provider, bench, max_calls=20)
+        assert provider.requests == []
+    assert report.read_test_runs(bench) == entries
+    assert (result.run_dir / "rows.jsonl").read_bytes() == before
+
+    reason = "the budget was wrong"
+    execute(tmp_path, other, Live(other), bench, max_calls=20, rerun_reason=reason)
+    again = report.read_test_runs(bench)[len(entries) :]
+    assert [entry["event"] for entry in again] == ["start", "complete"]
+    assert again[0]["reason"] == reason
+    assert report.count_test_runs(bench, "test") == {"runs": 2, "starts": 3}
+    assert report.count_test_runs(bench, "longmemeval") == {"runs": 0, "starts": 0}

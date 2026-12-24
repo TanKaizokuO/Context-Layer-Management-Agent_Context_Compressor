@@ -6,13 +6,16 @@ The same rows give the same bytes: nothing here reads a clock, a commit or a run
 from __future__ import annotations
 
 import json
+import shutil
+from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
 from ctxlayer.errors import CtxError
-from ctxlayer.eval import stats
+from ctxlayer.eval import longmemeval, stats
+from ctxlayer.eval.judge import LABELS
 from ctxlayer.eval.score import Outcome
 from ctxlayer.types import Usage
 
@@ -20,6 +23,9 @@ ROWS_NAME = "rows.jsonl"
 TEST_RUNS_NAME = "test_runs.jsonl"
 MARKDOWN_NAME = "report.md"
 JSON_NAME = "report.json"
+MANIFEST_NAME = "manifest.json"
+# The splits no prompt was tuned on, and the directory under `results/tier1/` each goes to.
+PUBLISHED = {"test": "synthetic", longmemeval.SPLIT: "longmemeval"}
 FAKE_WATERMARK = "FAKE PROVIDER: NOT A RESULT"
 BASELINE = "truncate_recent"
 _ANSWER_LIMIT = 120
@@ -42,17 +48,27 @@ def load_rows(run_dir: Path) -> list[dict[str, Any]]:
         raise CtxError(f"cannot read {path}: {error}") from error
 
 
-def count_test_runs(bench_dir: Path) -> dict[str, int]:
-    """Live test-split runs so far, and how often they were started (resumes included)."""
+def read_test_runs(bench_dir: Path) -> list[dict[str, Any]]:
+    """The log of live runs on held-out data: `start`, `stop`, `resume` and `complete` events."""
     path = bench_dir / TEST_RUNS_NAME
     if not path.exists():
-        return {"runs": 0, "starts": 0}
+        return []
     try:
         lines = [line for line in path.read_text(encoding="utf-8").split("\n") if line.strip()]
-        ids = {json.loads(line)["run_id"] for line in lines}
-    except (OSError, ValueError, KeyError, TypeError) as error:
+        entries = [json.loads(line) for line in lines]
+        if not all({"run_id", "split", "event"} <= set(entry) for entry in entries):
+            raise ValueError("an entry lacks its run_id, split or event")
+    except (OSError, ValueError, TypeError) as error:
         raise CtxError(f"cannot read {path}: {error}") from error
-    return {"runs": len(ids), "starts": len(lines)}
+    return entries
+
+
+def count_test_runs(bench_dir: Path, split: str) -> dict[str, int]:
+    """Live runs of `split` so far, and how often they were started (resumes included)."""
+    events = Counter(
+        entry["event"] for entry in read_test_runs(bench_dir) if entry["split"] == split
+    )
+    return {"runs": events["start"], "starts": events["start"] + events["resume"]}
 
 
 def _calls(rows: Sequence[Row]) -> list[Row]:
@@ -79,6 +95,19 @@ def _claude_ratio(
 def _usage(calls: Sequence[Row], key: str) -> dict[str, Any]:
     total = sum((Usage.from_dict(row[key]) for row in calls), Usage())
     return total.to_dict()
+
+
+def _judge(by_condition: Mapping[str, Sequence[Row]]) -> dict[str, Any]:
+    """Which judge labelled the rows, how well it was calibrated, and its labels."""
+    counts = {
+        name: Counter(row["judge_label"] for row in group) for name, group in by_condition.items()
+    }
+    return {
+        **by_condition["full"][0]["judge"],
+        "labels": {
+            name: {label: found[label] for label in LABELS} for name, found in counts.items()
+        },
+    }
 
 
 def build(rows: Sequence[Row], *, test_runs: Mapping[str, int] | None = None) -> dict[str, Any]:
@@ -180,7 +209,8 @@ def build(rows: Sequence[Row], *, test_runs: Mapping[str, int] | None = None) ->
         "probes": probes,
         "eligible": len(eligible),
         "eligible_share": share,
-        "test_runs": dict(test_runs) if split == "test" and test_runs is not None else None,
+        "test_runs": dict(test_runs) if split in PUBLISHED and test_runs is not None else None,
+        **({"judge": _judge(by_condition)} if "judge" in rows[0] else {}),
         "conditions": conditions,
         "recall_by_category": by_category,
         "failures": failures,
@@ -230,7 +260,9 @@ def markdown(data: Mapping[str, Any]) -> str:
     ]
     if data["test_runs"] is not None:
         runs = data["test_runs"]
-        lines.append(f"- Live test-split runs: {runs['runs']} (started {runs['starts']} times)")
+        lines.append(
+            f"- Live {data['split']}-split runs: {runs['runs']} (started {runs['starts']} times)"
+        )
 
     results = []
     for item in conditions:
@@ -278,6 +310,25 @@ def markdown(data: Mapping[str, Any]) -> str:
             for c in categories
         ],
     )
+
+    if "judge" in data:
+        judge = data["judge"]
+        lines += [
+            "",
+            "## Judge",
+            "",
+            f"{judge['model']} labelled every answer without seeing its condition. It agreed with "
+            f"{judge['matched']} of {judge['total']} calibration pairs. `stale_or_wrong` counts as "
+            "corruption and `declined` as lost. An answer given as not found is always lost.",
+            "",
+        ]
+        lines += _table(
+            ["Condition", *LABELS],
+            [
+                [name, *(str(found[label]) for label in LABELS)]
+                for name, found in judge["labels"].items()
+            ],
+        )
 
     lines += [
         "",
@@ -334,15 +385,37 @@ def markdown(data: Mapping[str, Any]) -> str:
         "",
         "## Limits",
         "",
-        "An LLM wrote the synthetic data, and the same model family compresses and answers.",
+        "The questions come from LongMemEval's oracle file, which has fewer distractors than its "
+        "other files. The same model family compresses, answers and judges."
+        if data["split"] == longmemeval.SPLIT
+        else "An LLM wrote the synthetic data, and the same model family compresses and answers.",
     ]
     return "\n".join(lines) + "\n"
 
 
 def write(run_dir: Path, bench_dir: Path) -> Path:
     """Write `report.md` and `report.json` next to the rows. Returns the Markdown path."""
-    data = build(load_rows(run_dir), test_runs=count_test_runs(bench_dir))
+    rows = load_rows(run_dir)
+    runs = count_test_runs(bench_dir, rows[0]["split"]) if rows else None
+    data = build(rows, test_runs=runs)
     (run_dir / JSON_NAME).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     path = run_dir / MARKDOWN_NAME
     path.write_text(markdown(data), encoding="utf-8")
     return path
+
+
+def publish(run_dir: Path, bench_dir: Path) -> Path:
+    """Copy a finished run to `results/tier1/` and write its report there. Returns its path."""
+    data = build(load_rows(run_dir))
+    if "watermark" in data:
+        raise CtxError(f"{run_dir} has fake replies: not a result, so not published")
+    if data["split"] not in PUBLISHED:
+        raise CtxError(f"the {data['split']} split is not published")
+    target = bench_dir / "results" / "tier1" / PUBLISHED[data["split"]]
+    target.mkdir(parents=True, exist_ok=True)
+    try:
+        for name in (MANIFEST_NAME, ROWS_NAME):
+            shutil.copyfile(run_dir / name, target / name)
+    except OSError as error:
+        raise CtxError(f"cannot publish {run_dir}: {error}") from error
+    return write(target, bench_dir)

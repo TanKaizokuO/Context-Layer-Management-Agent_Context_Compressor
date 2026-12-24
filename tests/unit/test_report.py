@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -198,6 +199,42 @@ def test_the_report_is_the_same_for_the_same_rows() -> None:
     first, second = report.build(rows()), report.build(json.loads(json.dumps(rows())))
     assert json.dumps(first) == json.dumps(second)
     assert report.markdown(first) == report.markdown(second)
+
+
+def test_judge_labels_are_counted_per_condition() -> None:
+    labels = {C: "correct", L: "declined", S: "stale_or_wrong", W: "stale_or_wrong"}
+    who = {"model": "j", "matched": 39, "total": 40}
+    judged = [{**row, "judge": who, "judge_label": labels[row["outcome"]]} for row in rows()]
+    data = report.build(judged)
+    assert (data["judge"]["matched"], data["judge"]["total"]) == (39, 40)
+    assert data["judge"]["labels"]["other@0.25"] == {
+        "correct": 4,
+        "stale_or_wrong": 3,
+        "declined": 1,
+    }
+    text = report.markdown(data)
+    assert "agreed with 39 of 40 calibration pairs" in text
+    assert "| other@0.25 | 4 | 3 | 1 |" in text
+    assert "## Judge" not in report.markdown(report.build(rows()))
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ({"split": "dev"}, "dev split is not published"),
+        ({"split": "test", "provider": "fake"}, "fake replies"),
+    ],
+)
+def test_only_live_runs_on_held_out_data_are_published(
+    tmp_path: Path, change: dict[str, Any], message: str
+) -> None:
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    lines = "".join(json.dumps(row) + "\n" for row in rows(**change))
+    (run_dir / "rows.jsonl").write_text(lines, encoding="utf-8")
+    with pytest.raises(CtxError, match=message):
+        report.publish(run_dir, tmp_path / "bench")
+    assert not (tmp_path / "bench").exists()
 
 
 def test_test_runs_are_printed_for_the_test_split_only() -> None:

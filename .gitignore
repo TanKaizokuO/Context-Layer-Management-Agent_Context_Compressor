@@ -14,6 +14,8 @@ htmlcov/
 .env.*
 *.log
 *.done
+# LongMemEval replies hold dataset text, which is not redistributed here.
+bench/cassettes-longmemeval/
 # Run output. Only the published tier 1 run is committed (P08).
 bench/results/*
 !bench/results/tier1/
