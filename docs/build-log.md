@@ -195,3 +195,30 @@ Notes for later phases:
 - P05, P06: a cassette is written before the reply is checked. A reply that the code rejects
   (an empty summary, say) is replayed on resume until its file is deleted.
 - P08: `bench/test_runs.jsonl` has to be committed for `bench-replay` to print the same count.
+
+## P05: LLM summary compressor (2026-12-24)
+
+- `make check`: 1037 passed, 1 deselected.
+- Dev tuning: one iteration of the two allowed, 12 live calls with the `full`/`none` controls.
+  `summary` at 0.25: 24 of 26 eligible facts, recall 0.92 [0.76, 0.98], corruption 0.04, 0.09 of the
+  source size. The prompt was left as it was: three transcripts are too few to tune on.
+- `ctxlayer compress RESEARCH.md --with summary --budget 1500 --max-calls 2` printed a packet.
+- Both `summary` and `ledger` gave the stale date on `dev-spring-kyoto-trip` q7. `full` got q5 wrong, so
+  that probe is outside E.
+- The target and retry sentences are in `summary.py`, so `prompts_sha256` does not cover them.
+
+## P06: Fact ledger compressor (2026-12-24)
+
+- `make check`: the same run as P05.
+- Dev tuning: one iteration, 6 new live calls (the controls replayed). `ledger` at 0.25: 25 of 26
+  eligible facts, recall 0.96 [0.81, 0.99], corruption 0.04, 0.08 of the source size.
+- `ctxlayer pack` on a two-turn fixture printed a packet, and dropped a fact whose number was not in
+  the cited turn (`unverified_number`).
+- The dropped list cannot show facts that the model never extracted.
+
+## P07: LongMemEval subset and judge (2026-12-24)
+
+- `ctxlayer bench fetch`: checksum matches, 12 questions chosen, 2,584 to 20,795 heuristic tokens each.
+- `ctxlayer bench calibrate --max-calls 4`: 2 calls, agreement 40 of 40 (needs 0.90).
+- The calibration set has 14 correct, 13 stale or wrong and 13 declined pairs. Section 3.5 says 20 right
+  and 20 not.

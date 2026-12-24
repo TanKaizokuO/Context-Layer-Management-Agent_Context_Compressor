@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "Database migrations (schema changes) during the release freeze; the fix must work against the existing tables as they are.",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "ORD-88213",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "Raising the client timeout from 3 to 8 seconds",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "Redis (using SET NX)",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "The web client generates a fresh X-Request-ID on every retry, so retries of the same basket would look unrelated.",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "36 hours",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "The finance export, which reads payment_attempts column by column every month.",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "Exactly one charge per basket across all 500 slow checkouts, with 117 forced resends rejected by the key.",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "1438",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"Database migrations (schema changes) during the release freeze; the fix must work against the existing tables as they are.\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"ORD-88213\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"Raising the client timeout from 3 to 8 seconds\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"Redis (using SET NX)\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"The web client generates a fresh X-Request-ID on every retry, so retries of the same basket would look unrelated.\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"36 hours\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"The finance export, which reads payment_attempts column by column every month.\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"Exactly one charge per basket across all 500 slow checkouts, with 117 forced resends rejected by the key.\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"1438\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0038748000000000003,
+   "input_tokens": 17275,
+   "latency_s": 4.243,
+   "output_tokens": 840
+  }
+ },
+ "tag": "answer:dev-checkout-double-charge:full"
+}

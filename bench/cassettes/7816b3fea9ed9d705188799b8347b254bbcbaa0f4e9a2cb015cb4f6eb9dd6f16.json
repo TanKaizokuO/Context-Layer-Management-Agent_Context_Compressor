@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "Dad's knee surgery in the autumn: stairs are hard for him, so long flights of steps are out.",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "Shinkansen (bullet train), about 2h15 station to station.",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "Arjun, their brother, who has agreed to pay Priya back for all three flights.",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "The ryokan's rooms are upstairs with no lift, while the Karasuma Oike hotel has a lift from the subway to the room floor and step-free rooms.",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "148,600 JPY (135,100 subtotal plus 13,500 lodging tax and service), for 5 nights.",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "The restaurant's site refuses cards issued outside Japan, so the reservation was not created.",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "April 5.",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "It was accepted for a Tuesday morning slot for 3 visitors; bring a printed copy and passports.",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "HK7Q-2291",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"Dad's knee surgery in the autumn: stairs are hard for him, so long flights of steps are out.\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"Shinkansen (bullet train), about 2h15 station to station.\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"Arjun, their brother, who has agreed to pay Priya back for all three flights.\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"The ryokan's rooms are upstairs with no lift, while the Karasuma Oike hotel has a lift from the subway to the room floor and step-free rooms.\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"148,600 JPY (135,100 subtotal plus 13,500 lodging tax and service), for 5 nights.\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"The restaurant's site refuses cards issued outside Japan, so the reservation was not created.\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"April 5.\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"It was accepted for a Tuesday morning slot for 3 visitors; bring a printed copy and passports.\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"HK7Q-2291\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0031461700000000007,
+   "input_tokens": 14474,
+   "latency_s": 3.351,
+   "output_tokens": 768
+  }
+ },
+ "tag": "answer:dev-spring-kyoto-trip:full"
+}

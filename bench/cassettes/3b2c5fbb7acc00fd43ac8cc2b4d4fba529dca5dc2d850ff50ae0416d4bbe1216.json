@@ -1,0 +1,239 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "facts": [
+    {
+     "kind": "other",
+     "priority": 3,
+     "quote": "We're finally moving the CRM off the old MySQL box onto Postgres",
+     "source_turns": [
+      "t0001"
+     ],
+     "supersedes": [],
+     "text": "The project is moving the CRM database from the old MySQL box to Postgres, with a plan and a rehearsal requested for the week. The user has read access to a restored copy of production."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "Sales will tolerate the CRM being down for 45 minutes at the outside",
+     "source_turns": [
+      "t0003"
+     ],
+     "supersedes": [],
+     "text": "Sales will tolerate the CRM being down for at most 45 minutes during cutover."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "We've moved the cutover to Sunday, November 22",
+     "source_turns": [
+      "t0003",
+      "t0029"
+     ],
+     "supersedes": [],
+     "text": "The original cutover date was Saturday, November 14. This was superseded: the cutover moved to Sunday, November 22, because month-end invoicing runs past the 14th."
+    },
+    {
+     "kind": "constraint",
+     "priority": 2,
+     "quote": "The outage limit and the steps stay the same.",
+     "source_turns": [
+      "t0030"
+     ],
+     "supersedes": [],
+     "text": "The outage limit of 45 minutes and the runbook steps are unchanged by the move to Sunday, November 22."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "accounts, contacts, customers, deals, activities, audit_log, attachments_meta, users",
+     "source_turns": [
+      "t0005"
+     ],
+     "supersedes": [],
+     "text": "The MySQL database 'crm' contains these tables: accounts, contacts, customers, deals, activities, audit_log, attachments_meta, users. It also has the view customer_view. All tables use InnoDB."
+    },
+    {
+     "kind": "value",
+     "priority": 2,
+     "quote": "customers        2418377    1910",
+     "source_turns": [
+      "t0007"
+     ],
+     "supersedes": [],
+     "text": "Row counts and data sizes: customers has 2418377 rows (1910 MB), activities 9120448 rows (4020 MB), audit_log 15502931 rows (5300 MB), contacts 3300512 rows (1205 MB). The remaining tables are under 100 MB each."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "About 12 GB in total",
+     "source_turns": [
+      "t0008"
+     ],
+     "supersedes": [],
+     "text": "The total data is about 12 GB, so a bulk copy is expected to fit the window. The assistant suggested change data capture may not be needed."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "they have to be repointed on the night or invoices break",
+     "source_turns": [
+      "t0009"
+     ],
+     "supersedes": [],
+     "text": "The billing service (Tomas's team) reads customer_view directly from the database, not through the API. Billing must be repointed to Postgres on the night of cutover or invoices break."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "create the view under the same name in Postgres",
+     "source_turns": [
+      "t0010"
+     ],
+     "supersedes": [],
+     "text": "customer_view is to be recreated in Postgres under the same name, and billing repointing is on the cutover checklist."
+    },
+    {
+     "kind": "decision",
+     "priority": 2,
+     "quote": "Standing one up for a single move is more risk than it removes",
+     "source_turns": [
+      "t0012",
+      "t0013"
+     ],
+     "supersedes": [],
+     "text": "Debezium/change data capture was rejected because the ops inventory lists no Kafka cluster and standing one up adds more risk than it removes. The approach is a one-shot pgloader copy."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "pgloader is fine",
+     "source_turns": [
+      "t0012",
+      "t0013"
+     ],
+     "supersedes": [],
+     "text": "The migration tool is pgloader, used for a one-shot full copy."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "context: table contacts, column last_called_at",
+     "source_turns": [
+      "t0019",
+      "t0020"
+     ],
+     "supersedes": [],
+     "text": "The default pgloader casts failed on a scratch Postgres because MySQL zero dates ('0000-00-00 00:00:00') in contacts.last_called_at are rejected by Postgres."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "Fine with NULL. Nobody ever trusted that column.",
+     "source_turns": [
+      "t0020",
+      "t0021"
+     ],
+     "supersedes": [],
+     "text": "A cast rule converts MySQL zero dates into NULL during load. The user accepted this for contacts.last_called_at."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "GRANT SELECT, SHOW VIEW ON crm.*",
+     "source_turns": [
+      "t0022",
+      "t0023",
+      "t0024"
+     ],
+     "supersedes": [],
+     "text": "The load must use a dedicated read-only source account, not an admin login. The account is mig_reader_ro, granted SELECT and SHOW VIEW on crm.* from host pattern 10.%."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "Total import time  31m12s",
+     "source_turns": [
+      "t0025"
+     ],
+     "supersedes": [],
+     "text": "Second rehearsal load results: customers 2418377 of 2418377 imported with 0 errors; contacts 3300512 of 3300512 with 0 errors; activities 9120448 of 9120448 with 0 errors; audit_log 15502919 of 15502931 imported with 12 errors. Total import time was 31m12s."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "which is short by 12 rows that have malformed text encoding",
+     "source_turns": [
+      "t0026"
+     ],
+     "supersedes": [],
+     "text": "12 audit_log rows were rejected because of malformed text encoding. Every other table matched on row count."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "I will archive it with the run logs and add a manual review step before we declare the move done.",
+     "source_turns": [
+      "t0027",
+      "t0028"
+     ],
+     "supersedes": [],
+     "text": "The rejected audit_log rows must be kept for compliance review. The reject file is archived with the run logs, and a manual review step is required before the move is declared done."
+    },
+    {
+     "kind": "value",
+     "priority": 1,
+     "quote": "1. freeze CRM writes",
+     "source_turns": [
+      "t0031"
+     ],
+     "supersedes": [],
+     "text": "The runbook (runbook.md) steps are: 1. freeze CRM writes; 2. pgloader full load; 3. row count and checksum compare; 4. repoint application and billing; 5. reopen writes."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "which we leave untouched and read-only for a week",
+     "source_turns": [
+      "t0033"
+     ],
+     "supersedes": [],
+     "text": "Rollback means pointing both readers (application and billing) back at MySQL. MySQL is left untouched and read-only for a week after cutover."
+    },
+    {
+     "kind": "open_item",
+     "priority": 1,
+     "quote": "3. row count and checksum compare",
+     "source_turns": [
+      "t0031",
+      "t0026"
+     ],
+     "supersedes": [],
+     "text": "The checksum comparison in runbook step 3 has not been shown as run. The rehearsal reported only row counts."
+    },
+    {
+     "kind": "open_item",
+     "priority": 3,
+     "quote": "I'll circulate it to Tomas and ops",
+     "source_turns": [
+      "t0034"
+     ],
+     "supersedes": [],
+     "text": "The user is circulating the runbook to Tomas and ops."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"facts\":[{\"kind\":\"other\",\"text\":\"The project is moving the CRM database from the old MySQL box to Postgres, with a plan and a rehearsal requested for the week. The user has read access to a restored copy of production.\",\"source_turns\":[\"t0001\"],\"quote\":\"We're finally moving the CRM off the old MySQL box onto Postgres\",\"priority\":3,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"Sales will tolerate the CRM being down for at most 45 minutes during cutover.\",\"source_turns\":[\"t0003\"],\"quote\":\"Sales will tolerate the CRM being down for 45 minutes at the outside\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"The original cutover date was Saturday, November 14. This was superseded: the cutover moved to Sunday, November 22, because month-end invoicing runs past the 14th.\",\"source_turns\":[\"t0003\",\"t0029\"],\"quote\":\"We've moved the cutover to Sunday, November 22\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"The outage limit of 45 minutes and the runbook steps are unchanged by the move to Sunday, November 22.\",\"source_turns\":[\"t0030\"],\"quote\":\"The outage limit and the steps stay the same.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The MySQL database 'crm' contains these tables: accounts, contacts, customers, deals, activities, audit_log, attachments_meta, users. It also has the view customer_view. All tables use InnoDB.\",\"source_turns\":[\"t0005\"],\"quote\":\"accounts, contacts, customers, deals, activities, audit_log, attachments_meta, users\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"Row counts and data sizes: customers has 2418377 rows (1910 MB), activities 9120448 rows (4020 MB), audit_log 15502931 rows (5300 MB), contacts 3300512 rows (1205 MB). The remaining tables are under 100 MB each.\",\"source_turns\":[\"t0007\"],\"quote\":\"customers        2418377    1910\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The total data is about 12 GB, so a bulk copy is expected to fit the window. The assistant suggested change data capture may not be needed.\",\"source_turns\":[\"t0008\"],\"quote\":\"About 12 GB in total\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"The billing service (Tomas's team) reads customer_view directly from the database, not through the API. Billing must be repointed to Postgres on the night of cutover or invoices break.\",\"source_turns\":[\"t0009\"],\"quote\":\"they have to be repointed on the night or invoices break\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"customer_view is to be recreated in Postgres under the same name, and billing repointing is on the cutover checklist.\",\"source_turns\":[\"t0010\"],\"quote\":\"create the view under the same name in Postgres\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Debezium/change data capture was rejected because the ops inventory lists no Kafka cluster and standing one up adds more risk than it removes. The approach is a one-shot pgloader copy.\",\"source_turns\":[\"t0012\",\"t0013\"],\"quote\":\"Standing one up for a single move is more risk than it removes\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"The migration tool is pgloader, used for a one-shot full copy.\",\"source_turns\":[\"t0012\",\"t0013\"],\"quote\":\"pgloader is fine\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The default pgloader casts failed on a scratch Postgres because MySQL zero dates ('0000-00-00 00:00:00') in contacts.last_called_at are rejected by Postgres.\",\"source_turns\":[\"t0019\",\"t0020\"],\"quote\":\"context: table contacts, column last_called_at\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"A cast rule converts MySQL zero dates into NULL during load. The user accepted this for contacts.last_called_at.\",\"source_turns\":[\"t0020\",\"t0021\"],\"quote\":\"Fine with NULL. Nobody ever trusted that column.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"The load must use a dedicated read-only source account, not an admin login. The account is mig_reader_ro, granted SELECT and SHOW VIEW on crm.* from host pattern 10.%.\",\"source_turns\":[\"t0022\",\"t0023\",\"t0024\"],\"quote\":\"GRANT SELECT, SHOW VIEW ON crm.*\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Second rehearsal load results: customers 2418377 of 2418377 imported with 0 errors; contacts 3300512 of 3300512 with 0 errors; activities 9120448 of 9120448 with 0 errors; audit_log 15502919 of 15502931 imported with 12 errors. Total import time was 31m12s.\",\"source_turns\":[\"t0025\"],\"quote\":\"Total import time  31m12s\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"12 audit_log rows were rejected because of malformed text encoding. Every other table matched on row count.\",\"source_turns\":[\"t0026\"],\"quote\":\"which is short by 12 rows that have malformed text encoding\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"The rejected audit_log rows must be kept for compliance review. The reject file is archived with the run logs, and a manual review step is required before the move is declared done.\",\"source_turns\":[\"t0027\",\"t0028\"],\"quote\":\"I will archive it with the run logs and add a manual review step before we declare the move done.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"The runbook (runbook.md) steps are: 1. freeze CRM writes; 2. pgloader full load; 3. row count and checksum compare; 4. repoint application and billing; 5. reopen writes.\",\"source_turns\":[\"t0031\"],\"quote\":\"1. freeze CRM writes\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Rollback means pointing both readers (application and billing) back at MySQL. MySQL is left untouched and read-only for a week after cutover.\",\"source_turns\":[\"t0033\"],\"quote\":\"which we leave untouched and read-only for a week\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"The checksum comparison in runbook step 3 has not been shown as run. The rehearsal reported only row counts.\",\"source_turns\":[\"t0031\",\"t0026\"],\"quote\":\"3. row count and checksum compare\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"The user is circulating the runbook to Tomas and ops.\",\"source_turns\":[\"t0034\"],\"quote\":\"I'll circulate it to Tomas and ops\",\"priority\":3,\"supersedes\":[]}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0064236200000000005,
+   "input_tokens": 19372,
+   "latency_s": 21.091,
+   "output_tokens": 5586
+  }
+ },
+ "tag": "ledger:dev-crm-postgres-move:1"
+}

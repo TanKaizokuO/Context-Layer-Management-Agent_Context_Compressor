@@ -1,0 +1,207 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "facts": [
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "spend two nights, then the rest in and around Kyoto",
+     "source_turns": [
+      "t0001"
+     ],
+     "supersedes": [],
+     "text": "Trip plan: a week in Japan next spring for the user, sister Priya and their dad. They land in Tokyo, spend two nights there, then the rest in and around Kyoto."
+    },
+    {
+     "kind": "value",
+     "priority": 1,
+     "quote": "we now arrive on April 5, not the third",
+     "source_turns": [
+      "t0003",
+      "t0024",
+      "t0025"
+     ],
+     "supersedes": [],
+     "text": "Arrival date is April 5 (changed from April 3 because Priya's work trip moved). The plan is two nights in Tokyo, then five nights in Kyoto."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "Budget for lodging, mid-range, nothing fancy",
+     "source_turns": [
+      "t0003"
+     ],
+     "supersedes": [],
+     "text": "Lodging budget is mid-range, nothing fancy."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "stairs are hard for him",
+     "source_turns": [
+      "t0003",
+      "t0004"
+     ],
+     "supersedes": [],
+     "text": "Dad had knee surgery in the autumn, so long flights of steps are out at hotels and temples; prefer step-free access and flag sights whose approach is mostly stairs."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "Train it is.",
+     "source_turns": [
+      "t0005",
+      "t0006",
+      "t0007"
+     ],
+     "supersedes": [],
+     "text": "Travel from Tokyo to Kyoto by shinkansen (bullet train) rather than flying; the train is about 2h15 station to station with step-free platforms via elevators at both ends."
+    },
+    {
+     "kind": "other",
+     "priority": 2,
+     "quote": "has agreed to pay her back for all three",
+     "source_turns": [
+      "t0007"
+     ],
+     "supersedes": [],
+     "text": "Priya is booking the flights from London on her own card; the user's brother Arjun, who cannot come on the trip, has agreed to pay Priya back for all three tickets."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "its rooms are upstairs with no lift",
+     "source_turns": [
+      "t0005",
+      "t0010"
+     ],
+     "supersedes": [],
+     "text": "Chose the Karasuma Oike hotel in Kyoto over the Arashiyama riverside ryokan, because the ryokan's tatami rooms are on the second and third floor with no elevator, while the hotel has a lift from the subway concourse to the lobby and step-free rooms."
+    },
+    {
+     "kind": "value",
+     "priority": 2,
+     "quote": "total 148,600 JPY",
+     "source_turns": [
+      "t0012"
+     ],
+     "supersedes": [],
+     "text": "Karasuma Oike hotel quote for five nights (1 twin + 1 single, flexible rate): subtotal 135,100 JPY, lodging tax and service 13,500 JPY, total 148,600 JPY."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "Booking reference: HK7Q-2291",
+     "source_turns": [
+      "t0025",
+      "t0028",
+      "t0030"
+     ],
+     "supersedes": [],
+     "text": "Karasuma Oike hotel booking is confirmed by the user: booking reference HK7Q-2291, 1 twin and 1 single room on a step-free floor, check-in from 15:00. Nightly price was kept the same when the dates were shifted to April 5."
+    },
+    {
+     "kind": "other",
+     "priority": 2,
+     "quote": "the rate can be cancelled free of charge",
+     "source_turns": [
+      "t0013"
+     ],
+     "supersedes": [],
+     "text": "The Karasuma Oike rate can be cancelled free of charge."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "card issued outside Japan is not accepted",
+     "source_turns": [
+      "t0014",
+      "t0015",
+      "t0016",
+      "t0017"
+     ],
+     "supersedes": [],
+     "text": "Kaiseki dinner for Dad's birthday: a well-regarded Gion restaurant with table seating (no kneeling, no stairs) was chosen, but its online reservation failed because it does not accept cards issued outside Japan, so no booking exists."
+    },
+    {
+     "kind": "open_item",
+     "priority": 1,
+     "quote": "we'll ask the concierge",
+     "source_turns": [
+      "t0017",
+      "t0018"
+     ],
+     "supersedes": [],
+     "text": "Kaiseki reservation for Dad's birthday is still to be made: the plan is to ask the Karasuma Oike hotel concierge to reserve on the family's behalf."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "requested: Tuesday morning, 3 visitors",
+     "source_turns": [
+      "t0023",
+      "t0026",
+      "t0027"
+     ],
+     "supersedes": [],
+     "text": "Saiho-ji (moss garden temple) requires advance application; the main garden path is gentle with a few shallow steps. The application for a Tuesday morning visit for 3 visitors was accepted."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "bring a printed copy and passports",
+     "source_turns": [
+      "t0026",
+      "t0027"
+     ],
+     "supersedes": [],
+     "text": "For the Saiho-ji visit, bring a printed copy of the confirmation and passports."
+    },
+    {
+     "kind": "other",
+     "priority": 3,
+     "quote": "Todai-ji has a ramp at the side entrance",
+     "source_turns": [
+      "t0033"
+     ],
+     "supersedes": [],
+     "text": "Suggested day trip for the free day: Nara, an easy half day by train; the deer park is flat and Todai-ji has a ramp at the side entrance so Dad can enter without climbing."
+    },
+    {
+     "kind": "open_item",
+     "priority": 1,
+     "quote": "two nights in Tokyo",
+     "source_turns": [
+      "t0001",
+      "t0025"
+     ],
+     "supersedes": [],
+     "text": "The hotel for the two nights in Tokyo has not been chosen or booked yet."
+    },
+    {
+     "kind": "other",
+     "priority": 3,
+     "quote": "Check-in from 15:00",
+     "source_turns": [
+      "t0030",
+      "t0031"
+     ],
+     "supersedes": [],
+     "text": "Hotel check-in is from 15:00; the hotel can hold bags if the train arrives early."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"facts\":[{\"kind\":\"state\",\"text\":\"Trip plan: a week in Japan next spring for the user, sister Priya and their dad. They land in Tokyo, spend two nights there, then the rest in and around Kyoto.\",\"source_turns\":[\"t0001\"],\"quote\":\"spend two nights, then the rest in and around Kyoto\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"Arrival date is April 5 (changed from April 3 because Priya's work trip moved). The plan is two nights in Tokyo, then five nights in Kyoto.\",\"source_turns\":[\"t0003\",\"t0024\",\"t0025\"],\"quote\":\"we now arrive on April 5, not the third\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"Lodging budget is mid-range, nothing fancy.\",\"source_turns\":[\"t0003\"],\"quote\":\"Budget for lodging, mid-range, nothing fancy\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"Dad had knee surgery in the autumn, so long flights of steps are out at hotels and temples; prefer step-free access and flag sights whose approach is mostly stairs.\",\"source_turns\":[\"t0003\",\"t0004\"],\"quote\":\"stairs are hard for him\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Travel from Tokyo to Kyoto by shinkansen (bullet train) rather than flying; the train is about 2h15 station to station with step-free platforms via elevators at both ends.\",\"source_turns\":[\"t0005\",\"t0006\",\"t0007\"],\"quote\":\"Train it is.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"other\",\"text\":\"Priya is booking the flights from London on her own card; the user's brother Arjun, who cannot come on the trip, has agreed to pay Priya back for all three tickets.\",\"source_turns\":[\"t0007\"],\"quote\":\"has agreed to pay her back for all three\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Chose the Karasuma Oike hotel in Kyoto over the Arashiyama riverside ryokan, because the ryokan's tatami rooms are on the second and third floor with no elevator, while the hotel has a lift from the subway concourse to the lobby and step-free rooms.\",\"source_turns\":[\"t0005\",\"t0010\"],\"quote\":\"its rooms are upstairs with no lift\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"Karasuma Oike hotel quote for five nights (1 twin + 1 single, flexible rate): subtotal 135,100 JPY, lodging tax and service 13,500 JPY, total 148,600 JPY.\",\"source_turns\":[\"t0012\"],\"quote\":\"total 148,600 JPY\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Karasuma Oike hotel booking is confirmed by the user: booking reference HK7Q-2291, 1 twin and 1 single room on a step-free floor, check-in from 15:00. Nightly price was kept the same when the dates were shifted to April 5.\",\"source_turns\":[\"t0025\",\"t0028\",\"t0030\"],\"quote\":\"Booking reference: HK7Q-2291\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"other\",\"text\":\"The Karasuma Oike rate can be cancelled free of charge.\",\"source_turns\":[\"t0013\"],\"quote\":\"the rate can be cancelled free of charge\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Kaiseki dinner for Dad's birthday: a well-regarded Gion restaurant with table seating (no kneeling, no stairs) was chosen, but its online reservation failed because it does not accept cards issued outside Japan, so no booking exists.\",\"source_turns\":[\"t0014\",\"t0015\",\"t0016\",\"t0017\"],\"quote\":\"card issued outside Japan is not accepted\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"Kaiseki reservation for Dad's birthday is still to be made: the plan is to ask the Karasuma Oike hotel concierge to reserve on the family's behalf.\",\"source_turns\":[\"t0017\",\"t0018\"],\"quote\":\"we'll ask the concierge\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Saiho-ji (moss garden temple) requires advance application; the main garden path is gentle with a few shallow steps. The application for a Tuesday morning visit for 3 visitors was accepted.\",\"source_turns\":[\"t0023\",\"t0026\",\"t0027\"],\"quote\":\"requested: Tuesday morning, 3 visitors\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"For the Saiho-ji visit, bring a printed copy of the confirmation and passports.\",\"source_turns\":[\"t0026\",\"t0027\"],\"quote\":\"bring a printed copy and passports\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"other\",\"text\":\"Suggested day trip for the free day: Nara, an easy half day by train; the deer park is flat and Todai-ji has a ramp at the side entrance so Dad can enter without climbing.\",\"source_turns\":[\"t0033\"],\"quote\":\"Todai-ji has a ramp at the side entrance\",\"priority\":3,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"The hotel for the two nights in Tokyo has not been chosen or booked yet.\",\"source_turns\":[\"t0001\",\"t0025\"],\"quote\":\"two nights in Tokyo\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"other\",\"text\":\"Hotel check-in is from 15:00; the hotel can hold bags if the train arrives early.\",\"source_turns\":[\"t0030\",\"t0031\"],\"quote\":\"Check-in from 15:00\",\"priority\":3,\"supersedes\":[]}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.005313420000000001,
+   "input_tokens": 14726,
+   "latency_s": 19.579,
+   "output_tokens": 5224
+  }
+ },
+ "tag": "ledger:dev-spring-kyoto-trip:1"
+}

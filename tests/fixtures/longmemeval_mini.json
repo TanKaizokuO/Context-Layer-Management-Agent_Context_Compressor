@@ -1,0 +1,540 @@
+[
+ {
+  "question_id": "mini_ssu_3",
+  "question_type": "single-session-user",
+  "question": "What is my kettle's colour?",
+  "answer": "yellow",
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_ssu_3_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "My kettle is yellow.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_ssu_3_0"
+  ]
+ },
+ {
+  "question_id": "mini_ku_1",
+  "question_type": "knowledge-update",
+  "question": "Where do I swim now?",
+  "answer": "the lido",
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_ku_1_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "I swim at the lido now.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_ku_1_0"
+  ]
+ },
+ {
+  "question_id": "mini_tr_2",
+  "question_type": "temporal-reasoning",
+  "question": "How many days until the fair?",
+  "answer": "4 days",
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_tr_2_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "The fair is in four days.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_tr_2_0"
+  ]
+ },
+ {
+  "question_id": "mini_ms_1",
+  "question_type": "multi-session",
+  "question": "What did I buy for the shed?",
+  "answer": "a lamp and a hook",
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_ms_1_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "I bought a lamp and a hook for the shed.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_ms_1_0"
+  ]
+ },
+ {
+  "question_id": "mini_ssu_1",
+  "question_type": "single-session-user",
+  "question": "What is my parrot called?",
+  "answer": "Pippin",
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/09 (Sat) 18:30",
+   "2024/03/09 (Sat) 08:05",
+   "2023/12/30 (Sat) 23:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_ssu_1_0",
+   "answer_mini_ssu_1_1",
+   "answer_mini_ssu_1_2"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "Any tips for a quiet cage cover?",
+     "has_answer": false
+    },
+    {
+     "role": "assistant",
+     "content": "A dark cotton cloth works.",
+     "has_answer": false
+    }
+   ],
+   [
+    {
+     "role": "user",
+     "content": "My parrot is called Pippin.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "A lovely name.",
+     "has_answer": false
+    }
+   ],
+   [
+    {
+     "role": "user",
+     "content": "I might get a bird.",
+     "has_answer": false
+    },
+    {
+     "role": "assistant",
+     "content": "Think about noise.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_ssu_1_0"
+  ]
+ },
+ {
+  "question_id": "mini_ssu_21_abs",
+  "question_type": "single-session-user",
+  "question": "What is my parrot's age?",
+  "answer": "You did not say.",
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_ssu_21_abs_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "My parrot likes apples.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_ssu_21_abs_0"
+  ]
+ },
+ {
+  "question_id": "mini_ssu_2",
+  "question_type": "single-session-user",
+  "question": "What size are my boots?",
+  "answer": 43,
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_ssu_2_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "My boots are size 43.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_ssu_2_0"
+  ]
+ },
+ {
+  "question_id": "mini_ssu_4",
+  "question_type": "single-session-user",
+  "question": "Which bus do I take?",
+  "answer": "the 17",
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_ssu_4_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "I take the 17 bus.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_ssu_4_0"
+  ]
+ },
+ {
+  "question_id": "mini_ku_2",
+  "question_type": "knowledge-update",
+  "question": "Which day is my class now?",
+  "answer": "Monday",
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_ku_2_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "My class moved to Monday.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_ku_2_0"
+  ]
+ },
+ {
+  "question_id": "mini_ku_3",
+  "question_type": "knowledge-update",
+  "question": "How many hives do I keep now?",
+  "answer": 3,
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_ku_3_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "I now keep 3 hives.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_ku_3_0"
+  ]
+ },
+ {
+  "question_id": "mini_ku_4",
+  "question_type": "knowledge-update",
+  "question": "What is my new locker code?",
+  "answer": "8812",
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_ku_4_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "My new locker code is 8812.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_ku_4_0"
+  ]
+ },
+ {
+  "question_id": "mini_tr_1",
+  "question_type": "temporal-reasoning",
+  "question": "Which did I do first, the hike or the swim?",
+  "answer": "the hike",
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_tr_1_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "I hiked on Monday and swam on Friday.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_tr_1_0"
+  ]
+ },
+ {
+  "question_id": "mini_tr_3",
+  "question_type": "temporal-reasoning",
+  "question": "How long ago did I repaint?",
+  "answer": "two weeks",
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_tr_3_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "I repainted two weeks ago.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_tr_3_0"
+  ]
+ },
+ {
+  "question_id": "mini_tr_4",
+  "question_type": "temporal-reasoning",
+  "question": "How many weeks did the course last?",
+  "answer": 6,
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_tr_4_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "The course ran for six weeks.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_tr_4_0"
+  ]
+ },
+ {
+  "question_id": "mini_ms_2",
+  "question_type": "multi-session",
+  "question": "How many jars did I fill in total?",
+  "answer": 11,
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_ms_2_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "I filled 11 jars across both batches.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_ms_2_0"
+  ]
+ },
+ {
+  "question_id": "mini_ms_3",
+  "question_type": "multi-session",
+  "question": "Which clubs did I join?",
+  "answer": "chess and rowing",
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_ms_3_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "I joined chess and rowing.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_ms_3_0"
+  ]
+ },
+ {
+  "question_id": "mini_ms_4",
+  "question_type": "multi-session",
+  "question": "How many plants did I pot?",
+  "answer": 5,
+  "question_date": "2024/04/02 (Tue) 09:00",
+  "haystack_dates": [
+   "2024/03/01 (Fri) 10:00"
+  ],
+  "haystack_session_ids": [
+   "answer_mini_ms_4_0"
+  ],
+  "haystack_sessions": [
+   [
+    {
+     "role": "user",
+     "content": "I potted five plants.",
+     "has_answer": true
+    },
+    {
+     "role": "assistant",
+     "content": "Noted.",
+     "has_answer": false
+    }
+   ]
+  ],
+  "answer_session_ids": [
+   "answer_mini_ms_4_0"
+  ]
+ }
+]

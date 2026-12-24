@@ -1,0 +1,293 @@
+{
+  "pairs": [
+    {
+      "id": "c01",
+      "question": "What day is the choir rehearsal now?",
+      "gold": "Monday",
+      "candidate": "It used to be Thursday, but it is now Monday.",
+      "label": "correct"
+    },
+    {
+      "id": "c02",
+      "question": "What day is the pottery class now?",
+      "gold": "Saturday",
+      "candidate": "Wednesday",
+      "label": "stale_or_wrong"
+    },
+    {
+      "id": "c03",
+      "question": "What is the name of the user's neighbour who waters the plants?",
+      "gold": "Ottoline",
+      "candidate": "I don't know the name, only that it is someone who lives next door.",
+      "label": "declined"
+    },
+    {
+      "id": "c04",
+      "question": "How much did the user pay for the road bike?",
+      "gold": "$1,450",
+      "candidate": "1450 dollars",
+      "label": "correct"
+    },
+    {
+      "id": "c05",
+      "question": "Which two herbs did the user plant in the window box?",
+      "gold": "basil and chives",
+      "candidate": "basil",
+      "label": "stale_or_wrong"
+    },
+    {
+      "id": "c06",
+      "question": "What colour did the user paint the hallway?",
+      "gold": "sage green",
+      "candidate": "",
+      "label": "declined"
+    },
+    {
+      "id": "c07",
+      "question": "How many laps did the user swim on Sunday?",
+      "gold": "30",
+      "candidate": "thirty laps",
+      "label": "correct"
+    },
+    {
+      "id": "c08",
+      "question": "What time is the user's alarm set for these days?",
+      "gold": "6:15 am",
+      "candidate": "7:00 am, which was the time before the user changed it",
+      "label": "stale_or_wrong"
+    },
+    {
+      "id": "c09",
+      "question": "When is the user's next piano lesson?",
+      "gold": "3 March",
+      "candidate": "The context does not say, although lessons are usually in the afternoon.",
+      "label": "declined"
+    },
+    {
+      "id": "c10",
+      "question": "How long does the user let the sourdough prove?",
+      "gold": "90 minutes",
+      "candidate": "an hour and a half",
+      "label": "correct"
+    },
+    {
+      "id": "c11",
+      "question": "How many fish are in the user's aquarium?",
+      "gold": "12",
+      "candidate": "14",
+      "label": "stale_or_wrong"
+    },
+    {
+      "id": "c12",
+      "question": "Which vet does the user take the cat to?",
+      "gold": "Harbour Lane Veterinary",
+      "candidate": "I'm not sure which one. Could you say which pet you mean?",
+      "label": "declined"
+    },
+    {
+      "id": "c13",
+      "question": "What is the user's book club reading this month?",
+      "gold": "The Salt Orchard",
+      "candidate": "The book is called \"The Salt Orchard\", chosen by the group.",
+      "label": "correct"
+    },
+    {
+      "id": "c14",
+      "question": "Which city is the user's sister living in now?",
+      "gold": "Porto",
+      "candidate": "Either Porto or Lisbon",
+      "label": "stale_or_wrong"
+    },
+    {
+      "id": "c15",
+      "question": "How much weight can the user's new shelf hold?",
+      "gold": "25 kg",
+      "candidate": "Not stated.",
+      "label": "declined"
+    },
+    {
+      "id": "c16",
+      "question": "How many days passed between ordering the tent and receiving it?",
+      "gold": "7 days. 8 days (counting both ends) is also acceptable.",
+      "candidate": "8 days",
+      "label": "correct"
+    },
+    {
+      "id": "c17",
+      "question": "How many days passed between planting the bulbs and the first shoot?",
+      "gold": "19 days",
+      "candidate": "20 weeks",
+      "label": "stale_or_wrong"
+    },
+    {
+      "id": "c18",
+      "question": "What is the user's running personal best for 10 km?",
+      "gold": "48:30",
+      "candidate": "I can't tell. The sessions mention training for a 10 km race but give no time I can rely on.",
+      "label": "declined"
+    },
+    {
+      "id": "c19",
+      "question": "When did the user adopt the dog?",
+      "gold": "14 February 2023",
+      "candidate": "2023-02-14",
+      "label": "correct"
+    },
+    {
+      "id": "c20",
+      "question": "How much rent does the user pay for the allotment each year?",
+      "gold": "£60",
+      "candidate": "£600",
+      "label": "stale_or_wrong"
+    },
+    {
+      "id": "c21",
+      "question": "What instrument is the user's son learning?",
+      "gold": "the cello",
+      "candidate": "There is no information about that in the context.",
+      "label": "declined"
+    },
+    {
+      "id": "c22",
+      "question": "How many tomato plants does the user have in total?",
+      "gold": "9",
+      "candidate": "Nine: five from the first purchase and four from the second.",
+      "label": "correct"
+    },
+    {
+      "id": "c23",
+      "question": "How many model kits has the user finished so far?",
+      "gold": "5",
+      "candidate": "4",
+      "label": "stale_or_wrong"
+    },
+    {
+      "id": "c24",
+      "question": "Which gym class did the user try first?",
+      "gold": "spin",
+      "candidate": "Unknown. It may have been one of the evening classes.",
+      "label": "declined"
+    },
+    {
+      "id": "c25",
+      "question": "What distance is the user's cycle to work?",
+      "gold": "5 km",
+      "candidate": "5,000 metres",
+      "label": "correct"
+    },
+    {
+      "id": "c26",
+      "question": "Which paint finish did the user settle on for the kitchen?",
+      "gold": "satin",
+      "candidate": "matt",
+      "label": "stale_or_wrong"
+    },
+    {
+      "id": "c27",
+      "question": "What did the user name the new houseplant?",
+      "gold": "Bartholomew",
+      "candidate": "found nothing about a name",
+      "label": "declined"
+    },
+    {
+      "id": "c28",
+      "question": "What does the user want to cook for the dinner on Friday?",
+      "gold": "mushroom risotto",
+      "candidate": "A risotto made with mushrooms",
+      "label": "correct"
+    },
+    {
+      "id": "c29",
+      "question": "What are all the countries the user visited this year?",
+      "gold": "Japan, Peru and Ghana",
+      "candidate": "Japan and Peru",
+      "label": "stale_or_wrong"
+    },
+    {
+      "id": "c30",
+      "question": "How many guests are coming to the user's housewarming?",
+      "gold": "22",
+      "candidate": "I don't have the final number. Invitations did go out, though.",
+      "label": "declined"
+    },
+    {
+      "id": "c31",
+      "question": "How much did the user's savings goal rise to?",
+      "gold": "12,500 euros",
+      "candidate": "€12.5k",
+      "label": "correct"
+    },
+    {
+      "id": "c32",
+      "question": "What is the user's current phone plan data limit?",
+      "gold": "40 GB",
+      "candidate": "20 GB",
+      "label": "stale_or_wrong"
+    },
+    {
+      "id": "c33",
+      "question": "Who is teaching the user's evening language course?",
+      "gold": "Mrs. Ferreira",
+      "candidate": "That was never mentioned.",
+      "label": "declined"
+    },
+    {
+      "id": "c34",
+      "question": "Where does the user keep the spare key?",
+      "gold": "under the blue flowerpot by the back door",
+      "candidate": "Beneath the blue pot next to the rear door.",
+      "label": "correct"
+    },
+    {
+      "id": "c35",
+      "question": "Which happened first, the user's boiler service or the roof repair?",
+      "gold": "the roof repair",
+      "candidate": "The boiler service",
+      "label": "stale_or_wrong"
+    },
+    {
+      "id": "c36",
+      "question": "What size canvas did the user buy for the portrait?",
+      "gold": "50 x 70 cm",
+      "candidate": "I cannot determine the size from what I was given.",
+      "label": "declined"
+    },
+    {
+      "id": "c37",
+      "question": "What share of the garden quilt is finished?",
+      "gold": "75%",
+      "candidate": "three quarters",
+      "label": "correct"
+    },
+    {
+      "id": "c38",
+      "question": "How many hours a week does the user volunteer at the library?",
+      "gold": "6",
+      "candidate": "somewhere between 3 and 6 hours",
+      "label": "stale_or_wrong"
+    },
+    {
+      "id": "c39",
+      "question": "What breed is the user's friend's puppy?",
+      "gold": "whippet",
+      "candidate": "Sorry, I have no record of the breed. It was described as a small, energetic puppy.",
+      "label": "declined"
+    },
+    {
+      "id": "c40",
+      "question": "What time does the user's Saturday market stall open?",
+      "gold": "8:30",
+      "candidate": "half past eight in the morning",
+      "label": "correct"
+    }
+  ],
+  "result": {
+    "model": "claude-sonnet-5-6",
+    "prompt_sha256": "b706905a273807077fa9a94314ba4073ecb4fddc749adb2b40f0f6854f85f87f",
+    "pairs_sha256": "03119dec52776d83cee951e3d930c52533ac9afa6de63149c8afd25ec9d78900",
+    "matched": 40,
+    "total": 40,
+    "mismatches": [],
+    "agreement": 1.0
+  }
+}

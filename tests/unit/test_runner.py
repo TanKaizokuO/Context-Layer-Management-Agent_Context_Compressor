@@ -138,7 +138,7 @@ def test_the_whole_pipeline_runs_offline_and_full_keeps_everything(tmp_path: Pat
     assert manifest["complete"] is True
     assert (manifest["expected_calls"], manifest["planned_rows"]) == (DEV_CALLS, 120)
     assert manifest["config"]["dataset_sha256"] == plan.dataset_sha256
-    assert set(manifest["config"]["prompts_sha256"]) == {"answer.system", "answer.schema"}
+    assert {"answer.system", "answer.schema"} <= set(manifest["config"]["prompts_sha256"])
     assert manifest["models"] == {"answerer": "claude-haiku-5-5", "compressor": "claude-haiku-5-5"}
     assert {"provider", "seed"} <= set(manifest["config"])
     assert {"cli_version", "git_commit", "ctxlayer_version"} <= set(manifest)

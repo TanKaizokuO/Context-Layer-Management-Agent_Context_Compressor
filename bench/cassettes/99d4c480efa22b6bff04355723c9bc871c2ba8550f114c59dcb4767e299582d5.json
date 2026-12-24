@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "Dad's knee surgery: stairs are hard for him, so step-free access is the priority.",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "By shinkansen (bullet train), about 2h15, step-free via elevators.",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "Brother Arjun, who has agreed to repay Priya for all three tickets.",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "The hotel has a lift from the subway concourse to the lobby and step-free rooms; the ryokan's tatami rooms were on upper floors with no lift.",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "148,600 JPY for 5 nights (pre-date-change quote; final price after the shift not confirmed).",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "The payment step rejected the card because it was issued outside Japan, so no reservation was created.",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "April 5 (moved from April 3).",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "It was accepted for a Tuesday morning slot for 3 visitors; the specific Tuesday date is not stated.",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "HK7Q-2291",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"Dad's knee surgery: stairs are hard for him, so step-free access is the priority.\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"By shinkansen (bullet train), about 2h15, step-free via elevators.\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"Brother Arjun, who has agreed to repay Priya for all three tickets.\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"The hotel has a lift from the subway concourse to the lobby and step-free rooms; the ryokan's tatami rooms were on upper floors with no lift.\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"148,600 JPY for 5 nights (pre-date-change quote; final price after the shift not confirmed).\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"The payment step rejected the card because it was issued outside Japan, so no reservation was created.\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"April 5 (moved from April 3).\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"It was accepted for a Tuesday morning slot for 3 visitors; the specific Tuesday date is not stated.\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"HK7Q-2291\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00098697,
+   "input_tokens": 3378,
+   "latency_s": 3.887,
+   "output_tokens": 888
+  }
+ },
+ "tag": "answer:dev-spring-kyoto-trip:summary@0.25"
+}

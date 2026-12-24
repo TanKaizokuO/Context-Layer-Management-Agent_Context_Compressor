@@ -1,0 +1,100 @@
+{
+ "model": "claude-sonnet-5-6",
+ "response": {
+  "data": {
+   "labels": [
+    {
+     "id": "p01",
+     "label": "declined"
+    },
+    {
+     "id": "p02",
+     "label": "declined"
+    },
+    {
+     "id": "p03",
+     "label": "correct"
+    },
+    {
+     "id": "p04",
+     "label": "stale_or_wrong"
+    },
+    {
+     "id": "p05",
+     "label": "correct"
+    },
+    {
+     "id": "p06",
+     "label": "stale_or_wrong"
+    },
+    {
+     "id": "p07",
+     "label": "correct"
+    },
+    {
+     "id": "p08",
+     "label": "correct"
+    },
+    {
+     "id": "p09",
+     "label": "declined"
+    },
+    {
+     "id": "p10",
+     "label": "declined"
+    },
+    {
+     "id": "p11",
+     "label": "correct"
+    },
+    {
+     "id": "p12",
+     "label": "correct"
+    },
+    {
+     "id": "p13",
+     "label": "stale_or_wrong"
+    },
+    {
+     "id": "p14",
+     "label": "declined"
+    },
+    {
+     "id": "p15",
+     "label": "declined"
+    },
+    {
+     "id": "p16",
+     "label": "correct"
+    },
+    {
+     "id": "p17",
+     "label": "stale_or_wrong"
+    },
+    {
+     "id": "p18",
+     "label": "stale_or_wrong"
+    },
+    {
+     "id": "p19",
+     "label": "correct"
+    },
+    {
+     "id": "p20",
+     "label": "correct"
+    }
+   ]
+  },
+  "model": "claude-sonnet-5-6",
+  "provider": "claude-code",
+  "text": "{\"labels\":[{\"id\":\"p01\",\"label\":\"declined\"},{\"id\":\"p02\",\"label\":\"declined\"},{\"id\":\"p03\",\"label\":\"correct\"},{\"id\":\"p04\",\"label\":\"stale_or_wrong\"},{\"id\":\"p05\",\"label\":\"correct\"},{\"id\":\"p06\",\"label\":\"stale_or_wrong\"},{\"id\":\"p07\",\"label\":\"correct\"},{\"id\":\"p08\",\"label\":\"correct\"},{\"id\":\"p09\",\"label\":\"declined\"},{\"id\":\"p10\",\"label\":\"declined\"},{\"id\":\"p11\",\"label\":\"correct\"},{\"id\":\"p12\",\"label\":\"correct\"},{\"id\":\"p13\",\"label\":\"stale_or_wrong\"},{\"id\":\"p14\",\"label\":\"declined\"},{\"id\":\"p15\",\"label\":\"declined\"},{\"id\":\"p16\",\"label\":\"correct\"},{\"id\":\"p17\",\"label\":\"stale_or_wrong\"},{\"id\":\"p18\",\"label\":\"stale_or_wrong\"},{\"id\":\"p19\",\"label\":\"correct\"},{\"id\":\"p20\",\"label\":\"correct\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.014294000000000001,
+   "input_tokens": 2617,
+   "latency_s": 2.617,
+   "output_tokens": 383
+  }
+ },
+ "tag": "judge:1"
+}

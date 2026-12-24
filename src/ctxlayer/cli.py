@@ -11,12 +11,21 @@ from pathlib import Path
 
 from ctxlayer import __version__
 from ctxlayer.compressors import base as compressors
-from ctxlayer.errors import CtxError, ProviderError
-from ctxlayer.eval import dataset, report, runner
-from ctxlayer.providers.base import DEFAULT_MODEL, ModelProvider, ModelRequest, ModelResponse
+from ctxlayer.errors import BudgetError, CtxError, ProviderError
+from ctxlayer.eval import dataset, judge, longmemeval, report, runner
+from ctxlayer.ledger.model import load_facts
+from ctxlayer.ledger.pack import pack
+from ctxlayer.providers.base import (
+    DEFAULT_JUDGE_MODEL,
+    DEFAULT_MODEL,
+    ModelProvider,
+    ModelRequest,
+    ModelResponse,
+)
 from ctxlayer.providers.budget import CallBudget
 from ctxlayer.providers.claude_code import ClaudeCodeProvider, claude_version
 from ctxlayer.providers.fake import FakeProvider
+from ctxlayer.providers.replay import ReplayProvider
 from ctxlayer.tokens import HeuristicCounter, TiktokenCounter
 from ctxlayer.types import Budget, Transcript
 
@@ -123,6 +132,46 @@ def _bench_freeze(args: argparse.Namespace) -> int:
     return 0
 
 
+def _bench_fetch(args: argparse.Namespace) -> int:
+    path = longmemeval.fetch(args.cache_dir)
+    print(f"dataset: {path} (checksum matches)")
+    records = longmemeval.load_records(path)
+    ids_path = args.bench_dir / longmemeval.IDS_NAME
+    written = longmemeval.sync_ids(ids_path, records)
+    print(f"wrote {ids_path}" if written else f"{ids_path}: matches the selection rule")
+    counter = HeuristicCounter()
+    sizes = [
+        counter.count(longmemeval.convert(record).transcript.render())
+        for record in longmemeval.select(records)
+    ]
+    print(f"subset: {len(sizes)} questions, {min(sizes)}-{max(sizes)} heuristic tokens each")
+    return 0
+
+
+def _bench_calibrate(args: argparse.Namespace) -> int:
+    calibration = judge.load_calibration(args.bench_dir / judge.CALIBRATION_NAME)
+    expected = judge.calls_needed(len(calibration.pairs))
+    print(f"expected model calls: {expected}")
+    if expected > args.max_calls:
+        raise CtxError(f"{expected} model calls expected; --max-calls is {args.max_calls}")
+    capped = CallBudget(ClaudeCodeProvider(), args.max_calls)
+    provider = ReplayProvider(args.bench_dir / "cassettes", inner=capped)
+    try:
+        result = judge.calibrate(provider, calibration, model=args.model)
+    finally:
+        print(f"model calls made: {capped.calls} of {args.max_calls}")
+    for mismatch in result.mismatches:
+        print(f"{mismatch.id}: expected {mismatch.expected}, got {mismatch.got}")
+    print(
+        f"agreement: {result.matched}/{result.total} = {result.agreement:.3f} "
+        f"(needs {judge.MIN_AGREEMENT:.2f}); recorded in {calibration.path}"
+    )
+    if not result.passed:
+        print("judge not calibrated: LongMemEval is reported as not scored")
+        return 1
+    return 0
+
+
 def _compress(args: argparse.Namespace) -> int:
     spec = compressors.spec_for(args.compressor)
     transcript = Transcript.load(args.file)
@@ -147,6 +196,29 @@ def _compress(args: argparse.Namespace) -> int:
         f"dropped or cut: {len(result.dropped)}"
     )
     print("; ".join([note, *result.warnings]), file=sys.stderr)
+    return 0
+
+
+def _pack(args: argparse.Namespace) -> int:
+    counter = HeuristicCounter()
+    frame = compressors.Frame("\n".join(args.pin), Budget(args.budget), counter)
+    if not frame.fits(""):
+        raise BudgetError(
+            f"pins take {counter.count(frame.header)} tokens; the budget is {args.budget}"
+        )
+    packet = pack(load_facts(args.facts), Transcript.load(args.source), frame.fits)
+    text = frame.join(packet.text)
+    if text:
+        print(text, end="" if text.endswith("\n") else "\n")
+    for item in packet.dropped:
+        print(f"dropped {item.id} ({item.reason}): {' '.join(item.text.split())}", file=sys.stderr)
+    for warning in packet.warnings:
+        print(f"warning: {warning}", file=sys.stderr)
+    print(
+        f"{counter.count(text)} tokens in the packet, facts dropped: {len(packet.dropped)}; "
+        "facts that were never extracted cannot be listed",
+        file=sys.stderr,
+    )
     return 0
 
 
@@ -236,6 +308,14 @@ def build_parser() -> argparse.ArgumentParser:
     compress.add_argument("--model", default=DEFAULT_MODEL, help="default: %(default)s")
     compress.add_argument("--seed", type=int, default=compressors.DEFAULT_SEED)
     compress.set_defaults(handler=_compress)
+    packer = commands.add_parser("pack", help="check a facts file and pack it, with no model")
+    packer.add_argument("--facts", type=Path, required=True, help='a {"facts": [...]} JSON file')
+    packer.add_argument("--source", type=Path, required=True, help="the transcript the facts cite")
+    packer.add_argument("--budget", type=int, required=True, help="tokens, heuristic count")
+    packer.add_argument(
+        "--pin", action="append", default=[], help="text kept word for word; repeatable"
+    )
+    packer.set_defaults(handler=_pack)
     bench = commands.add_parser("bench", help="check, run and report the benchmark")
     actions = bench.add_subparsers(title="actions", metavar="ACTION", required=True)
     for name, handler, text in (
@@ -270,6 +350,22 @@ def build_parser() -> argparse.ArgumentParser:
     show = actions.add_parser("report", help="write the report of a finished run again")
     show.add_argument("run_dir", type=Path, help="the directory holding rows.jsonl")
     show.set_defaults(handler=_bench_report)
+    fetch = actions.add_parser("fetch", help="download LongMemEval and check the subset ids")
+    fetch.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=Path(".cache/longmemeval"),
+        help="default: %(default)s",
+    )
+    fetch.add_argument("--bench-dir", type=Path, default=Path("bench"), help="default: %(default)s")
+    fetch.set_defaults(handler=_bench_fetch)
+    calibrate = actions.add_parser("calibrate", help="check the judge on pairs with known labels")
+    calibrate.add_argument("--max-calls", type=int, required=True, help="cap on live calls")
+    calibrate.add_argument("--model", default=DEFAULT_JUDGE_MODEL, help="default: %(default)s")
+    calibrate.add_argument(
+        "--bench-dir", type=Path, default=Path("bench"), help="default: %(default)s"
+    )
+    calibrate.set_defaults(handler=_bench_calibrate)
     for action in (run, show):
         action.add_argument(
             "--bench-dir", type=Path, default=Path("bench"), help="default: %(default)s"

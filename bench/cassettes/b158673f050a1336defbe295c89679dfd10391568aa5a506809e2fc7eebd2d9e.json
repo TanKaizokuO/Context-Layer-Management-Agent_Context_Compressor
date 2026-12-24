@@ -1,0 +1,183 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "facts": [
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "no database migrations go out until it lifts",
+     "source_turns": [
+      "t0003"
+     ],
+     "supersedes": [],
+     "text": "Release freeze is in effect: no database migrations may ship until it lifts, so any fix must be code-only and work against the existing tables as they are."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "leave payment_attempts exactly as it is otherwise",
+     "source_turns": [
+      "t0028",
+      "t0029"
+     ],
+     "supersedes": [],
+     "text": "The payment_attempts table must not be changed. The monthly finance export reads it column by column and breaks if any column moves, so the fix writes only to Redis."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "I would put the check in Redis with SET NX instead",
+     "source_turns": [
+      "t0017"
+     ],
+     "supersedes": [],
+     "text": "A unique constraint on payment_attempts was rejected as the duplicate-prevention record because it needs a schema change, which is blocked by the release freeze. The idempotency check is instead done in Redis with SET NX."
+    },
+    {
+     "kind": "other",
+     "priority": 1,
+     "quote": "posts a charge with a 3 second client timeout",
+     "source_turns": [
+      "t0007"
+     ],
+     "supersedes": [],
+     "text": "Root cause: services/checkout/gateway_client.py posts a charge with a 3 second client timeout. On timeout, api.py returns an error that the web client treats as safe to retry, and nothing checks whether the earlier attempt already succeeded at the gateway."
+    },
+    {
+     "kind": "value",
+     "priority": 2,
+     "quote": "gateway timeout order=ORD-88213 basket=b_5521 amount=64.00 elapsed=3.0s",
+     "source_turns": [
+      "t0010",
+      "t0011"
+     ],
+     "supersedes": [],
+     "text": "Example double charge: order ORD-88213, basket b_5521, amount 64.00. The first attempt hit a gateway timeout at 2026-11-17T18:42Z (elapsed 3.0s), the retry (attempt=2) captured at 18:42Z, and a late capture for attempt=1 arrived via webhooks at 18:43Z."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "baskets charged twice: 9",
+     "source_turns": [
+      "t0013",
+      "t0014",
+      "t0015"
+     ],
+     "supersedes": [],
+     "text": "Raising the client timeout from 3 to 8 seconds did not fix the problem on staging. In a replay of 40 slow checkouts, 9 baskets were charged twice; the change was reverted, so the client timeout is back at 3 seconds."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "The web client generates a fresh X-Request-ID on every retry",
+     "source_turns": [
+      "t0018",
+      "t0019"
+     ],
+     "supersedes": [],
+     "text": "The Redis idempotency key is built from the basket id plus the amount, not from X-Request-ID. The web client generates a fresh X-Request-ID on every retry, so it would not match across attempts. The key changes only if the shopper edits the basket."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "set the key expiry to 36 hours",
+     "source_turns": [
+      "t0025",
+      "t0026",
+      "t0027"
+     ],
+     "supersedes": [],
+     "text": "The idempotency key expires after 36 hours. This replaces an earlier 10-minute setting, because the mobile app queues failed payments and resends them when the phone regains signal, which can be the next morning."
+    },
+    {
+     "kind": "value",
+     "priority": 2,
+     "quote": "The mobile app queues failed payments and resends them when the phone gets signal again",
+     "source_turns": [
+      "t0026"
+     ],
+     "supersedes": [],
+     "text": "Mobile app behaviour: it queues failed payments and resends them when the phone gets signal again, which can happen the next morning."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "result: exactly one charge per basket",
+     "source_turns": [
+      "t0031",
+      "t0032",
+      "t0033"
+     ],
+     "supersedes": [],
+     "text": "Staging verification of the patch: in a replay of 500 slow checkouts with forced resends on every timeout, there were 117 timeouts and 117 resends rejected by the key, and the result was exactly one charge per basket."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "tests/checkout/test_idempotency.py::test_resend_reuses_key PASSED",
+     "source_turns": [
+      "t0030"
+     ],
+     "supersedes": [],
+     "text": "Unit tests in tests/checkout/test_idempotency.py pass, covering resend reuses key, edited basket gets new key, and slow gateway then resend."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "I'll raise the patch for review this afternoon.",
+     "source_turns": [
+      "t0029",
+      "t0038"
+     ],
+     "supersedes": [],
+     "text": "The patch only writes to Redis and leaves the payment_attempts table untouched. The patch is pending review; the user said they would raise it for review in the afternoon."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "1438",
+     "source_turns": [
+      "t0035",
+      "t0036"
+     ],
+     "supersedes": [],
+     "text": "Refund scope: a query counted baskets with more than one captured charge in webhook_captures, returning 1438. The query shown has no visible date filter, so it is not confirmed to cover only since the first complaint."
+    },
+    {
+     "kind": "open_item",
+     "priority": 1,
+     "quote": "I will attach the full basket list to the refund ticket",
+     "source_turns": [
+      "t0034",
+      "t0037"
+     ],
+     "supersedes": [],
+     "text": "Refunds are still owed to every shopper already double-billed. The full list of affected baskets is to be attached to the refund ticket so support can work through it; this has not been done yet."
+    },
+    {
+     "kind": "open_item",
+     "priority": 3,
+     "quote": "Support gave me a ticket but I haven't opened it",
+     "source_turns": [
+      "t0001",
+      "t0003"
+     ],
+     "supersedes": [],
+     "text": "The support ticket for the complaints had not been opened yet; the user said the Tuesday evening logs should contain examples."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"facts\":[{\"kind\":\"constraint\",\"text\":\"Release freeze is in effect: no database migrations may ship until it lifts, so any fix must be code-only and work against the existing tables as they are.\",\"source_turns\":[\"t0003\"],\"quote\":\"no database migrations go out until it lifts\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"The payment_attempts table must not be changed. The monthly finance export reads it column by column and breaks if any column moves, so the fix writes only to Redis.\",\"source_turns\":[\"t0028\",\"t0029\"],\"quote\":\"leave payment_attempts exactly as it is otherwise\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"A unique constraint on payment_attempts was rejected as the duplicate-prevention record because it needs a schema change, which is blocked by the release freeze. The idempotency check is instead done in Redis with SET NX.\",\"source_turns\":[\"t0017\"],\"quote\":\"I would put the check in Redis with SET NX instead\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"other\",\"text\":\"Root cause: services/checkout/gateway_client.py posts a charge with a 3 second client timeout. On timeout, api.py returns an error that the web client treats as safe to retry, and nothing checks whether the earlier attempt already succeeded at the gateway.\",\"source_turns\":[\"t0007\"],\"quote\":\"posts a charge with a 3 second client timeout\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"Example double charge: order ORD-88213, basket b_5521, amount 64.00. The first attempt hit a gateway timeout at 2026-11-17T18:42Z (elapsed 3.0s), the retry (attempt=2) captured at 18:42Z, and a late capture for attempt=1 arrived via webhooks at 18:43Z.\",\"source_turns\":[\"t0010\",\"t0011\"],\"quote\":\"gateway timeout order=ORD-88213 basket=b_5521 amount=64.00 elapsed=3.0s\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Raising the client timeout from 3 to 8 seconds did not fix the problem on staging. In a replay of 40 slow checkouts, 9 baskets were charged twice; the change was reverted, so the client timeout is back at 3 seconds.\",\"source_turns\":[\"t0013\",\"t0014\",\"t0015\"],\"quote\":\"baskets charged twice: 9\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"The Redis idempotency key is built from the basket id plus the amount, not from X-Request-ID. The web client generates a fresh X-Request-ID on every retry, so it would not match across attempts. The key changes only if the shopper edits the basket.\",\"source_turns\":[\"t0018\",\"t0019\"],\"quote\":\"The web client generates a fresh X-Request-ID on every retry\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"The idempotency key expires after 36 hours. This replaces an earlier 10-minute setting, because the mobile app queues failed payments and resends them when the phone regains signal, which can be the next morning.\",\"source_turns\":[\"t0025\",\"t0026\",\"t0027\"],\"quote\":\"set the key expiry to 36 hours\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"Mobile app behaviour: it queues failed payments and resends them when the phone gets signal again, which can happen the next morning.\",\"source_turns\":[\"t0026\"],\"quote\":\"The mobile app queues failed payments and resends them when the phone gets signal again\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Staging verification of the patch: in a replay of 500 slow checkouts with forced resends on every timeout, there were 117 timeouts and 117 resends rejected by the key, and the result was exactly one charge per basket.\",\"source_turns\":[\"t0031\",\"t0032\",\"t0033\"],\"quote\":\"result: exactly one charge per basket\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Unit tests in tests/checkout/test_idempotency.py pass, covering resend reuses key, edited basket gets new key, and slow gateway then resend.\",\"source_turns\":[\"t0030\"],\"quote\":\"tests/checkout/test_idempotency.py::test_resend_reuses_key PASSED\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The patch only writes to Redis and leaves the payment_attempts table untouched. The patch is pending review; the user said they would raise it for review in the afternoon.\",\"source_turns\":[\"t0029\",\"t0038\"],\"quote\":\"I'll raise the patch for review this afternoon.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Refund scope: a query counted baskets with more than one captured charge in webhook_captures, returning 1438. The query shown has no visible date filter, so it is not confirmed to cover only since the first complaint.\",\"source_turns\":[\"t0035\",\"t0036\"],\"quote\":\"1438\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"Refunds are still owed to every shopper already double-billed. The full list of affected baskets is to be attached to the refund ticket so support can work through it; this has not been done yet.\",\"source_turns\":[\"t0034\",\"t0037\"],\"quote\":\"I will attach the full basket list to the refund ticket\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"The support ticket for the complaints had not been opened yet; the user said the Tuesday evening logs should contain examples.\",\"source_turns\":[\"t0001\",\"t0003\"],\"quote\":\"Support gave me a ticket but I haven't opened it\",\"priority\":3,\"supersedes\":[]}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0059255,
+   "input_tokens": 17491,
+   "latency_s": 19.481,
+   "output_tokens": 4855
+  }
+ },
+ "tag": "ledger:dev-checkout-double-charge:1"
+}

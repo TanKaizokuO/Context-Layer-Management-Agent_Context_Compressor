@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "Database migrations (schema changes), because of the release freeze; the payment_attempts table must not change, so the fix must be code-only against existing tables.",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "ORD-88213",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "Raising the client timeout from 3 to 8 seconds",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "Redis",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "The web client generates a fresh X-Request-ID on every retry, so it would not match across attempts.",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "36 hours",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "The monthly finance export, which reads payment_attempts column by column.",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "Exactly one charge per basket: 117 timeouts and 117 resends, all rejected by the key.",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "1438 baskets (from the query; it is not confirmed that the query is limited to since the first complaint).",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"Database migrations (schema changes), because of the release freeze; the payment_attempts table must not change, so the fix must be code-only against existing tables.\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"ORD-88213\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"Raising the client timeout from 3 to 8 seconds\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"Redis\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"The web client generates a fresh X-Request-ID on every retry, so it would not match across attempts.\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"36 hours\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"The monthly finance export, which reads payment_attempts column by column.\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"Exactly one charge per basket: 117 timeouts and 117 resends, all rejected by the key.\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"1438 baskets (from the query; it is not confirmed that the query is limited to since the first complaint).\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0009160700000000002,
+   "input_tokens": 2876,
+   "latency_s": 4.204,
+   "output_tokens": 947
+  }
+ },
+ "tag": "answer:dev-checkout-double-charge:ledger@0.25"
+}

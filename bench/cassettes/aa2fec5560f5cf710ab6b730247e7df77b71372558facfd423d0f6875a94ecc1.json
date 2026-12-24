@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "45 minutes",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "2418377",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "The billing service (Tomas's team)",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "pgloader",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "It needs Kafka, and the ops inventory lists no Kafka cluster; standing one up adds more risk than a bulk copy that fits the window.",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "Zero dates (0000-00-00 00:00:00) in contacts.last_called_at, which Postgres rejects under the default casts (error 22008).",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "mig_reader_ro",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "audit_log",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "Sunday, November 22",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"45 minutes\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"2418377\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"The billing service (Tomas's team)\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"pgloader\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"It needs Kafka, and the ops inventory lists no Kafka cluster; standing one up adds more risk than a bulk copy that fits the window.\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"Zero dates (0000-00-00 00:00:00) in contacts.last_called_at, which Postgres rejects under the default casts (error 22008).\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"mig_reader_ro\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"audit_log\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"Sunday, November 22\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00401827,
+   "input_tokens": 19107,
+   "latency_s": 3.586,
+   "output_tokens": 659
+  }
+ },
+ "tag": "answer:dev-crm-postgres-move:full"
+}
