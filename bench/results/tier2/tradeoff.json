@@ -1,0 +1,399 @@
+{
+  "prices": {
+    "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "read_on": "2026-12-24"
+  },
+  "splits": {
+    "synthetic": {
+      "model": "claude-haiku-5-5",
+      "dataset_sha256": "3ba19e2a658a2d4149b959dfee8a9f93ca42bfeb3cd52e98f113ee8b538778a6",
+      "probes": 50,
+      "eligible": 43,
+      "test_runs": {
+        "runs": 2,
+        "starts": 3
+      },
+      "tier1_test_runs": {
+        "runs": 1,
+        "starts": 2
+      },
+      "conditions": [
+        {
+          "name": "truncate_recent@0.25",
+          "compressor": "truncate_recent",
+          "budget": 0.25,
+          "status": "run",
+          "size_of_source": 0.24996637395999463,
+          "claude_ratio": 0.24996054500499762,
+          "recall": 0.23255813953488372,
+          "recall_interval": [
+            0.1315367847938448,
+            0.37744520297809
+          ],
+          "corruption": 0.023255813953488372,
+          "local_latency_s": null,
+          "api_latency_s": null,
+          "compression_calls": 0,
+          "cost_usd_per_transcript": 0.0,
+          "break_even_turns": 0.0
+        },
+        {
+          "name": "truncate_recent@0.1",
+          "compressor": "truncate_recent",
+          "budget": 0.1,
+          "status": "run",
+          "size_of_source": 0.09995580577599293,
+          "claude_ratio": 0.10416118680624967,
+          "recall": 0.09302325581395349,
+          "recall_interval": [
+            0.03677164063171278,
+            0.21602703641253582
+          ],
+          "corruption": 0.0,
+          "local_latency_s": null,
+          "api_latency_s": null,
+          "compression_calls": 0,
+          "cost_usd_per_transcript": 0.0,
+          "break_even_turns": 0.0
+        },
+        {
+          "name": "random_turns@0.25",
+          "compressor": "random_turns",
+          "budget": 0.25,
+          "status": "run",
+          "size_of_source": 0.23255769267720924,
+          "claude_ratio": 0.31156294386869376,
+          "recall": 0.6976744186046512,
+          "recall_interval": [
+            0.548946358222704,
+            0.8139799986415182
+          ],
+          "corruption": 0.06976744186046512,
+          "local_latency_s": null,
+          "api_latency_s": null,
+          "compression_calls": 0,
+          "cost_usd_per_transcript": 0.0,
+          "break_even_turns": 0.0
+        },
+        {
+          "name": "random_turns@0.1",
+          "compressor": "random_turns",
+          "budget": 0.1,
+          "status": "run",
+          "size_of_source": 0.07883865265261418,
+          "claude_ratio": 0.08322373612499342,
+          "recall": 0.7906976744186046,
+          "recall_interval": [
+            0.6479435728926356,
+            0.8857716577900439
+          ],
+          "corruption": 0.0,
+          "local_latency_s": null,
+          "api_latency_s": null,
+          "compression_calls": 0,
+          "cost_usd_per_transcript": 0.0,
+          "break_even_turns": 0.0
+        },
+        {
+          "name": "summary@0.25",
+          "compressor": "summary",
+          "budget": 0.25,
+          "status": "run",
+          "size_of_source": 0.10541283169686605,
+          "claude_ratio": 0.11053974433163238,
+          "recall": 0.9534883720930233,
+          "recall_interval": [
+            0.8454450199593604,
+            0.9871507399056197
+          ],
+          "corruption": 0.046511627906976744,
+          "local_latency_s": null,
+          "api_latency_s": {
+            "median": 14.337,
+            "max": 17.396
+          },
+          "compression_calls": 5,
+          "cost_usd_per_transcript": 0.00327432,
+          "break_even_turns": 3.5164636896707258
+        },
+        {
+          "name": "summary@0.1",
+          "compressor": "summary",
+          "budget": 0.1,
+          "status": "run",
+          "size_of_source": 0.07438080049190093,
+          "claude_ratio": 0.08013309484980799,
+          "recall": 1.0,
+          "recall_interval": [
+            0.9179901967742088,
+            1.0
+          ],
+          "corruption": 0.0,
+          "local_latency_s": null,
+          "api_latency_s": {
+            "median": 10.308,
+            "max": 12.915
+          },
+          "compression_calls": 5,
+          "cost_usd_per_transcript": 0.00265656,
+          "break_even_turns": 2.757369426222702
+        },
+        {
+          "name": "ledger@0.25",
+          "compressor": "ledger",
+          "budget": 0.25,
+          "status": "run",
+          "size_of_source": 0.06506158369040985,
+          "claude_ratio": 0.06325950865379557,
+          "recall": 0.8372093023255814,
+          "recall_interval": [
+            0.7002759410625283,
+            0.91883372652938
+          ],
+          "corruption": 0.046511627906976744,
+          "local_latency_s": null,
+          "api_latency_s": {
+            "median": 17.892,
+            "max": 18.339
+          },
+          "compression_calls": 5,
+          "cost_usd_per_transcript": 0.00385984,
+          "break_even_turns": 3.966376883079515
+        },
+        {
+          "name": "ledger@0.1",
+          "compressor": "ledger",
+          "budget": 0.1,
+          "status": "run",
+          "size_of_source": 0.06506158369040985,
+          "claude_ratio": 0.06325950865379557,
+          "recall": 0.8372093023255814,
+          "recall_interval": [
+            0.7002759410625283,
+            0.91883372652938
+          ],
+          "corruption": 0.046511627906976744,
+          "local_latency_s": null,
+          "api_latency_s": {
+            "median": 17.892,
+            "max": 18.339
+          },
+          "compression_calls": 5,
+          "cost_usd_per_transcript": 0.00385984,
+          "break_even_turns": 3.966376883079515
+        },
+        {
+          "name": "extractive@0.25",
+          "compressor": "extractive",
+          "budget": 0.25,
+          "status": "run",
+          "size_of_source": 0.2497550102799608,
+          "claude_ratio": 0.25107843653006473,
+          "recall": 0.7674418604651163,
+          "recall_interval": [
+            0.6225547970219101,
+            0.8684632152061552
+          ],
+          "corruption": 0.023255813953488372,
+          "local_latency_s": {
+            "median": 0.04181466798763722,
+            "max": 0.07084071700228378
+          },
+          "api_latency_s": null,
+          "compression_calls": 0,
+          "cost_usd_per_transcript": 0.0,
+          "break_even_turns": 0.0
+        },
+        {
+          "name": "extractive@0.1",
+          "compressor": "extractive",
+          "budget": 0.1,
+          "status": "run",
+          "size_of_source": 0.09976365697596218,
+          "claude_ratio": 0.10576568993634594,
+          "recall": 0.7209302325581395,
+          "recall_interval": [
+            0.5730897131812113,
+            0.832533862137625
+          ],
+          "corruption": 0.06976744186046512,
+          "local_latency_s": {
+            "median": 0.025890425022225827,
+            "max": 0.06134177598869428
+          },
+          "api_latency_s": null,
+          "compression_calls": 0,
+          "cost_usd_per_transcript": 0.0,
+          "break_even_turns": 0.0
+        },
+        {
+          "name": "lingua@0.25",
+          "compressor": "lingua",
+          "budget": 0.25,
+          "status": "run",
+          "size_of_source": 0.24604653843936744,
+          "claude_ratio": 0.21831763901309906,
+          "recall": 0.11627906976744186,
+          "recall_interval": [
+            0.05070427739804168,
+            0.24479161810082126
+          ],
+          "corruption": 0.09302325581395349,
+          "local_latency_s": {
+            "median": 226.15498792001745,
+            "max": 239.6664099690097
+          },
+          "api_latency_s": null,
+          "compression_calls": 0,
+          "cost_usd_per_transcript": 0.0,
+          "break_even_turns": 0.0
+        },
+        {
+          "name": "lingua@0.1",
+          "compressor": "lingua",
+          "budget": 0.1,
+          "status": "run",
+          "size_of_source": 0.09995580577599293,
+          "claude_ratio": 0.08419695933505182,
+          "recall": 0.0,
+          "recall_interval": [
+            0.0,
+            0.08200980322579111
+          ],
+          "corruption": 0.0,
+          "local_latency_s": {
+            "median": 180.69977736001601,
+            "max": 209.13980849500513
+          },
+          "api_latency_s": null,
+          "compression_calls": 0,
+          "cost_usd_per_transcript": 0.0,
+          "break_even_turns": 0.0
+        }
+      ]
+    },
+    "longmemeval": {
+      "model": "claude-haiku-5-5",
+      "dataset_sha256": "821a2034d219ab45846873dd14c14f12cfe7776e73527a483f9dac095d38620c",
+      "probes": 12,
+      "eligible": 10,
+      "test_runs": {
+        "runs": 2,
+        "starts": 2
+      },
+      "tier1_test_runs": {
+        "runs": 1,
+        "starts": 1
+      },
+      "conditions": [
+        {
+          "name": "truncate_recent@0.25",
+          "compressor": "truncate_recent",
+          "budget": 0.25,
+          "status": "run",
+          "size_of_source": 0.24993822203002408,
+          "claude_ratio": 0.24551539491298527,
+          "recall": 0.1,
+          "recall_interval": [
+            0.017876213095072892,
+            0.40415002679523837
+          ],
+          "corruption": 0.0,
+          "local_latency_s": null,
+          "api_latency_s": null,
+          "compression_calls": 0,
+          "cost_usd_per_transcript": 0.0,
+          "break_even_turns": 0.0
+        },
+        {
+          "name": "summary@0.25",
+          "compressor": "summary",
+          "budget": 0.25,
+          "status": "run",
+          "size_of_source": 0.1321430777784642,
+          "claude_ratio": 0.12690763052208837,
+          "recall": 0.9,
+          "recall_interval": [
+            0.5958499732047615,
+            0.9821237869049271
+          ],
+          "corruption": 0.1,
+          "local_latency_s": null,
+          "api_latency_s": {
+            "median": 7.546,
+            "max": 12.476
+          },
+          "compression_calls": 12,
+          "cost_usd_per_transcript": 0.0017745166666666666,
+          "break_even_turns": 3.78954299544419
+        },
+        {
+          "name": "ledger@0.25",
+          "compressor": "ledger",
+          "budget": 0.25,
+          "status": "run",
+          "size_of_source": 0.09957064310866745,
+          "claude_ratio": 0.08897494740868235,
+          "recall": 0.7,
+          "recall_interval": [
+            0.39677814746114537,
+            0.892208732593699
+          ],
+          "corruption": 0.1,
+          "local_latency_s": null,
+          "api_latency_s": {
+            "median": 15.337,
+            "max": 27.145
+          },
+          "compression_calls": 12,
+          "cost_usd_per_transcript": 0.0029333416666666666,
+          "break_even_turns": 6.0376494399753
+        },
+        {
+          "name": "extractive@0.25",
+          "compressor": "extractive",
+          "budget": 0.25,
+          "status": "run",
+          "size_of_source": 0.24983011058256627,
+          "claude_ratio": 0.25151080512526297,
+          "recall": 0.4,
+          "recall_interval": [
+            0.1681803297062362,
+            0.6873262302663417
+          ],
+          "corruption": 0.0,
+          "local_latency_s": {
+            "median": 0.020169266499578953,
+            "max": 0.14316500499262474
+          },
+          "api_latency_s": null,
+          "compression_calls": 0,
+          "cost_usd_per_transcript": 0.0,
+          "break_even_turns": 0.0
+        },
+        {
+          "name": "lingua@0.25",
+          "compressor": "lingua",
+          "budget": 0.25,
+          "status": "run",
+          "size_of_source": 0.24169086303824056,
+          "claude_ratio": 0.2535857716580608,
+          "recall": 0.6,
+          "recall_interval": [
+            0.31267376973365835,
+            0.8318196702937638
+          ],
+          "corruption": 0.0,
+          "local_latency_s": {
+            "median": 69.73851807200117,
+            "max": 225.20810998999514
+          },
+          "api_latency_s": null,
+          "compression_calls": 0,
+          "cost_usd_per_transcript": 0.0,
+          "break_even_turns": 0.0
+        }
+      ]
+    }
+  }
+}

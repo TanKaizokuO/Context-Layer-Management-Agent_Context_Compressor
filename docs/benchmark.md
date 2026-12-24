@@ -222,17 +222,52 @@ LongMemEval the judge model or judge prompt, and names the field. A compressor w
 - Local latency is elapsed compute time without model loading. API latency includes the network.
   They are not comparable.
 
-Local latency was measured on: <!-- result: tier2-machine -->
+Local latency was measured on: an Intel Core Ultra 9 285H,
+with the run limited to 4 of its 16 cores at low priority (`nice` 10) to keep the machine cool, and
+other programs running. An unrestricted run should be faster.
 
 ### Synthetic transcripts, trade-off
 
-<!-- result: tier2-tradeoff-synthetic -->
+| Condition | Size / source | ratio_claude | Fact recall (95% Wilson) | Corruption | Local latency, median / max (s) | API latency, median / max (s) | Model calls | Compression cost per transcript (USD) | Break-even turns |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| truncate_recent@0.25 | 0.25 | 0.25 | 0.23 [0.13, 0.38] | 0.02 | n/a | - | 0 | 0.0000 | 0.0 |
+| truncate_recent@0.1 | 0.10 | 0.10 | 0.09 [0.04, 0.22] | 0.00 | n/a | - | 0 | 0.0000 | 0.0 |
+| random_turns@0.25 | 0.23 | 0.31 | 0.70 [0.55, 0.81] | 0.07 | n/a | - | 0 | 0.0000 | 0.0 |
+| random_turns@0.1 | 0.08 | 0.08 | 0.79 [0.65, 0.89] | 0.00 | n/a | - | 0 | 0.0000 | 0.0 |
+| summary@0.25 | 0.11 | 0.11 | 0.95 [0.85, 0.99] | 0.05 | - | 14.34 / 17.40 | 5 | 0.0033 | 3.5 |
+| summary@0.1 | 0.07 | 0.08 | 1.00 [0.92, 1.00] | 0.00 | - | 10.31 / 12.91 | 5 | 0.0027 | 2.8 |
+| ledger@0.25 | 0.07 | 0.06 | 0.84 [0.70, 0.92] | 0.05 | - | 17.89 / 18.34 | 5 | 0.0039 | 4.0 |
+| ledger@0.1 | 0.07 | 0.06 | 0.84 [0.70, 0.92] | 0.05 | - | 17.89 / 18.34 | 5 | 0.0039 | 4.0 |
+| extractive@0.25 | 0.25 | 0.25 | 0.77 [0.62, 0.87] | 0.02 | 0.04 / 0.07 | - | 0 | 0.0000 | 0.0 |
+| extractive@0.1 | 0.10 | 0.11 | 0.72 [0.57, 0.83] | 0.07 | 0.03 / 0.06 | - | 0 | 0.0000 | 0.0 |
+| lingua@0.25 | 0.25 | 0.22 | 0.12 [0.05, 0.24] | 0.09 | 226.15 / 239.67 | - | 0 | 0.0000 | 0.0 |
+| lingua@0.1 | 0.10 | 0.08 | 0.00 [0.00, 0.08] | 0.00 | 180.70 / 209.14 | - | 0 | 0.0000 | 0.0 |
 
 ### LongMemEval subset, trade-off
 
-<!-- result: tier2-tradeoff-longmemeval -->
+| Condition | Size / source | ratio_claude | Fact recall (95% Wilson) | Corruption | Local latency, median / max (s) | API latency, median / max (s) | Model calls | Compression cost per transcript (USD) | Break-even turns |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| truncate_recent@0.25 | 0.25 | 0.25 | 0.10 [0.02, 0.40] | 0.00 | n/a | - | 0 | 0.0000 | 0.0 |
+| summary@0.25 | 0.13 | 0.13 | 0.90 [0.60, 0.98] | 0.10 | - | 7.55 / 12.48 | 12 | 0.0018 | 3.8 |
+| ledger@0.25 | 0.10 | 0.09 | 0.70 [0.40, 0.89] | 0.10 | - | 15.34 / 27.14 | 12 | 0.0029 | 6.0 |
+| extractive@0.25 | 0.25 | 0.25 | 0.40 [0.17, 0.69] | 0.00 | 0.02 / 0.14 | - | 0 | 0.0000 | 0.0 |
+| lingua@0.25 | 0.24 | 0.25 | 0.60 [0.31, 0.83] | 0.00 | 69.74 / 225.21 | - | 0 | 0.0000 | 0.0 |
 
-<!-- result: tier2-findings -->
+Findings:
+
+- **`extractive` kept much of the synthetic set but less of the outside data:** recall 0.77 and 0.72
+  on the synthetic transcripts, 0.40 on LongMemEval. On the synthetic set that is about what keeping
+  random turns gives (0.70 and 0.79).
+- **`lingua` was the reverse:** 0.12 and 0.00 on the synthetic transcripts, 0.60 on LongMemEval. It
+  cuts every turn at the same rate, while the synthetic set rewards leaving out bulky tool output.
+  At 0.10 it did no better than an empty context, and all 5 transcripts were still over the budget
+  and were cut at it; at 0.25, 1 of 5 was.
+- **`summary` and `ledger` have the higher recall on both sets.** With 10 eligible LongMemEval
+  questions the intervals overlap, so the gap to `lingua` there (0.60 against 0.70 and 0.90) is not
+  a finding.
+- **They repay their cost after 2.8 to 6.0 later requests**, without prompt caching.
+- **`lingua` has no API cost but is slow:** a median of 226 s per synthetic transcript at 0.25,
+  under the restricted CPU described above.
 
 ## When to use which
 
@@ -256,7 +291,14 @@ This holds what the tier 1 results and Anthropic's documentation support.
   compacted, which this tool cannot do. The transcripts here are all below that minimum, so these
   results say nothing about which of the two keeps more.
 
-<!-- result: tier2-when-to-use -->
+- **Without model calls:** `extractive` takes well under a second and needs no extra install, but it
+  lost more than half of the LongMemEval facts. Use it where text cannot be sent to a model, or as a
+  fallback. `lingua` had the higher recall on LongMemEval (0.60 against 0.40, with overlapping
+  intervals) and far lower recall on the tool-heavy synthetic set (0.12 against 0.77). It also takes
+  minutes per long transcript on a CPU, so these results give little reason to choose it for agent
+  sessions.
+- **For a packet that is sent only once or twice more**, paying for `summary` or `ledger` does not
+  repay itself: break-even was 2.8 to 6.0 later requests.
 
 ## Limits
 
@@ -315,7 +357,8 @@ on the same data, and needs `--rerun-reason`. A tier 1 report counts only the ru
 `extractive` or `lingua`: its "1" is the tier 1 run, not every use of the test data. The
 trade-off table counts all runs.
 
-Live runs on each split, all compressors: <!-- result: tier2-test-runs -->
+Live runs on each split, all compressors: 2 on `test` and 2 on
+`longmemeval`, one per tier.
 
 The log for the tier 1 results:
 
@@ -330,7 +373,12 @@ The log for the tier 1 results:
 
 The log for tier 2:
 
-<!-- result: tier2-run-log -->
+| Time (UTC, 2026-12-24) | Split | Event | Calls | Note |
+|---|---|---|---|---|
+| 10:17:28 | `test` | `start` | | Tier 2 compressors, added after the tier 1 run |
+| 10:53:31 | `test` | `complete` | 20 | |
+| 10:53:33 | `longmemeval` | `start` | | Same reason. Dirty tree |
+| 11:09:24 | `longmemeval` | `complete` | 27 | |
 
 ## Reproduce
 

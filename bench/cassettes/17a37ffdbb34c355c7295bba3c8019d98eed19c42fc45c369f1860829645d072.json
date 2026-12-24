@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "",
+     "found": false,
+     "id": "q1"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q2"
+    },
+    {
+     "answer": "5531",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q4"
+    },
+    {
+     "answer": "Photos",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q6"
+    },
+    {
+     "answer": "Postgres is near its connection limit (188 of 200), so more workers would not help",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "Rate limiting (limit) the imports",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":false,\"answer\":\"\"},{\"id\":\"q2\",\"found\":false,\"answer\":\"\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"5531\"},{\"id\":\"q4\",\"found\":false,\"answer\":\"\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"Photos\"},{\"id\":\"q6\",\"found\":false,\"answer\":\"\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"Postgres is near its connection limit (188 of 200), so more workers would not help\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"Rate limiting (limit) the imports\"},{\"id\":\"q9\",\"found\":false,\"answer\":\"\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00171057,
+   "input_tokens": 5201,
+   "latency_s": 7.613,
+   "output_tokens": 1606
+  }
+ },
+ "tag": "answer:test-thumbnail-backlog:lingua@0.25"
+}

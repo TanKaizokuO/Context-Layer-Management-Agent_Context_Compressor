@@ -289,8 +289,13 @@ Notes for later phases:
   leaving those out.
 - No prompt was changed after the test run.
 
-## P10: Trade-off table, code only (2026-12-24)
+## P10: Trade-off table (2026-12-24)
 
 - `ctxlayer bench tradeoff` merges the tier 1 and tier 2 runs. `make check` (1149 passed) and
   `make bench-replay` pass; tier 1 is unchanged byte for byte.
-- The live run (47 calls) has not been made. Until then the table shows `not run`.
+- Live run: 47 calls as planned (20 synthetic, 27 LongMemEval), no stops. Both runs carry a
+  `--rerun-reason`: they are a second use of the test data.
+- Synthetic recall: `extractive` 0.77 and 0.72, `lingua` 0.12 and 0.00. LongMemEval: 0.40 and 0.60.
+- The run was limited to 4 cores at low priority because the machine overheated, so the `lingua`
+  latencies are higher than an unrestricted run should give.
+- No compressor or prompt was changed after the run.

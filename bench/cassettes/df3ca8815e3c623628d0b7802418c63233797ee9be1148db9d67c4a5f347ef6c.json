@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "At least six months",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q2"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q3"
+    },
+    {
+     "answer": "250",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q5"
+    },
+    {
+     "answer": "409 Conflict",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "X-Request-Token",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q8"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"At least six months\"},{\"id\":\"q2\",\"found\":false,\"answer\":\"\"},{\"id\":\"q3\",\"found\":false,\"answer\":\"\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"250\"},{\"id\":\"q5\",\"found\":false,\"answer\":\"\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"409 Conflict\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"X-Request-Token\"},{\"id\":\"q8\",\"found\":false,\"answer\":\"\"},{\"id\":\"q9\",\"found\":false,\"answer\":\"\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00147847,
+   "input_tokens": 5523,
+   "latency_s": 4.795,
+   "output_tokens": 1013
+  }
+ },
+ "tag": "answer:test-room-booking-api:extractive@0.25"
+}

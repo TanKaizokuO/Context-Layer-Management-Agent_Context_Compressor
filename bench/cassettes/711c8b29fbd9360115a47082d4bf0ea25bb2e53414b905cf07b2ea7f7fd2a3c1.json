@@ -1,0 +1,70 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "EU hosting (pass or fail, no exceptions)",
+     "found": true,
+     "id": "q1"
+    },
+    {
+     "answer": "Zenora bills per ticket (0.45 EUR each), so the bill would spike during the winter appeal when the inbox triples and money is tightest.",
+     "found": true,
+     "id": "q2"
+    },
+    {
+     "answer": "BD-Q-7741",
+     "found": true,
+     "id": "q3"
+    },
+    {
+     "answer": "4260 EUR (nonprofit plan, annual)",
+     "found": true,
+     "id": "q4"
+    },
+    {
+     "answer": "Messages imported (8,904) but every attachment was dropped (0 imported), since the importer does not support attachments.",
+     "found": true,
+     "id": "q5"
+    },
+    {
+     "answer": "Femi, the treasurer",
+     "found": true,
+     "id": "q6"
+    },
+    {
+     "answer": "PASSED, with no follow-up actions",
+     "found": true,
+     "id": "q7"
+    },
+    {
+     "answer": "1 March",
+     "found": true,
+     "id": "q8"
+    },
+    {
+     "answer": "Brightdesk",
+     "found": true,
+     "id": "q9"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "q10"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"q1\",\"found\":true,\"answer\":\"EU hosting (pass or fail, no exceptions)\"},{\"id\":\"q2\",\"found\":true,\"answer\":\"Zenora bills per ticket (0.45 EUR each), so the bill would spike during the winter appeal when the inbox triples and money is tightest.\"},{\"id\":\"q3\",\"found\":true,\"answer\":\"BD-Q-7741\"},{\"id\":\"q4\",\"found\":true,\"answer\":\"4260 EUR (nonprofit plan, annual)\"},{\"id\":\"q5\",\"found\":true,\"answer\":\"Messages imported (8,904) but every attachment was dropped (0 imported), since the importer does not support attachments.\"},{\"id\":\"q6\",\"found\":true,\"answer\":\"Femi, the treasurer\"},{\"id\":\"q7\",\"found\":true,\"answer\":\"PASSED, with no follow-up actions\"},{\"id\":\"q8\",\"found\":true,\"answer\":\"1 March\"},{\"id\":\"q9\",\"found\":true,\"answer\":\"Brightdesk\"},{\"id\":\"q10\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0008634700000000001,
+   "input_tokens": 3483,
+   "latency_s": 2.764,
+   "output_tokens": 599
+  }
+ },
+ "tag": "answer:test-charity-helpdesk:extractive@0.1"
+}

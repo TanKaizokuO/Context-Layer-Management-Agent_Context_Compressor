@@ -1,0 +1,1279 @@
+{
+  "warnings": [],
+  "split": "test",
+  "model": "claude-haiku-5-5",
+  "transcripts": 5,
+  "probes": 50,
+  "eligible": 43,
+  "eligible_share": 0.86,
+  "test_runs": {
+    "runs": 2,
+    "starts": 3
+  },
+  "conditions": [
+    {
+      "name": "full",
+      "compressor": null,
+      "budget": null,
+      "correct": 43,
+      "recall": 1.0,
+      "recall_interval": [
+        0.9179901967742088,
+        1.0
+      ],
+      "difference_from_truncate_recent": null,
+      "corruption": 0.0,
+      "false_memory": 0.0,
+      "raw_accuracy": 0.96,
+      "size_of_source": 1.0,
+      "over_budget": 0,
+      "claude_ratio": 1.0,
+      "answer_usage": {
+        "calls": 5,
+        "input_tokens": 84379,
+        "output_tokens": 3518,
+        "latency_s": 18.219,
+        "cost_usd_est": 0.017971650000000002
+      },
+      "compress_usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_s": 0.0,
+        "cost_usd_est": 0.0
+      }
+    },
+    {
+      "name": "none",
+      "compressor": null,
+      "budget": null,
+      "correct": 0,
+      "recall": 0.0,
+      "recall_interval": [
+        0.0,
+        0.08200980322579111
+      ],
+      "difference_from_truncate_recent": null,
+      "corruption": 0.0,
+      "false_memory": 0.0,
+      "raw_accuracy": 0.1,
+      "size_of_source": 0.0,
+      "over_budget": 0,
+      "claude_ratio": 0.0,
+      "answer_usage": {
+        "calls": 5,
+        "input_tokens": 8343,
+        "output_tokens": 1310,
+        "latency_s": 8.033,
+        "cost_usd_est": 0.0016604500000000002
+      },
+      "compress_usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_s": 0.0,
+        "cost_usd_est": 0.0
+      }
+    },
+    {
+      "name": "lingua@0.25",
+      "compressor": "lingua",
+      "budget": 0.25,
+      "correct": 5,
+      "recall": 0.11627906976744186,
+      "recall_interval": [
+        0.05070427739804168,
+        0.24479161810082126
+      ],
+      "difference_from_truncate_recent": null,
+      "corruption": 0.09302325581395349,
+      "false_memory": 0.0,
+      "raw_accuracy": 0.2,
+      "size_of_source": 0.24604653843936744,
+      "over_budget": 1,
+      "claude_ratio": 0.21831763901309906,
+      "answer_usage": {
+        "calls": 5,
+        "input_tokens": 24943,
+        "output_tokens": 5757,
+        "latency_s": 28.552999999999997,
+        "cost_usd_est": 0.00733638
+      },
+      "compress_usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_s": 1105.2905471880513,
+        "cost_usd_est": 0.0
+      }
+    },
+    {
+      "name": "lingua@0.1",
+      "compressor": "lingua",
+      "budget": 0.1,
+      "correct": 0,
+      "recall": 0.0,
+      "recall_interval": [
+        0.0,
+        0.08200980322579111
+      ],
+      "difference_from_truncate_recent": null,
+      "corruption": 0.0,
+      "false_memory": 0.0,
+      "raw_accuracy": 0.1,
+      "size_of_source": 0.09995580577599293,
+      "over_budget": 5,
+      "claude_ratio": 0.08419695933505182,
+      "answer_usage": {
+        "calls": 5,
+        "input_tokens": 14745,
+        "output_tokens": 1890,
+        "latency_s": 10.858,
+        "cost_usd_est": 0.00323085
+      },
+      "compress_usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_s": 938.0320776510343,
+        "cost_usd_est": 0.0
+      }
+    },
+    {
+      "name": "extractive@0.25",
+      "compressor": "extractive",
+      "budget": 0.25,
+      "correct": 33,
+      "recall": 0.7674418604651163,
+      "recall_interval": [
+        0.6225547970219101,
+        0.8684632152061552
+      ],
+      "difference_from_truncate_recent": null,
+      "corruption": 0.023255813953488372,
+      "false_memory": 0.0,
+      "raw_accuracy": 0.76,
+      "size_of_source": 0.2497550102799608,
+      "over_budget": 0,
+      "claude_ratio": 0.25107843653006473,
+      "answer_usage": {
+        "calls": 5,
+        "input_tokens": 27434,
+        "output_tokens": 4562,
+        "latency_s": 21.871,
+        "cost_usd_est": 0.0071046500000000005
+      },
+      "compress_usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_s": 0.24413310797535814,
+        "cost_usd_est": 0.0
+      }
+    },
+    {
+      "name": "extractive@0.1",
+      "compressor": "extractive",
+      "budget": 0.1,
+      "correct": 31,
+      "recall": 0.7209302325581395,
+      "recall_interval": [
+        0.5730897131812113,
+        0.832533862137625
+      ],
+      "difference_from_truncate_recent": null,
+      "corruption": 0.06976744186046512,
+      "false_memory": 0.0,
+      "raw_accuracy": 0.74,
+      "size_of_source": 0.09976365697596218,
+      "over_budget": 0,
+      "claude_ratio": 0.10576568993634594,
+      "answer_usage": {
+        "calls": 5,
+        "input_tokens": 16385,
+        "output_tokens": 4194,
+        "latency_s": 20.139,
+        "cost_usd_est": 0.00471085
+      },
+      "compress_usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_s": 0.1613439300272148,
+        "cost_usd_est": 0.0
+      }
+    }
+  ],
+  "recall_by_category": {
+    "full": {
+      "constraint": 1.0,
+      "decision": 1.0,
+      "negative": 1.0,
+      "outcome": 1.0,
+      "rationale": 1.0,
+      "relation": 1.0,
+      "superseded": 1.0,
+      "value": 1.0
+    },
+    "none": {
+      "constraint": 0.0,
+      "decision": 0.0,
+      "negative": 0.0,
+      "outcome": 0.0,
+      "rationale": 0.0,
+      "relation": 0.0,
+      "superseded": 0.0,
+      "value": 0.0
+    },
+    "lingua@0.25": {
+      "constraint": 0.2,
+      "decision": 0.0,
+      "negative": 0.2,
+      "outcome": 0.0,
+      "rationale": 0.2,
+      "relation": 0.2,
+      "superseded": 0.25,
+      "value": 0.0
+    },
+    "lingua@0.1": {
+      "constraint": 0.0,
+      "decision": 0.0,
+      "negative": 0.0,
+      "outcome": 0.0,
+      "rationale": 0.0,
+      "relation": 0.0,
+      "superseded": 0.0,
+      "value": 0.0
+    },
+    "extractive@0.25": {
+      "constraint": 0.8,
+      "decision": 0.6,
+      "negative": 0.8,
+      "outcome": 0.5,
+      "rationale": 0.6,
+      "relation": 0.8,
+      "superseded": 1.0,
+      "value": 0.9
+    },
+    "extractive@0.1": {
+      "constraint": 0.8,
+      "decision": 0.6,
+      "negative": 0.6,
+      "outcome": 0.5,
+      "rationale": 0.6,
+      "relation": 0.8,
+      "superseded": 0.75,
+      "value": 0.9
+    }
+  },
+  "failures": [
+    {
+      "condition": "full",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q8",
+      "category": "superseded",
+      "outcome": "stale",
+      "eligible": false,
+      "answer": "1 March (moved from 1 February), at the same price."
+    },
+    {
+      "condition": "full",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q8",
+      "category": "outcome",
+      "outcome": "wrong",
+      "eligible": false,
+      "answer": "Hedges g = 0.31, 95% CI [0.19, 0.43] (k = 14, I\u00b2 = 48%)."
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q1",
+      "category": "constraint",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q2",
+      "category": "rationale",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q3",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q4",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q5",
+      "category": "negative",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q6",
+      "category": "relation",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q7",
+      "category": "outcome",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q8",
+      "category": "superseded",
+      "outcome": "lost",
+      "eligible": false,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q9",
+      "category": "decision",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q1",
+      "category": "constraint",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q2",
+      "category": "negative",
+      "outcome": "wrong",
+      "eligible": true,
+      "answer": "It failed (the tool returned a failure)."
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q3",
+      "category": "rationale",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q4",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q5",
+      "category": "decision",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q6",
+      "category": "superseded",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q8",
+      "category": "outcome",
+      "outcome": "lost",
+      "eligible": false,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q9",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q1",
+      "category": "constraint",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q2",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q3",
+      "category": "rationale",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q4",
+      "category": "decision",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q5",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q6",
+      "category": "negative",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q7",
+      "category": "superseded",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q8",
+      "category": "relation",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q9",
+      "category": "outcome",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q2",
+      "category": "decision",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q3",
+      "category": "rationale",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q4",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q7",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q8",
+      "category": "relation",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q9",
+      "category": "outcome",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q1",
+      "category": "constraint",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q2",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q3",
+      "category": "value",
+      "outcome": "wrong",
+      "eligible": true,
+      "answer": "5531"
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q4",
+      "category": "negative",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q5",
+      "category": "relation",
+      "outcome": "wrong",
+      "eligible": true,
+      "answer": "Photos"
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q6",
+      "category": "superseded",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q8",
+      "category": "decision",
+      "outcome": "wrong",
+      "eligible": true,
+      "answer": "Rate limiting (limit) the imports"
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q9",
+      "category": "outcome",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q1",
+      "category": "constraint",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q2",
+      "category": "rationale",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q3",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q4",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q5",
+      "category": "negative",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q6",
+      "category": "relation",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q7",
+      "category": "outcome",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q8",
+      "category": "superseded",
+      "outcome": "lost",
+      "eligible": false,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q9",
+      "category": "decision",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q1",
+      "category": "constraint",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q2",
+      "category": "negative",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q3",
+      "category": "rationale",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q4",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q5",
+      "category": "decision",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q6",
+      "category": "superseded",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q7",
+      "category": "relation",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q8",
+      "category": "outcome",
+      "outcome": "lost",
+      "eligible": false,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q9",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q1",
+      "category": "constraint",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q2",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q3",
+      "category": "rationale",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q4",
+      "category": "decision",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q5",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q6",
+      "category": "negative",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q7",
+      "category": "superseded",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q8",
+      "category": "relation",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q9",
+      "category": "outcome",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q1",
+      "category": "constraint",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q2",
+      "category": "decision",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q3",
+      "category": "rationale",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q4",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q5",
+      "category": "negative",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q6",
+      "category": "superseded",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q7",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q8",
+      "category": "relation",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q9",
+      "category": "outcome",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q1",
+      "category": "constraint",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q2",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q3",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q4",
+      "category": "negative",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q5",
+      "category": "relation",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q6",
+      "category": "superseded",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q7",
+      "category": "rationale",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q8",
+      "category": "decision",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.1",
+      "transcript_id": "test-thumbnail-backlog",
+      "probe_id": "q9",
+      "category": "outcome",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "test-charity-helpdesk",
+      "probe_id": "q8",
+      "category": "superseded",
+      "outcome": "stale",
+      "eligible": false,
+      "answer": "1 March (changed from 1 February, same price)."
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q8",
+      "category": "outcome",
+      "outcome": "wrong",
+      "eligible": false,
+      "answer": "Hedges g = 0.31, 95% CI [0.19, 0.43], k = 14, I^2 = 48%"
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q1",
+      "category": "constraint",
+      "outcome": "wrong",
+      "eligible": true,
+      "answer": "The re-exported names, such as render_summary, must stay available because outside callers use them."
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q2",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q3",
+      "category": "rationale",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q4",
+      "category": "decision",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q9",
+      "category": "outcome",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q2",
+      "category": "decision",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q3",
+      "category": "rationale",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q5",
+      "category": "negative",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q8",
+      "category": "relation",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q9",
+      "category": "outcome",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.1",
+      "transcript_id": "test-napping-review",
+      "probe_id": "q8",
+      "category": "outcome",
+      "outcome": "wrong",
+      "eligible": false,
+      "answer": "Hedges g = 0.31, 95% CI [0.19, 0.43]"
+    },
+    {
+      "condition": "extractive@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q1",
+      "category": "constraint",
+      "outcome": "wrong",
+      "eligible": true,
+      "answer": "The re-exported names, such as render_summary"
+    },
+    {
+      "condition": "extractive@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q2",
+      "category": "value",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q3",
+      "category": "rationale",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q4",
+      "category": "decision",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q6",
+      "category": "negative",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q7",
+      "category": "superseded",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.1",
+      "transcript_id": "test-report-module-split",
+      "probe_id": "q9",
+      "category": "outcome",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.1",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q2",
+      "category": "decision",
+      "outcome": "wrong",
+      "eligible": true,
+      "answer": "Page-based: page and per_page query parameters (e.g. page=2&per_page=50)"
+    },
+    {
+      "condition": "extractive@0.1",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q3",
+      "category": "rationale",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.1",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q5",
+      "category": "negative",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.1",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q8",
+      "category": "relation",
+      "outcome": "wrong",
+      "eligible": true,
+      "answer": "The worker"
+    },
+    {
+      "condition": "extractive@0.1",
+      "transcript_id": "test-room-booking-api",
+      "probe_id": "q9",
+      "category": "outcome",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    }
+  ]
+}

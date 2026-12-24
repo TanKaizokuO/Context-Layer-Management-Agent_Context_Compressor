@@ -1,0 +1,342 @@
+{
+  "warnings": [],
+  "split": "longmemeval",
+  "model": "claude-haiku-5-5",
+  "transcripts": 12,
+  "probes": 12,
+  "eligible": 10,
+  "eligible_share": 0.8333333333333334,
+  "test_runs": {
+    "runs": 2,
+    "starts": 2
+  },
+  "judge": {
+    "model": "claude-sonnet-5-6",
+    "matched": 40,
+    "total": 40,
+    "labels": {
+      "full": {
+        "correct": 10,
+        "stale_or_wrong": 1,
+        "declined": 1
+      },
+      "none": {
+        "correct": 0,
+        "stale_or_wrong": 0,
+        "declined": 12
+      },
+      "lingua@0.25": {
+        "correct": 6,
+        "stale_or_wrong": 1,
+        "declined": 5
+      },
+      "extractive@0.25": {
+        "correct": 4,
+        "stale_or_wrong": 1,
+        "declined": 7
+      }
+    }
+  },
+  "conditions": [
+    {
+      "name": "full",
+      "compressor": null,
+      "budget": null,
+      "correct": 10,
+      "recall": 1.0,
+      "recall_interval": [
+        0.7224672001371109,
+        1.0
+      ],
+      "difference_from_truncate_recent": null,
+      "corruption": 0.0,
+      "false_memory": null,
+      "raw_accuracy": 0.8333333333333334,
+      "size_of_source": 1.0,
+      "over_budget": 0,
+      "claude_ratio": 1.0,
+      "answer_usage": {
+        "calls": 12,
+        "input_tokens": 121516,
+        "output_tokens": 4698,
+        "latency_s": 29.803000000000004,
+        "cost_usd_est": 0.02506064
+      },
+      "compress_usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_s": 0.0,
+        "cost_usd_est": 0.0
+      }
+    },
+    {
+      "name": "none",
+      "compressor": null,
+      "budget": null,
+      "correct": 0,
+      "recall": 0.0,
+      "recall_interval": [
+        0.0,
+        0.27753279986288915
+      ],
+      "difference_from_truncate_recent": null,
+      "corruption": 0.0,
+      "false_memory": null,
+      "raw_accuracy": 0.0,
+      "size_of_source": 0.0,
+      "over_budget": 0,
+      "claude_ratio": 0.0,
+      "answer_usage": {
+        "calls": 12,
+        "input_tokens": 16936,
+        "output_tokens": 1062,
+        "latency_s": 14.425999999999998,
+        "cost_usd_est": 0.0023266400000000005
+      },
+      "compress_usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_s": 0.0,
+        "cost_usd_est": 0.0
+      }
+    },
+    {
+      "name": "lingua@0.25",
+      "compressor": "lingua",
+      "budget": 0.25,
+      "correct": 6,
+      "recall": 0.6,
+      "recall_interval": [
+        0.31267376973365835,
+        0.8318196702937638
+      ],
+      "difference_from_truncate_recent": null,
+      "corruption": 0.0,
+      "false_memory": null,
+      "raw_accuracy": 0.5,
+      "size_of_source": 0.24169086303824056,
+      "over_budget": 0,
+      "claude_ratio": 0.2535857716580608,
+      "answer_usage": {
+        "calls": 12,
+        "input_tokens": 43456,
+        "output_tokens": 4369,
+        "latency_s": 29.269000000000002,
+        "cost_usd_est": 0.00928414
+      },
+      "compress_usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_s": 838.298329519981,
+        "cost_usd_est": 0.0
+      }
+    },
+    {
+      "name": "extractive@0.25",
+      "compressor": "extractive",
+      "budget": 0.25,
+      "correct": 4,
+      "recall": 0.4,
+      "recall_interval": [
+        0.1681803297062362,
+        0.6873262302663417
+      ],
+      "difference_from_truncate_recent": null,
+      "corruption": 0.0,
+      "false_memory": null,
+      "raw_accuracy": 0.3333333333333333,
+      "size_of_source": 0.24983011058256627,
+      "over_budget": 0,
+      "claude_ratio": 0.25151080512526297,
+      "answer_usage": {
+        "calls": 12,
+        "input_tokens": 43239,
+        "output_tokens": 3210,
+        "latency_s": 23.717000000000002,
+        "cost_usd_est": 0.00866124
+      },
+      "compress_usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_s": 0.35478519802563824,
+        "cost_usd_est": 0.0
+      }
+    }
+  ],
+  "recall_by_category": {
+    "full": {
+      "knowledge-update": 1.0,
+      "multi-session": 1.0,
+      "single-session-user": 1.0,
+      "temporal-reasoning": 1.0
+    },
+    "none": {
+      "knowledge-update": 0.0,
+      "multi-session": 0.0,
+      "single-session-user": 0.0,
+      "temporal-reasoning": 0.0
+    },
+    "lingua@0.25": {
+      "knowledge-update": 0.5,
+      "multi-session": 0.5,
+      "single-session-user": 0.6666666666666666,
+      "temporal-reasoning": 0.6666666666666666
+    },
+    "extractive@0.25": {
+      "knowledge-update": 0.0,
+      "multi-session": 0.5,
+      "single-session-user": 0.3333333333333333,
+      "temporal-reasoning": 0.6666666666666666
+    }
+  },
+  "failures": [
+    {
+      "condition": "full",
+      "transcript_id": "07741c45",
+      "probe_id": "q1",
+      "category": "knowledge-update",
+      "outcome": "wrong",
+      "eligible": false,
+      "answer": "Under the bed; they plan to move them to a shoe rack in the closet."
+    },
+    {
+      "condition": "full",
+      "transcript_id": "09ba9854",
+      "probe_id": "q1",
+      "category": "multi-session",
+      "outcome": "lost",
+      "eligible": false,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "58bf7951",
+      "probe_id": "q1",
+      "category": "single-session-user",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "07741c45",
+      "probe_id": "q1",
+      "category": "knowledge-update",
+      "outcome": "lost",
+      "eligible": false,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "b6019101",
+      "probe_id": "q1",
+      "category": "knowledge-update",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "bcbe585f",
+      "probe_id": "q1",
+      "category": "temporal-reasoning",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "gpt4_7fce9456",
+      "probe_id": "q1",
+      "category": "multi-session",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "lingua@0.25",
+      "transcript_id": "09ba9854",
+      "probe_id": "q1",
+      "category": "multi-session",
+      "outcome": "wrong",
+      "eligible": false,
+      "answer": "About $30-40 (taxi ~$60 vs. train ~$20-30)"
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "58bf7951",
+      "probe_id": "q1",
+      "category": "single-session-user",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "c8c3f81d",
+      "probe_id": "q1",
+      "category": "single-session-user",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "07741c45",
+      "probe_id": "q1",
+      "category": "knowledge-update",
+      "outcome": "lost",
+      "eligible": false,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "b6019101",
+      "probe_id": "q1",
+      "category": "knowledge-update",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "6071bd76",
+      "probe_id": "q1",
+      "category": "knowledge-update",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "gpt4_d31cdae3",
+      "probe_id": "q1",
+      "category": "temporal-reasoning",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "gpt4_7fce9456",
+      "probe_id": "q1",
+      "category": "multi-session",
+      "outcome": "lost",
+      "eligible": true,
+      "answer": ""
+    },
+    {
+      "condition": "extractive@0.25",
+      "transcript_id": "09ba9854",
+      "probe_id": "q1",
+      "category": "multi-session",
+      "outcome": "wrong",
+      "eligible": false,
+      "answer": "About \u00a512,000-17,000 (~$110-160) saved: a taxi is \u00a515,000-20,000 daytime vs. \u00a53,020 for the N'EX train (estimate; the hotel's location isn't given)."
+    }
+  ]
+}
