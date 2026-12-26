@@ -59,7 +59,7 @@ No error message holds the real directory.
 | `str_replace` | `The memory file has been edited.` and a numbered snippet (4 lines each side) | page; the snippet size is ours |
 | `str_replace` missing or folder | `Error: The path {path} does not exist. Please provide a valid path.` | page |
 | `str_replace` no match | ``No replacement was performed, old_str `{old_str}` did not appear verbatim in {path}.`` | page |
-| `str_replace` several matches | ``No replacement was performed. Multiple occurrences of old_str `{old_str}` in lines: {line_numbers}. Please ensure it is unique`` | page |
+| `str_replace` several matches | ``No replacement was performed. Multiple occurrences of old_str `{old_str}` in lines: {line_numbers}. Please ensure it is unique`` | page; after the first 100 matches the search stops and `and possibly more` follows the numbers |
 | `insert` | `The file {path} has been edited.` | page |
 | `insert` missing or folder | `Error: The path {path} does not exist` | page |
 | `insert` bad line | ``Error: Invalid `insert_line` parameter: {insert_line}. It should be within the range of lines of the file: [0, {n_lines}]`` | page |

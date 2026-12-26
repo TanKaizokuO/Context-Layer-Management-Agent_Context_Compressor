@@ -32,6 +32,7 @@ MAX_TOTAL_BYTES = 5 * 1024 * 1024
 MAX_DIRS = 200  # the root not counted; without it, empty directories have no limit
 MAX_VIEW_CHARS = 16_000
 MAX_VIEW_LINES = 999_999
+MAX_OCCURRENCES = 100  # searched for in `str_replace`; a hostile input could have 262,144
 
 _SNIPPET_LINES = 4  # shown on each side of a replacement
 _TEMP_PREFIX = ".ctxlayer-"
@@ -131,10 +132,11 @@ class MemoryStore:
                     f"in {path}."
                 )
             if len(found) > 1:
-                numbers = sorted({text.count("\n", 0, position) + 1 for position in found})
+                numbers = ", ".join(map(str, _line_numbers(text, found)))
+                more = " and possibly more" if len(found) == MAX_OCCURRENCES else ""
                 raise MemoryToolError(
                     f"No replacement was performed. Multiple occurrences of old_str `{old_str}` "
-                    f"in lines: {', '.join(map(str, numbers))}. Please ensure it is unique"
+                    f"in lines: {numbers}{more}. Please ensure it is unique"
                 )
             start = found[0]
             written = self._write(
@@ -374,13 +376,25 @@ def _line_range(view_range: object, count: int) -> tuple[int, int]:
 
 
 def _positions(text: str, part: str) -> list[int]:
-    """Where `part` starts in `text`, overlaps included."""
-    found = []
+    """Where `part` starts in `text`, overlaps included: the first `MAX_OCCURRENCES` places."""
+    found: list[int] = []
     position = text.find(part)
-    while position != -1:
+    while position != -1 and len(found) < MAX_OCCURRENCES:
         found.append(position)
         position = text.find(part, position + 1)
     return found
+
+
+def _line_numbers(text: str, positions: list[int]) -> list[int]:
+    """The different line numbers of ascending `positions`, counted in one pass."""
+    numbers: list[int] = []
+    line, counted = 1, 0
+    for position in positions:
+        line += text.count("\n", counted, position)
+        counted = position
+        if not numbers or numbers[-1] != line:
+            numbers.append(line)
+    return numbers
 
 
 def _size(size: int) -> str:

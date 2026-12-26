@@ -341,6 +341,10 @@ Deviations:
   lockfile changed).
 - `README.md` got one line in "More".
 
+Added in the coordinator's review: `str_replace` with a very common `old_str` held the lock for 3 to 7
+seconds on a 256 KB file. The search now stops after 100 matches and counts lines in one pass. 238 further
+refused calls (34 paths, every command) left the files outside the root unchanged.
+
 Notes for P14:
 - `MemoryStore` has one method per command, with the page's parameter names. It raises `CtxError`
   with the error text, so the SDK adapter only needs to turn that into the SDK's tool error.

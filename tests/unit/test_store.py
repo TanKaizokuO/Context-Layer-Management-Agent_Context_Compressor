@@ -251,6 +251,16 @@ def test_str_replace_missing_or_directory(store, path):
     )
 
 
+def test_str_replace_stops_at_the_occurrence_limit(store):
+    # Without the limit, one call on a file like this held the lock for seconds.
+    store.create("/memories/a.txt", "a\n" * (store_module.MAX_OCCURRENCES + 50))
+    with pytest.raises(MemoryToolError) as raised:
+        store.str_replace("/memories/a.txt", "a", "b")
+    lines = ", ".join(str(n) for n in range(1, store_module.MAX_OCCURRENCES + 1))
+    assert f"in lines: {lines} and possibly more. Please" in str(raised.value)
+    assert store.view("/memories/a.txt").count("a\n") >= store_module.MAX_OCCURRENCES
+
+
 def test_str_replace_empty_old_str(store):
     store.create(FILE, "a")
     assert error(store, "str_replace", path=FILE, old_str="") == (
