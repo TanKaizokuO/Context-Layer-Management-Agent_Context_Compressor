@@ -1,6 +1,6 @@
 ---
 name: compress-context
-description: Compress what an agent has learned into a short packet of facts, each checked by a bundled script against a quote from its source, with no extra model call. Use before a context reset or compaction, when writing the brief for a sub-agent, when a sub-agent returns its findings, or when asked to hand off, checkpoint or summarise a session within a token budget.
+description: Compress what an agent has learned into a short packet of facts, each checked by a bundled script against a quote from its source, with no extra model call. Use before a context reset or compaction, when writing the brief for a sub-agent, when a sub-agent returns its findings, to keep facts for a later session, or when asked to hand off, checkpoint or summarise a session within a token budget.
 license: MIT
 compatibility: Requires Python 3.11+
 ---
@@ -54,6 +54,12 @@ a sub-agent's prompt, or as a sub-agent's return value.
 budget and are **not checked**, so use them for the goal or a heading, not for facts.
 
 See [references/choosing.md](references/choosing.md) to pick a source format and a budget.
+
+## Keeping facts across sessions
+
+`session save` checks a facts file in the same way and merges it into a named store on disk;
+`session load` prints it in a later session, as a block of data. See
+[references/memory.md](references/memory.md).
 
 ## No source, no verification
 

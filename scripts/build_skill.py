@@ -1,4 +1,4 @@
-"""Copy the modules `ctx.py pack` needs from `src/ctxlayer` into the skill.
+"""Copy the modules `ctx.py` needs from `src/ctxlayer` into the skill.
 
 Run `make skill` after changing one of them. A test fails while the copy differs from `src/`.
 """
@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src" / "ctxlayer"
 COPY = ROOT / "skills" / "compress-context" / "scripts" / "ctxlayer"
 
-# Standard library only: `ledger/extract.py`, the compressors and the providers stay out.
+# Standard library only: `ledger/extract.py`, the compressors, the providers and the SDK
+# adapter stay out.
 MODULES = (
     "__init__.py",
     "errors.py",
@@ -20,6 +21,11 @@ MODULES = (
     "ledger/model.py",
     "ledger/verify.py",
     "ledger/pack.py",
+    "memory/__init__.py",
+    "memory/paths.py",
+    "memory/scrub.py",
+    "memory/store.py",
+    "memory/sessions.py",
 )
 
 

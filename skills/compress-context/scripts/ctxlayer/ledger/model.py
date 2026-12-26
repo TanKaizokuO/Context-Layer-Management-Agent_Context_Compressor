@@ -76,12 +76,12 @@ class DroppedFact:
     text: str
 
 
-def load_facts(path: str | Path) -> tuple[Fact, ...]:
-    """Read a `{"facts": [...]}` file."""
+def read_facts(path: str | Path) -> tuple[tuple[Fact, ...], dict[str, Any]]:
+    """Read a `{"facts": [...]}` file: the facts, and any other top-level entries."""
     source = Path(path)
     try:
         data = json.loads(source.read_bytes())
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, RecursionError) as error:
         raise CtxError(f"cannot read {source}: {error}") from error
     if not isinstance(data, Mapping) or not isinstance(data.get("facts"), list):
         raise CtxError(f'{source}: expected an object with a "facts" list')
@@ -91,4 +91,9 @@ def load_facts(path: str | Path) -> tuple[Fact, ...]:
             facts.append(Fact.from_dict(entry))
         except CtxError as error:
             raise CtxError(f"{source} fact {position}: {error}") from error
-    return tuple(facts)
+    return tuple(facts), {key: value for key, value in data.items() if key != "facts"}
+
+
+def load_facts(path: str | Path) -> tuple[Fact, ...]:
+    """The facts of a `{"facts": [...]}` file."""
+    return read_facts(path)[0]

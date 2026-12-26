@@ -223,6 +223,47 @@ def _pack(args: argparse.Namespace) -> int:
     return 0
 
 
+# `memory` needs a POSIX system, so it is imported only when a session command runs.
+
+
+def _session_save(args: argparse.Namespace) -> int:
+    from ctxlayer.memory import sessions
+
+    facts, supersedes = sessions.read_save_file(args.facts)
+    saved = sessions.open_sessions().save(
+        args.name, facts, Transcript.load(args.source), supersedes
+    )
+    for line in saved.lines():
+        print(line, file=sys.stderr)
+    return 0
+
+
+def _session_load(args: argparse.Namespace) -> int:
+    from ctxlayer.memory import sessions
+
+    loaded = sessions.open_sessions().load(args.name, Budget(args.budget), ids=args.ids)
+    print(loaded.text)
+    for line in loaded.lines():
+        print(line, file=sys.stderr)
+    return 0
+
+
+def _session_list(args: argparse.Namespace) -> int:
+    from ctxlayer.memory import sessions
+
+    for summary in sessions.open_sessions().summaries():
+        print(summary.line())
+    return 0
+
+
+def _session_delete(args: argparse.Namespace) -> int:
+    from ctxlayer.memory import sessions
+
+    sessions.open_sessions().delete(args.name)
+    print(f"deleted session {args.name}")
+    return 0
+
+
 def _benchmark_counter() -> TiktokenCounter:
     if TIKTOKEN_CACHE.is_dir():
         os.environ.setdefault("TIKTOKEN_CACHE_DIR", str(TIKTOKEN_CACHE.resolve()))
@@ -326,6 +367,24 @@ def build_parser() -> argparse.ArgumentParser:
         "--pin", action="append", default=[], help="text kept word for word; repeatable"
     )
     packer.set_defaults(handler=_pack)
+    session = commands.add_parser(
+        "session", help="keep verified facts across sessions, in $CTXLAYER_HOME"
+    )
+    verbs = session.add_subparsers(title="actions", metavar="ACTION", required=True)
+    save = verbs.add_parser("save", help="check a facts file and merge it into a session")
+    save.add_argument("name", help="a-z, 0-9 and '-', up to 64 characters")
+    save.add_argument("--facts", type=Path, required=True, help='a {"facts": [...]} JSON file')
+    save.add_argument("--source", type=Path, required=True, help="the transcript the facts cite")
+    save.set_defaults(handler=_session_save)
+    load = verbs.add_parser("load", help="print a session's facts as stored data")
+    load.add_argument("name")
+    load.add_argument("--budget", type=int, required=True, help="tokens, heuristic count")
+    load.add_argument("--ids", action="store_true", help="end each line with its fact ids")
+    load.set_defaults(handler=_session_load)
+    verbs.add_parser("list", help="show the saved sessions").set_defaults(handler=_session_list)
+    delete = verbs.add_parser("delete", help="delete a saved session")
+    delete.add_argument("name")
+    delete.set_defaults(handler=_session_delete)
     bench = commands.add_parser("bench", help="check, run and report the benchmark")
     actions = bench.add_subparsers(title="actions", metavar="ACTION", required=True)
     for name, handler, text in (

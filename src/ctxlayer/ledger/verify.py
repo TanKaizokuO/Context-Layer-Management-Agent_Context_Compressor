@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
+from functools import cache
 
 from ctxlayer.errors import CtxError
 from ctxlayer.ledger.model import DroppedFact, Fact
@@ -31,22 +32,26 @@ def numbers(text: str) -> set[str]:
     return {token.replace(",", "") for token in _NUMBER.findall(text)}
 
 
-def _failure(fact: Fact, turns: dict[str, str]) -> str | None:
+def _failure(
+    fact: Fact,
+    turns: dict[str, str],
+    folded: Callable[[str], str],
+    counted: Callable[[str], set[str]],
+) -> str | None:
     if not fact.source_turns or any(turn not in turns for turn in fact.source_turns):
         return "unknown_turn"
-    cited = [turns[turn] for turn in fact.source_turns]
     quote = normalise(fact.quote)
-    if not quote or not any(quote in normalise(content) for content in cited):
+    if not quote or not any(quote in folded(turn) for turn in fact.source_turns):
         return "unverified_quote"
     needed = numbers(fact.text)
-    if needed and not needed <= set().union(*map(numbers, cited)):
+    if needed and not needed <= set().union(*map(counted, fact.source_turns)):
         return "unverified_number"
     return None
 
 
-def _cycles(links: dict[str, str]) -> list[list[str]]:
+def cycles(links: dict[str, str]) -> list[list[str]]:
     """Every loop in `old id -> replacing id`; each fact has at most one outgoing link."""
-    cycles = []
+    found = []
     done: set[str] = set()
     for start in links:
         path: dict[str, int] = {}
@@ -55,9 +60,9 @@ def _cycles(links: dict[str, str]) -> list[list[str]]:
             path[node] = len(path)
             node = links.get(node)
         if node is not None and node in path:
-            cycles.append(list(path)[path[node] :])
+            found.append(list(path)[path[node] :])
         done.update(path)
-    return cycles
+    return found
 
 
 def verify(facts: Sequence[Fact], transcript: Transcript) -> Verified:
@@ -70,10 +75,20 @@ def verify(facts: Sequence[Fact], transcript: Transcript) -> Verified:
     if len(ids) != len(facts):
         raise CtxError("two facts have the same id")
     turns = {turn.id: turn.content for turn in transcript.turns}
+
+    # Each cited turn is read once, however many facts cite it.
+    @cache
+    def folded(turn: str) -> str:
+        return normalise(turns[turn])
+
+    @cache
+    def counted(turn: str) -> set[str]:
+        return numbers(turns[turn])
+
     kept: dict[str, Fact] = {}
     dropped = []
     for fact in facts:
-        reason = _failure(fact, turns)
+        reason = _failure(fact, turns, folded, counted)
         if reason is None:
             kept[fact.id] = fact
         else:
@@ -92,7 +107,7 @@ def verify(facts: Sequence[Fact], transcript: Transcript) -> Verified:
         why = "was dropped" if newer in ids else "is unknown"
         warnings.append(f"{fact.id} stays active: {newer}, which supersedes it, {why}")
         ignored.append(fact.id)
-    for cycle in _cycles(links):
+    for cycle in cycles(links):
         warnings.append(f"supersede cycle ignored, all stay active: {', '.join(cycle)}")
         ignored += cycle
         for node in cycle:

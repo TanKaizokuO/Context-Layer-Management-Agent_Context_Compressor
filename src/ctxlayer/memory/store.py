@@ -7,6 +7,7 @@ A command returns its result text or raises a `CtxError` whose message is the er
 `execute` takes the tool input as the model sends it and never raises for bad input.
 
 Mutations hold an exclusive `flock` on the root, so cooperating processes do not lose writes.
+`locked` holds it over several calls, and `read`, `write` and `entries` serve `sessions.py`.
 Stored text is untrusted data.
 """
 
@@ -17,6 +18,7 @@ import os
 import shutil
 import stat
 import tempfile
+import threading
 from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -69,6 +71,7 @@ class MemoryStore:
         directory.mkdir(mode=0o700, parents=True, exist_ok=True)
         directory.chmod(0o700)
         self.root = directory.resolve()
+        self._lock = threading.local()  # `held` is True in the thread that holds the lock
 
     def execute(self, tool_input: object) -> ToolResult:
         """Run one `tool_use` input, such as `{"command": "view", "path": "/memories"}`."""
@@ -200,6 +203,55 @@ class MemoryStore:
             os.rename(source, destination)
             return f"Successfully renamed {old_path} to {new_path}"
 
+    # For code in this package that keeps its own files in the store
+
+    @contextmanager
+    def locked(self) -> Iterator[None]:
+        """Hold the lock over several calls, so no other writer can act between them."""
+        with self._mutation("lock"):
+            yield
+
+    def read(self, path: str) -> str | None:
+        """The whole text of the file at `path`, or None when nothing is there."""
+        with self._io("read"):
+            target = paths.resolve(self.root, path)
+            mode = _mode(target)
+            if mode is None:
+                return None
+            if not stat.S_ISREG(mode):
+                raise MemoryToolError(f"Error: {path} is not a file")
+            with target.open("rb") as stream:
+                data = stream.read(MAX_FILE_BYTES + 1)
+            if len(data) > MAX_FILE_BYTES:
+                raise MemoryToolError(f"Error: File {path} is larger than {MAX_FILE_BYTES:,} bytes")
+            try:
+                return data.decode("utf-8")
+            except UnicodeDecodeError:
+                raise MemoryToolError(f"Error: File {path} is not UTF-8 text") from None
+
+    def write(self, path: str, text: str) -> str:
+        """Create or replace the file at `path`, scrubbed. Returns what was written."""
+        with self._mutation("write"):
+            target = paths.resolve(self.root, path)
+            _require_text("text", text)
+            mode = _mode(target)
+            if mode is not None and not stat.S_ISREG(mode):
+                raise MemoryToolError(f"Error: {path} is not a file")
+            return self._write(target, path, text)
+
+    def entries(self, path: str) -> dict[str, bool]:
+        """Name -> "is a folder" for what `path` holds, sorted; empty when nothing is there."""
+        with self._io("list"):
+            target = paths.resolve(self.root, path)
+            mode = _mode(target)
+            if mode is None:
+                return {}
+            if not stat.S_ISDIR(mode):
+                raise MemoryToolError(f"Error: {path} is not a directory")
+            with os.scandir(target) as found:
+                listed = {item.name: item.is_dir(follow_symlinks=False) for item in found}
+            return dict(sorted(listed.items()))
+
     # Helpers
 
     @contextmanager
@@ -214,11 +266,16 @@ class MemoryStore:
     @contextmanager
     def _mutation(self, command: str) -> Iterator[None]:
         with self._io(command):
+            if getattr(self._lock, "held", False):  # this thread is inside `locked`
+                yield
+                return
             handle = os.open(self.root, os.O_RDONLY | os.O_DIRECTORY)
             try:
                 fcntl.flock(handle, fcntl.LOCK_EX)
+                self._lock.held = True
                 yield
             finally:
+                self._lock.held = False
                 os.close(handle)  # also releases the lock
 
     def _usage(self) -> tuple[int, int, int]:

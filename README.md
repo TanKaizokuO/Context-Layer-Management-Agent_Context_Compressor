@@ -188,7 +188,20 @@ no model call of its own. The tables above do not measure the skill. Its limits:
 - Facts checked against the agent's own notes are not checked against the original.
 - It does not parse Claude Code's own session files.
 
-`make skill` rebuilds the skill's copy of the pack code from `src/`.
+`make skill` rebuilds the skill's copy of the code from `src/`.
+
+## Keep facts across sessions
+
+```sh
+uv run ctxlayer session save my-task --facts facts.json --source session.jsonl
+uv run ctxlayer session load my-task --budget 500
+```
+
+`save` keeps only the facts that pass the checks above and merges them into what is there;
+`load` packs them again inside a block that marks them as stored data. No model is called. The
+quotes are checked when a fact is saved, not when it is loaded, and anyone who can write to the
+folder can change it. Whether this helps an agent answer later questions has not been measured
+yet. Details are in [docs/memory.md](docs/memory.md).
 
 ## Reproduce
 
@@ -207,8 +220,8 @@ in [docs/benchmark.md](docs/benchmark.md#run-it-live).
 - [docs/providers.md](docs/providers.md): where model calls go.
 - [docs/lingua.md](docs/lingua.md): the optional LLMLingua-2 compressor, not in the tier 1 tables.
 - [docs/decisions.md](docs/decisions.md): design decisions and their reasons.
-- [docs/memory.md](docs/memory.md): the `/memories` store and its path checks. A library
-  module so far: no CLI command, session persistence or SDK adapter yet.
+- [docs/memory.md](docs/memory.md): the `/memories` store and its path checks, ledgers kept
+  across sessions, and the adapter for the Python SDK's memory tool.
 
 ## What I'd do next
 

@@ -8,6 +8,7 @@ from __future__ import annotations
 from bisect import bisect
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from typing import Any
 
 from ctxlayer.ledger.model import DroppedFact, Fact
 from ctxlayer.ledger.verify import normalise, verify
@@ -30,21 +31,39 @@ def _one_line(text: str) -> str:
 
 
 def pack(facts: Sequence[Fact], transcript: Transcript, fits: Callable[[str], bool]) -> Packet:
-    """Verify, then take facts by priority, kind and recency while `fits` allows the text.
-
-    Constraints are printed first and open items last, where a reader attends most. A superseded
-    fact is never printed, nor is an unlinked copy of it that is no newer than its replacement.
-    """
+    """Verify, then `arrange` what passed."""
     checked = verify(facts, transcript)
     position = {turn.id: index for index, turn in enumerate(transcript.turns)}
 
     def latest(fact: Fact) -> int:
         return max(position[turn] for turn in fact.source_turns)
 
-    by_id = {fact.id: fact for fact in checked.facts}
-    dropped = list(checked.dropped)
+    body, dropped = arrange(checked.facts, latest, position.__getitem__, fits)
+    return Packet(body, checked.dropped + dropped, checked.warnings)
+
+
+def _no_suffix(group: Sequence[Fact]) -> str:
+    return ""
+
+
+def arrange(
+    facts: Sequence[Fact],
+    latest: Callable[[Fact], int],
+    turn_order: Callable[[str], Any],
+    fits: Callable[[str], bool],
+    suffix: Callable[[Sequence[Fact]], str] = _no_suffix,
+) -> tuple[str, tuple[DroppedFact, ...]]:
+    """Take facts by priority, kind and recency while `fits` allows the text. No check is made.
+
+    Constraints are printed first and open items last, where a reader attends most. A superseded
+    fact is never printed, nor is an unlinked copy of it that is no newer than its replacement.
+    Every `superseded_by` must name one of `facts`. `latest` says how recent a fact is and
+    `turn_order` sorts its source turns; `suffix` ends a printed line.
+    """
+    by_id = {fact.id: fact for fact in facts}
+    dropped: list[DroppedFact] = []
     replaced: dict[str, int] = {}  # a superseded statement -> the turn its replacement came at
-    for fact in checked.facts:
+    for fact in facts:
         if fact.status == "active":
             continue
         dropped.append(DroppedFact(fact.id, "superseded", fact.text))
@@ -54,7 +73,7 @@ def pack(facts: Sequence[Fact], transcript: Transcript, fits: Callable[[str], bo
             replaced[old] = max(replaced.get(old, -1), latest(newer))
 
     groups: dict[tuple[str, str], list[Fact]] = {}  # exact duplicates share a line
-    for fact in checked.facts:
+    for fact in facts:
         if fact.status != "active":
             continue
         if latest(fact) <= replaced.get(normalise(fact.text), -1):
@@ -64,12 +83,10 @@ def pack(facts: Sequence[Fact], transcript: Transcript, fits: Callable[[str], bo
 
     entries = []
     for index, ((kind, text), group) in enumerate(groups.items()):
-        sources = sorted(
-            {turn for fact in group for turn in fact.source_turns}, key=position.__getitem__
-        )
+        sources = sorted({turn for fact in group for turn in fact.source_turns}, key=turn_order)
         priority = min(fact.priority for fact in group)
-        rank = (priority, KIND_ORDER.index(kind), -position[sources[-1]], index)
-        line = f"- [{kind}] {text} ({', '.join(map(_one_line, sources))})"
+        rank = (priority, KIND_ORDER.index(kind), -max(map(latest, group)), index)
+        line = f"- [{kind}] {text} ({', '.join(map(_one_line, sources))}){suffix(group)}"
         entries.append((rank, line, kind, group))
 
     chosen: list[tuple[tuple[int, ...], str]] = []  # kept in printing order
@@ -82,4 +99,4 @@ def pack(facts: Sequence[Fact], transcript: Transcript, fits: Callable[[str], bo
             del chosen[at]
             dropped += [DroppedFact(fact.id, "budget", fact.text) for fact in group]
 
-    return Packet("\n".join(text for _, text in chosen), tuple(dropped), checked.warnings)
+    return "\n".join(text for _, text in chosen), tuple(dropped)
