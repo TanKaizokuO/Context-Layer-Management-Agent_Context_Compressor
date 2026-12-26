@@ -178,7 +178,7 @@ def build_plan(
     else:
         items = _synthetic_items(config.split, bench_dir)
         version = dataset.DATASET_VERSION
-        sha256 = hashlib.sha256((bench_dir / dataset.FROZEN_NAME).read_bytes()).hexdigest()
+        sha256 = dataset.frozen_sha256(bench_dir)
     conditions = [Condition(FULL), Condition(NONE)]
     conditions += [
         Condition(f"{name}@{budget:g}", name, budget)

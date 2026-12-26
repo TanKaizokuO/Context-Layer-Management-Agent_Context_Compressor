@@ -152,11 +152,11 @@ def _strings(value: Any, what: str, *, empty_ok: bool = False) -> tuple[str, ...
     return tuple(value)
 
 
-def _probe(data: Mapping[str, Any]) -> Probe:
+def probe_from_dict(data: Mapping[str, Any], categories: tuple[str, ...] = CATEGORIES) -> Probe:
     probe_id = data["id"]
     where = f"probe {probe_id}"
     category, scorer, gold = data["category"], data["scorer"], data["gold"]
-    _need(category in CATEGORIES, f"{where}: unknown category {category!r}")
+    _need(category in categories, f"{where}: unknown category {category!r}")
     _need(isinstance(data["question"], str) and bool(data["question"]), f"{where}: no question")
     if category == "abstain":
         _need(scorer is None and gold is None, f"{where}: abstain takes no scorer or gold")
@@ -219,7 +219,7 @@ def scenario_from_dict(data: Mapping[str, Any]) -> Scenario:
         spec = data["noise"]
         _need(isinstance(spec["seed"], int), "noise seed must be a whole number")
         _need(isinstance(spec["target_tokens"], int), "target_tokens must be a whole number")
-        probes = tuple(_probe(probe) for probe in data["probes"])
+        probes = tuple(probe_from_dict(probe) for probe in data["probes"])
         _need(len({probe.id for probe in probes}) == len(probes), "duplicate probe id")
         return Scenario(
             id=data["id"],
@@ -506,6 +506,20 @@ def read_frozen(bench_dir: Path) -> dict[str, Any]:
     return dict(data)
 
 
+def _frozen_text(data: Mapping[str, Any]) -> str:
+    return json.dumps(data, indent=2) + "\n"
+
+
+def frozen_sha256(bench_dir: Path) -> str:
+    """The hash that names the synthetic data: of `FROZEN.json` without its other sections.
+
+    It is the hash of the whole file as it was before the `sessions` section was added.
+    """
+    frozen = read_frozen(bench_dir)
+    ours = {key: frozen[key] for key in ("dataset_version", "scenarios")}
+    return _sha256(_frozen_text(ours).encode("utf-8"))
+
+
 def frozen_mismatches(bench_dir: Path) -> list[str]:
     """What differs between the files on disk and `FROZEN.json`; empty if nothing does."""
     frozen = read_frozen(bench_dir)
@@ -530,12 +544,14 @@ def freeze(bench_dir: Path) -> Path:
     _need(not issues, f"lint found {len(issues)} issues; run `ctxlayer bench lint`")
     path = bench_dir / FROZEN_NAME
     hashes = current_hashes(bench_dir)
+    others: dict[str, Any] = {}
     if path.exists():
         frozen = read_frozen(bench_dir)
+        others = {key: frozen[key] for key in frozen if key not in ("dataset_version", "scenarios")}
         _need(
             frozen["scenarios"] == hashes or frozen["dataset_version"] != DATASET_VERSION,
             "frozen data changed; bump DATASET_VERSION and re-run every condition",
         )
-    data = {"dataset_version": DATASET_VERSION, "scenarios": hashes}
-    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    data = {"dataset_version": DATASET_VERSION, "scenarios": hashes, **others}
+    path.write_text(_frozen_text(data), encoding="utf-8")
     return path

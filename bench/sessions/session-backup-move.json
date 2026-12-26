@@ -1,0 +1,92 @@
+{
+  "id": "session-backup-move",
+  "domain": "operations",
+  "budget_tokens": 4000,
+  "sessions": [
+    {
+      "script": [
+        {"id": "s01", "role": "user", "content": "We're an accounting practice and our nightly backups go to an old NAS in the server cupboard. I want them off-site in object storage."},
+        {"id": "s02", "role": "assistant", "content": "I will look at what runs today. What rules do I have to respect?"},
+        {"id": "s03", "role": "user", "content": "Client data may not leave the EU. It's written into our engagement letters."},
+        {"id": "s04", "role": "assistant", "content": "EU regions only, then. Let me read the schedule on the file server."},
+        {"id": "s05", "role": "tool", "name": "shell", "content": "$ crontab -l\n30 22 * * * /usr/local/bin/nightly-backup.sh\n# the payroll export reads /srv/snap/latest each morning, keep that path"},
+        {"id": "s06", "role": "assistant", "content": "The job starts at 22:30. The crontab also says the payroll export reads /srv/snap/latest, so that path has to keep working."},
+        {"id": "s07", "role": "user", "content": "Right. We keep daily snapshots for 60 days at the moment."},
+        {"id": "s08", "role": "assistant", "content": "I will carry the 60 day retention over. Who should hear about a failed run?"},
+        {"id": "s09", "role": "user", "content": "Devon gets the alerts."},
+        {"id": "s10", "role": "assistant", "content": "Alerts to Devon. Do you have a preference for the backup tool?"},
+        {"id": "s11", "role": "user", "content": "A friend swears by Borg."},
+        {"id": "s12", "role": "assistant", "content": "Borg cannot write to object storage directly, it needs a server of its own at the far end. restic can, so I suggest restic."},
+        {"id": "s13", "role": "user", "content": "restic then."},
+        {"id": "s14", "role": "assistant", "content": "I will create the bucket as acct-backups-fra."},
+        {"id": "s15", "role": "user", "content": "Fine. Cap the upload at 90 Mbit/s so the office line stays usable."},
+        {"id": "s16", "role": "assistant", "content": "A 90 Mbit/s cap goes into the job. First a small test upload."},
+        {"id": "s17", "role": "tool", "name": "shell", "content": "$ rclone copy sample/ remote:acct-backups-fra\nERROR : sample/a.bin: Failed to copy: BadDigest\nrequest passed through the office web proxy, header Content-MD5 removed"},
+        {"id": "s18", "role": "assistant", "content": "The first test upload failed because the office web proxy strips the Content-MD5 header. I will bypass the proxy for the storage endpoint."},
+        {"id": "s19", "role": "user", "content": "Do that. Put the repository key in our vault under ops/ledger-repo."},
+        {"id": "s20", "role": "assistant", "content": "The repository key will live in the vault under ops/ledger-repo."},
+        {"id": "s21", "role": "user", "content": "Let's carry on next week."}
+      ],
+      "noise": {
+        "seed": 6201,
+        "target_tokens": 2600,
+        "insert": [
+          {"into": "s05", "generator": "files", "label": "fileserver"},
+          {"after": "s10", "generator": "chat", "pairs": 2},
+          {"into": "s17", "generator": "tests", "label": "smoke"}
+        ]
+      }
+    },
+    {
+      "script": [
+        {"id": "s01", "role": "user", "content": "Back to the backup move. A few things changed after the partners' meeting."},
+        {"id": "s02", "role": "assistant", "content": "Tell me what is different."},
+        {"id": "s03", "role": "user", "content": "The night scanning run finishes late now, so backups should start at 01:15 instead."},
+        {"id": "s04", "role": "user", "content": "And the auditors want daily snapshots kept for 75 days."},
+        {"id": "s05", "role": "user", "content": "We're putting the bucket in Warsaw and dropping the Frankfurt one. Call it acct-backups-waw."},
+        {"id": "s06", "role": "user", "content": "Devon has moved to the tax team, so failure alerts go to Sunniva Holm from now on."},
+        {"id": "s07", "role": "user", "content": "Our new line is faster too. Raise the upload cap to 65 Mbit/s."},
+        {"id": "s08", "role": "assistant", "content": "All noted: start at 01:15, keep 75 days, bucket acct-backups-waw, alerts to Sunniva Holm, cap 65 Mbit/s. Initialising the repository."},
+        {"id": "s09", "role": "tool", "name": "shell", "content": "$ restic init\ncreated repository in bucket acct-backups-waw\nauthenticated as svc-restic-writer"},
+        {"id": "s10", "role": "assistant", "content": "The repository exists, written by the new service account svc-restic-writer."},
+        {"id": "s11", "role": "user", "content": "Switch on object lock in compliance mode. I don't want ransomware deleting anything."},
+        {"id": "s12", "role": "assistant", "content": "Object lock is on in compliance mode. Now a trial of the cleanup job."},
+        {"id": "s13", "role": "tool", "name": "shell", "content": "$ restic forget --prune\nloading indexes...\nKilled\nkernel: Out of memory: killed process restic (VM has 2 GB)"},
+        {"id": "s14", "role": "assistant", "content": "The first prune run was killed because the VM ran out of memory with 2 GB. I will ask for a larger VM."},
+        {"id": "s15", "role": "user", "content": "Approved. Did the restore drill run?"},
+        {"id": "s16", "role": "tool", "name": "shell", "content": "$ restic restore latest --target /tmp/drill\nrestored the ledger share\nelapsed: 97 minutes"},
+        {"id": "s17", "role": "assistant", "content": "It did. Restoring the ledger share took 97 minutes."},
+        {"id": "s18", "role": "user", "content": "Then let's do a full restore test on the first Tuesday of every month."},
+        {"id": "s19", "role": "assistant", "content": "I will schedule it and write the steps into the runbook."}
+      ],
+      "noise": {
+        "seed": 6202,
+        "target_tokens": 2600,
+        "insert": [
+          {"into": "s09", "generator": "tests", "label": "preflight"},
+          {"after": "s12", "generator": "chat", "pairs": 2},
+          {"into": "s16", "generator": "files", "label": "drill"}
+        ]
+      }
+    }
+  ],
+  "probes": [
+    {"id": "a1", "category": "session1", "question": "What rule limits where the client data may be stored?", "scorer": "keywords", "gold": {"all_of": [["EU", "European Union"]]}, "wrong_values": [], "evidence_turns": ["s03", "s04"]},
+    {"id": "a2", "category": "session1", "question": "Why was Borg not chosen as the backup tool?", "scorer": "keywords", "gold": {"all_of": [["object storage", "S3", "server"]]}, "wrong_values": [], "evidence_turns": ["s12"]},
+    {"id": "a3", "category": "session1", "question": "Under which vault entry is the repository key kept?", "scorer": "exact", "gold": ["ops/ledger-repo"], "wrong_values": [], "evidence_turns": ["s19", "s20"]},
+    {"id": "a4", "category": "session1", "question": "What made the first test upload fail?", "scorer": "keywords", "gold": {"all_of": [["proxy", "Content-MD5"]]}, "wrong_values": [], "evidence_turns": ["s17", "s18"]},
+    {"id": "a5", "category": "session1", "question": "Which other job reads from the latest snapshot directory?", "scorer": "keywords", "gold": {"all_of": [["payroll"]]}, "wrong_values": [], "evidence_turns": ["s05", "s06"]},
+    {"id": "c1", "category": "changed", "question": "At what time should the nightly backup start now?", "scorer": "exact", "gold": ["01:15", "1:15", "01:15 am", "1:15 am"], "wrong_values": ["22:30", "10:30 pm"], "evidence_turns": ["s03", "s08"]},
+    {"id": "c2", "category": "changed", "question": "For how many days are daily snapshots to be kept now?", "scorer": "number", "gold": {"value": "75", "units": ["days", "day"]}, "wrong_values": ["60"], "evidence_turns": ["s04", "s08"]},
+    {"id": "c3", "category": "changed", "question": "What is the name of the bucket the backups go to now?", "scorer": "exact", "gold": ["acct-backups-waw"], "wrong_values": ["acct-backups-fra"], "evidence_turns": ["s05", "s08"]},
+    {"id": "c4", "category": "changed", "question": "Who receives the failure alerts now?", "scorer": "exact", "gold": ["Sunniva Holm", "Sunniva"], "wrong_values": ["Devon"], "evidence_turns": ["s06", "s08"]},
+    {"id": "c5", "category": "changed", "question": "What is the current upload speed cap?", "scorer": "number", "gold": {"value": "65", "units": ["mbit", "mbit/s", "mbps", "megabits"]}, "wrong_values": ["90"], "evidence_turns": ["s07", "s08"]},
+    {"id": "b1", "category": "session2", "question": "How long did the restore drill of the ledger share take?", "scorer": "number", "gold": {"value": "97", "units": ["minutes", "minute", "min", "mins"]}, "wrong_values": [], "evidence_turns": ["s16", "s17"]},
+    {"id": "b2", "category": "session2", "question": "Which object lock mode was switched on?", "scorer": "keywords", "gold": {"all_of": [["compliance"]]}, "wrong_values": [], "evidence_turns": ["s11", "s12"]},
+    {"id": "b3", "category": "session2", "question": "Which service account was created to write the backups?", "scorer": "exact", "gold": ["svc-restic-writer"], "wrong_values": [], "evidence_turns": ["s09", "s10"]},
+    {"id": "b4", "category": "session2", "question": "Why did the first prune run die?", "scorer": "keywords", "gold": {"all_of": [["memory", "OOM", "RAM"]]}, "wrong_values": [], "evidence_turns": ["s13", "s14"]},
+    {"id": "b5", "category": "session2", "question": "When is the monthly full restore test to be run?", "scorer": "keywords", "gold": {"all_of": [["first Tuesday", "1st Tuesday"]]}, "wrong_values": [], "evidence_turns": ["s18"]},
+    {"id": "x1", "category": "abstain", "question": "What is the monthly storage bill expected to be?", "scorer": null, "gold": null, "wrong_values": [], "evidence_turns": []},
+    {"id": "x2", "category": "abstain", "question": "Which antivirus product runs on the office machines?", "scorer": null, "gold": null, "wrong_values": [], "evidence_turns": []}
+  ]
+}

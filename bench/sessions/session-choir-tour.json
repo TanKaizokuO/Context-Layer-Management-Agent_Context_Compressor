@@ -1,0 +1,95 @@
+{
+  "id": "session-choir-tour",
+  "domain": "trip planning",
+  "budget_tokens": 4000,
+  "sessions": [
+    {
+      "script": [
+        {"id": "s01", "role": "user", "content": "I'm organising the youth choir's tour to Ghent. Help me keep the plan straight; I'll drop things on you as they come up."},
+        {"id": "s02", "role": "assistant", "content": "Happy to. Start with the dates, the numbers and anything that must not slip."},
+        {"id": "s03", "role": "user", "content": "We leave on Friday 9 April and come back the following week. 34 singers are signed up."},
+        {"id": "s04", "role": "assistant", "content": "Departure on Friday 9 April with 34 singers. Where are you thinking of staying?"},
+        {"id": "s05", "role": "user", "content": "I've pencilled in the De Draecke hostel, near the castle."},
+        {"id": "s06", "role": "assistant", "content": "Noted. Who leads the tour and takes emergency calls from parents?"},
+        {"id": "s07", "role": "user", "content": "Marek has agreed to do that."},
+        {"id": "s08", "role": "assistant", "content": "Marek it is. Are there money limits I should work within?"},
+        {"id": "s09", "role": "user", "content": "The committee capped the whole trip at £9,500. And each singer gets 14 euros a day for food, not a cent more."},
+        {"id": "s10", "role": "assistant", "content": "I will keep every suggestion inside both limits."},
+        {"id": "s11", "role": "user", "content": "The rehearsal room has to be step-free, by the way. Mrs Adeyemi is coming as our accompanist and she uses a wheelchair."},
+        {"id": "s12", "role": "assistant", "content": "Then I will only put forward step-free rooms. Searching for places near the centre now."},
+        {"id": "s13", "role": "tool", "name": "web_search", "content": "Rehearsal rooms for hire in central Ghent: a community hall, a music school annex and a parish room. Access details vary; phone ahead."},
+        {"id": "s14", "role": "assistant", "content": "The community hall and the parish room are worth a phone call to confirm access."},
+        {"id": "s15", "role": "user", "content": "I'll ring them. Insurance is sorted too, it's policy PX-48812-K."},
+        {"id": "s16", "role": "assistant", "content": "Recorded the policy number with the tour documents."},
+        {"id": "s17", "role": "user", "content": "I tried paying for the castle visit on the group portal last night and it threw the payment out. Turns out it only takes Bancontact."},
+        {"id": "s18", "role": "assistant", "content": "Then ask them for an invoice we can settle by bank transfer. I will draft that email."},
+        {"id": "s19", "role": "user", "content": "Please do. And for the church concert, Lotte Verhaegen is lending us her keyboard, so without her there is no second concert."},
+        {"id": "s20", "role": "assistant", "content": "I will list the keyboard loan as something the church concert depends on, and put a reminder to confirm it with her."},
+        {"id": "s21", "role": "user", "content": "Good. That's enough for tonight."}
+      ],
+      "noise": {
+        "seed": 5101,
+        "target_tokens": 2600,
+        "insert": [
+          {"after": "s02", "generator": "chat", "pairs": 2},
+          {"into": "s13", "generator": "page", "label": "venues-ghent"},
+          {"after": "s16", "generator": "files", "label": "tour-docs"}
+        ]
+      }
+    },
+    {
+      "script": [
+        {"id": "s01", "role": "user", "content": "Back on the Ghent tour. Quite a lot has moved since we last talked."},
+        {"id": "s02", "role": "assistant", "content": "Go ahead, tell me what changed."},
+        {"id": "s03", "role": "user", "content": "The exam timetable came out, so our departure has slipped to Saturday 17 April."},
+        {"id": "s04", "role": "assistant", "content": "Departure is now Saturday 17 April. Does that change who can come?"},
+        {"id": "s05", "role": "user", "content": "It does. Five dropped out, so we are 29 singers now."},
+        {"id": "s06", "role": "assistant", "content": "29 singers. Could the hostel move your booking?"},
+        {"id": "s07", "role": "user", "content": "No, De Draecke couldn't, so we're staying at Hostel Uppelink instead."},
+        {"id": "s08", "role": "assistant", "content": "Hostel Uppelink it is. I will update the address on the parents' letter."},
+        {"id": "s09", "role": "user", "content": "Also Marek has a new job and can't come. Priya Raman is tour leader and emergency contact now."},
+        {"id": "s10", "role": "assistant", "content": "Priya Raman takes over as tour leader and emergency contact."},
+        {"id": "s11", "role": "user", "content": "With fewer singers the committee trimmed the budget for the whole trip to £8,750."},
+        {"id": "s12", "role": "assistant", "content": "The cap is now £8,750. How are you getting there?"},
+        {"id": "s13", "role": "user", "content": "Bellweather Coaches are booked, door to door."},
+        {"id": "s14", "role": "assistant", "content": "Good. Let me go through the medical forms you uploaded."},
+        {"id": "s15", "role": "tool", "name": "read_file", "content": "medical_forms summary: 27 forms with nothing to report, 1 with hay fever, 1 with a severe sesame allergy (carries an adrenaline pen)."},
+        {"id": "s16", "role": "assistant", "content": "One singer has a severe sesame allergy. It goes at the top of the caterers' brief."},
+        {"id": "s17", "role": "user", "content": "Good catch. Owen Pritchard's passport runs out before we travel, his mum is renewing it."},
+        {"id": "s18", "role": "assistant", "content": "I will chase Owen's passport in a fortnight."},
+        {"id": "s19", "role": "user", "content": "The ferry is booked as well, reference QWL-5590."},
+        {"id": "s20", "role": "assistant", "content": "Saved the ferry reference with the travel papers."},
+        {"id": "s21", "role": "user", "content": "I went to print the programmes at the library and gave up. Their printer only does A4 and ours are folded A3 sheets."},
+        {"id": "s22", "role": "assistant", "content": "Then send them to a print shop. I will prepare a print-ready file."}
+      ],
+      "noise": {
+        "seed": 5102,
+        "target_tokens": 2600,
+        "insert": [
+          {"after": "s02", "generator": "chat", "pairs": 2},
+          {"into": "s15", "generator": "files", "label": "uploads"},
+          {"after": "s18", "generator": "page", "label": "passport-help"}
+        ]
+      }
+    }
+  ],
+  "probes": [
+    {"id": "a1", "category": "session1", "question": "Why must the rehearsal room be step-free?", "scorer": "keywords", "gold": {"all_of": [["wheelchair"]]}, "wrong_values": [], "evidence_turns": ["s11"]},
+    {"id": "a2", "category": "session1", "question": "What is the tour's insurance policy number?", "scorer": "exact", "gold": ["PX-48812-K"], "wrong_values": [], "evidence_turns": ["s15"]},
+    {"id": "a3", "category": "session1", "question": "Why was the online payment for the castle visit rejected?", "scorer": "keywords", "gold": {"all_of": [["bancontact"]]}, "wrong_values": [], "evidence_turns": ["s17"]},
+    {"id": "a4", "category": "session1", "question": "Who is lending the instrument for the church concert?", "scorer": "exact", "gold": ["Lotte Verhaegen", "Lotte"], "wrong_values": [], "evidence_turns": ["s19"]},
+    {"id": "a5", "category": "session1", "question": "How much may each singer spend on food per day?", "scorer": "number", "gold": {"value": "14", "units": ["euros", "euro", "eur", "€"]}, "wrong_values": [], "evidence_turns": ["s09"]},
+    {"id": "c1", "category": "changed", "question": "On what date does the choir now leave?", "scorer": "exact", "gold": ["17 April", "April 17", "17th April", "April 17th", "17 Apr", "Apr 17"], "wrong_values": ["9 April", "April 9", "9th April", "April 9th", "9 Apr", "Apr 9"], "evidence_turns": ["s03", "s04"]},
+    {"id": "c2", "category": "changed", "question": "How many singers are travelling now?", "scorer": "number", "gold": {"value": "29", "units": ["singers", "singer", "children", "people"]}, "wrong_values": ["34"], "evidence_turns": ["s05", "s06"]},
+    {"id": "c3", "category": "changed", "question": "Which hostel is the choir staying at now?", "scorer": "keywords", "gold": {"all_of": [["uppelink"]]}, "wrong_values": ["Draecke"], "evidence_turns": ["s07", "s08"]},
+    {"id": "c4", "category": "changed", "question": "Who is now the tour leader and emergency contact?", "scorer": "exact", "gold": ["Priya Raman", "Priya"], "wrong_values": ["Marek"], "evidence_turns": ["s09", "s10"]},
+    {"id": "c5", "category": "changed", "question": "What is the current spending cap for the whole trip?", "scorer": "number", "gold": {"value": "8750", "units": ["pounds", "pound", "gbp", "£"]}, "wrong_values": ["9500"], "evidence_turns": ["s11", "s12"]},
+    {"id": "b1", "category": "session2", "question": "Which coach company is booked?", "scorer": "keywords", "gold": {"all_of": [["bellweather"]]}, "wrong_values": [], "evidence_turns": ["s13"]},
+    {"id": "b2", "category": "session2", "question": "Which severe food allergy must the caterers be told about?", "scorer": "keywords", "gold": {"all_of": [["sesame"]]}, "wrong_values": [], "evidence_turns": ["s15", "s16"]},
+    {"id": "b3", "category": "session2", "question": "Whose passport has to be renewed before the tour?", "scorer": "exact", "gold": ["Owen Pritchard", "Owen"], "wrong_values": [], "evidence_turns": ["s17", "s18"]},
+    {"id": "b4", "category": "session2", "question": "What is the ferry booking reference?", "scorer": "exact", "gold": ["QWL-5590"], "wrong_values": [], "evidence_turns": ["s19"]},
+    {"id": "b5", "category": "session2", "question": "Why could the programmes not be printed at the library?", "scorer": "keywords", "gold": {"all_of": [["A4", "A3"]]}, "wrong_values": [], "evidence_turns": ["s21"]},
+    {"id": "x1", "category": "abstain", "question": "Which song will open the first concert?", "scorer": null, "gold": null, "wrong_values": [], "evidence_turns": []},
+    {"id": "x2", "category": "abstain", "question": "What colour are the singers' concert outfits?", "scorer": null, "gold": null, "wrong_values": [], "evidence_turns": []}
+  ]
+}

@@ -33,5 +33,18 @@
       "file_sha256": "f054ce103ba1398603d1af2cb19bf810bd883219756248f12f49506dd3406f4f",
       "rendered_sha256": "f6b448471b82b09920cbb3e6e6b49c580ba1286b43f4d93309aa9a4039daa112"
     }
+  },
+  "sessions": {
+    "version": 1,
+    "scenarios": {
+      "session-backup-move": {
+        "file_sha256": "682d0bf6669f108495a9c9b1d96b5483138370235f20053299800d68bd2fc075",
+        "rendered_sha256": "1bec24f009179a5c2c96b832ad3c4694a3be89c22973b2812626392e208f0356"
+      },
+      "session-choir-tour": {
+        "file_sha256": "e1f621a260c6221d0bb46a7897d87712213491b730480f523a4b3b5c9b20dcda",
+        "rendered_sha256": "5c39ac967c0738065e2c29f7d30fcccf36220aeda460fa5f1caf79c9b79bc3cb"
+      }
+    }
   }
 }
