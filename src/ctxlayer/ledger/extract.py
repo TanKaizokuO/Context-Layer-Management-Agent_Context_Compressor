@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from importlib import resources
 from typing import Any
 
@@ -17,6 +17,7 @@ from ctxlayer.tokens import TokenCounter
 from ctxlayer.types import Transcript, Turn, Usage
 
 MAX_CHUNK_TOKENS = 30_000
+_NEW_ID = re.compile(r"f\d+")
 
 _STRINGS = {"type": "array", "items": {"type": "string"}}
 _PROPERTIES: Mapping[str, Any] = {
@@ -54,6 +55,8 @@ class Extraction:
     """As proposed: unverified, with the supersede links set."""
     usage: Usage
     warnings: tuple[str, ...]
+    supersedes: Mapping[str, str] = field(default_factory=dict)
+    """Id of a fact given as `known` -> id of the new fact that replaces it."""
 
 
 def chunks(transcript: Transcript, counter: TokenCounter) -> list[tuple[Turn, ...]]:
@@ -107,15 +110,25 @@ def extract(
     counter: TokenCounter,
     *,
     model: str = DEFAULT_MODEL,
+    known: Sequence[Fact] = (),
 ) -> Extraction:
-    """Ids are given here, in order. A later chunk sees the active facts and may supersede them."""
+    """Ids are given here, in order. A later chunk sees the active facts and may supersede them.
+
+    `known` are facts taken from earlier sessions. Every chunk sees them too. They are not checked
+    against this transcript, and their ids must differ from the `f1`, `f2`, ... given here.
+    """
+    earlier = {fact.id for fact in known}
+    if any(_NEW_ID.fullmatch(fact_id) for fact_id in earlier):
+        raise CtxError("a known fact has an id that this extraction assigns itself")
+    supersedes: dict[str, str] = {}
     system = (resources.files("ctxlayer") / "prompts" / "ledger_extract.md").read_bytes().decode()
     facts: dict[str, Fact] = {}
     passed: set[str] = set()
     warnings: list[str] = []
     usage = Usage()
     for number, turns in enumerate(chunks(transcript, counter), start=1):
-        known = [
+        current = [fact for fact in known if supersedes.get(fact.id) not in passed]
+        current += [
             fact
             for fact in verify(tuple(facts.values()), transcript).facts
             if fact.status == "active"
@@ -123,7 +136,7 @@ def extract(
         response = provider.complete(
             ModelRequest(
                 system=system,
-                prompt=_prompt(transcript.id, turns, known),
+                prompt=_prompt(transcript.id, turns, current),
                 model=model,
                 schema=SCHEMA,
                 tag=f"ledger:{transcript.id}:{number}",
@@ -151,15 +164,18 @@ def extract(
             added.append((fact, entry["supersedes"]))
 
         passed.update(fact.id for fact in verify([fact for fact, _ in added], transcript).facts)
-        shown = {fact.id for fact in known}
+        shown = {fact.id for fact in current}
         for fact, older in added:
             for old_id in older:
                 if old_id not in shown:
                     warnings.append(f"ignored: {fact.id} supersedes unknown fact {old_id}")
                     continue
                 # A replacement that passes the checks outranks one that will be dropped.
-                if facts[old_id].superseded_by not in passed:
+                if old_id in earlier:
+                    if supersedes.get(old_id) not in passed:
+                        supersedes[old_id] = fact.id
+                elif facts[old_id].superseded_by not in passed:
                     facts[old_id] = replace(
                         facts[old_id], status="superseded", superseded_by=fact.id
                     )
-    return Extraction(tuple(facts.values()), usage, tuple(warnings))
+    return Extraction(tuple(facts.values()), usage, tuple(warnings), supersedes)

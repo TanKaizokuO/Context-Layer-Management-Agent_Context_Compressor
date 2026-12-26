@@ -272,6 +272,20 @@ class Sessions:
         text, dropped = _render(slug, ledger, fits, ids)
         return Loaded(text, counter.count(text), dropped)
 
+    def active(self, slug: str) -> tuple[Fact, ...]:
+        """The facts not superseded, with their stored ids, to show to a later extraction.
+
+        Their text is stored data, so it is made inert as in `load`. A missing session has none.
+        """
+        ledger = self._read(slug)
+        if ledger is None:
+            return ()
+        return tuple(
+            replace(item.fact, text=_inert(item.fact.text))
+            for item in ledger.facts
+            if item.fact.status == "active"
+        )
+
     def summaries(self) -> list[Summary]:
         found = []
         for name, is_folder in self.store.entries(FOLDER).items():

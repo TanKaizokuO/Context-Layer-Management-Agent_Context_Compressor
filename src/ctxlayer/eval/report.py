@@ -249,7 +249,7 @@ def _difference(found: Mapping[str, Any] | None) -> str:
     return text if found["measurable"] else f"{text}, no measurable difference"
 
 
-def _cell(value: str | None) -> str:
+def one_cell(value: str | None) -> str:
     """Model output as one harmless table cell."""
     if value is None:
         return "(no entry)"
@@ -257,7 +257,7 @@ def _cell(value: str | None) -> str:
     return text if len(text) <= _ANSWER_LIMIT else f"{text[:_ANSWER_LIMIT]}..."
 
 
-def _table(header: Sequence[str], body: Sequence[Sequence[str]]) -> list[str]:
+def markdown_table(header: Sequence[str], body: Sequence[Sequence[str]]) -> list[str]:
     lines = [header, ["---"] * len(header), *body]
     return ["| " + " | ".join(line) + " |" for line in lines]
 
@@ -300,7 +300,7 @@ def markdown(data: Mapping[str, Any]) -> str:
             ]
         )
     lines += ["", "## Results", ""]
-    lines += _table(
+    lines += markdown_table(
         [
             "Condition",
             "Fact recall (95% Wilson)",
@@ -322,7 +322,7 @@ def markdown(data: Mapping[str, Any]) -> str:
     names = [item["name"] for item in conditions]
     categories = sorted({c for found in data["recall_by_category"].values() for c in found})
     lines += ["", "## Recall by category", ""]
-    lines += _table(
+    lines += markdown_table(
         ["Category", *names],
         [
             [c, *(_number(data["recall_by_category"][name].get(c)) for name in names)]
@@ -341,7 +341,7 @@ def markdown(data: Mapping[str, Any]) -> str:
             "corruption and `declined` as lost. An answer given as not found is always lost.",
             "",
         ]
-        lines += _table(
+        lines += markdown_table(
             ["Condition", *LABELS],
             [
                 [name, *(str(found[label]) for label in LABELS)]
@@ -357,7 +357,7 @@ def markdown(data: Mapping[str, Any]) -> str:
         "counts in both.",
         "",
     ]
-    lines += _table(
+    lines += markdown_table(
         [
             "Condition",
             "Answer calls",
@@ -383,7 +383,7 @@ def markdown(data: Mapping[str, Any]) -> str:
     lines += ["", "## Failures", "", "Every answer that is not correct, without `none`'s losses."]
     lines.append("")
     if data["failures"]:
-        lines += _table(
+        lines += markdown_table(
             ["Condition", "Transcript", "Probe", "Category", "Outcome", "In E", "Answer"],
             [
                 [
@@ -393,7 +393,7 @@ def markdown(data: Mapping[str, Any]) -> str:
                     f["category"],
                     f["outcome"],
                     "yes" if f["eligible"] else "no",
-                    _cell(f["answer"]),
+                    one_cell(f["answer"]),
                 ]
                 for f in data["failures"]
             ],
@@ -627,7 +627,7 @@ def tradeoff_table(conditions: Sequence[Mapping[str, Any]]) -> list[str]:
                 "n/a" if turns is None else f"{turns:.1f}",
             ]
         )
-    return _table(_TRADEOFF_HEADER, body)
+    return markdown_table(_TRADEOFF_HEADER, body)
 
 
 def tradeoff_markdown(data: Mapping[str, Any]) -> str:

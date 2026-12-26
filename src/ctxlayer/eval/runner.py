@@ -280,7 +280,7 @@ def offline_model(plan: Plan) -> Callable[[ModelRequest], str | Mapping[str, Any
 # Running
 
 
-class _Counted:
+class Counted:
     """Count the calls that get past the cassettes."""
 
     def __init__(self, provider: ModelProvider) -> None:
@@ -388,7 +388,7 @@ def _check_same_settings(path: Path, record: Mapping[str, Any]) -> None:
         raise CtxError(f"{path.parent} holds a run with other {', '.join(changed)}; use --run-id")
 
 
-def _start_event(
+def start_event(
     bench_dir: Path, split: str, run_id: str, rerun_reason: str | None
 ) -> dict[str, Any]:
     """How this start goes into the log of runs on held-out data.
@@ -411,7 +411,7 @@ def _start_event(
     return {"event": "start", "reason": rerun_reason}
 
 
-def _log_run(bench_dir: Path, entry: Mapping[str, Any]) -> None:
+def log_run(bench_dir: Path, entry: Mapping[str, Any]) -> None:
     stamped = {"at": datetime.now(UTC).isoformat(timespec="seconds"), **entry}
     with (bench_dir / report.TEST_RUNS_NAME).open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(stamped) + "\n")
@@ -591,13 +591,13 @@ def run(
     if plan.judged and chosen == committed.resolve():
         raise CtxError(f"LongMemEval replies must not go into {committed}, which is committed")
 
-    counted: _Counted | None = None
+    counted: Counted | None = None
     capped: CallBudget | None = None
     if inner is not None:
         if live:
             assert max_calls is not None  # checked above
             capped = CallBudget(inner, max_calls)
-        counted = _Counted(capped or inner)
+        counted = Counted(capped or inner)
     provider = _Seen(ReplayProvider(cassette_dir, inner=counted))
     resources = base.Resources(counter, provider, plan.config.model, plan.config.seed)
     compressors = {name: base.spec_for(name).factory(resources) for name in plan.config.compressors}
@@ -607,7 +607,7 @@ def run(
     start: dict[str, Any] = {}
     if live and plan.config.split in report.PUBLISHED:
         logged = {"run_id": run_id, "split": plan.config.split}
-        start = _start_event(bench_dir, plan.config.split, run_id, rerun_reason)
+        start = start_event(bench_dir, plan.config.split, run_id, rerun_reason)
     manifest = {
         "run_id": run_id,
         "complete": False,
@@ -631,7 +631,7 @@ def run(
             "dataset_sha256": plan.dataset_sha256,
             "compressors": list(plan.config.compressors),
         }
-        _log_run(bench_dir, {**logged, **start, **origin})
+        log_run(bench_dir, {**logged, **start, **origin})
 
     def calls_made() -> int:
         return 0 if counted is None else (capped.calls if capped else counted.calls)
@@ -659,9 +659,9 @@ def run(
         echo(f"stopped after {calls_made()} model calls; run the same command again to resume")
         if logged is not None:
             cause = type(error).__name__
-            _log_run(bench_dir, {**logged, "event": "stop", "calls": calls_made(), "cause": cause})
+            log_run(bench_dir, {**logged, "event": "stop", "calls": calls_made(), "cause": cause})
         raise
     _write_json(manifest_path, {**manifest, "complete": True})
     if logged is not None:
-        _log_run(bench_dir, {**logged, "event": "complete", "calls": calls_made()})
+        log_run(bench_dir, {**logged, "event": "complete", "calls": calls_made()})
     return RunResult(run_dir, calls_made())

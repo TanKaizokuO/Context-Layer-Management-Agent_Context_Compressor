@@ -12,7 +12,7 @@ from pathlib import Path
 from ctxlayer import __version__
 from ctxlayer.compressors import base as compressors
 from ctxlayer.errors import BudgetError, CtxError, ProviderError
-from ctxlayer.eval import dataset, judge, longmemeval, report, runner
+from ctxlayer.eval import dataset, judge, longmemeval, report, runner, session_bench, session_data
 from ctxlayer.ledger.model import load_facts
 from ctxlayer.ledger.pack import pack
 from ctxlayer.providers.anthropic_api import AnthropicProvider
@@ -320,6 +320,45 @@ def _bench_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _bench_freeze_sessions(args: argparse.Namespace) -> int:
+    print(f"wrote {session_data.freeze(args.bench_dir)}")
+    return 0
+
+
+def _bench_sessions(args: argparse.Namespace) -> int:
+    counter = _benchmark_counter()
+    plan = session_bench.build_plan(args.bench_dir, counter, args.provider, args.model)
+    if args.dry_run:
+        for line in plan.describe():
+            print(line)
+        return 0
+    inner: ModelProvider | None = None
+    version = None
+    if args.provider == "fake":
+        inner = FakeProvider(session_bench.scripted_model(plan))
+    elif args.provider == "claude-code":
+        inner = ClaudeCodeProvider()
+        version = claude_version()
+    elif args.provider == "anthropic":
+        inner = AnthropicProvider()
+    result = session_bench.run(
+        plan,
+        inner=inner,
+        counter=counter,
+        bench_dir=args.bench_dir,
+        echo=print,
+        results_dir=args.results_dir,
+        max_calls=args.max_calls,
+        run_id=args.run_id,
+        cassette_dir=args.cassettes,
+        cli_version=version,
+        rerun_reason=args.rerun_reason,
+    )
+    print(f"model calls made: {result.calls}")
+    print(f"wrote {result.run_dir / report.MARKDOWN_NAME}")
+    return 0
+
+
 def _bench_report(args: argparse.Namespace) -> int:
     write = report.publish if args.publish else report.write
     print(f"wrote {write(args.run_dir, args.bench_dir)}")
@@ -427,6 +466,27 @@ def build_parser() -> argparse.ArgumentParser:
         help="why held-out data is run live again; goes into <bench-dir>/test_runs.jsonl",
     )
     run.set_defaults(handler=_bench_run)
+    cross = actions.add_parser("sessions", help="run the cross-session evaluation")
+    cross.add_argument("--provider", choices=runner.PROVIDERS, required=True)
+    cross.add_argument("--max-calls", type=int, help="cap on live calls over all starts of the run")
+    cross.add_argument("--dry-run", action="store_true", help="print the plan and call nothing")
+    cross.add_argument("--model", default=DEFAULT_MODEL, help="default: %(default)s")
+    cross.add_argument("--run-id", help="default: sessions-<provider>")
+    cross.add_argument("--results-dir", type=Path, help="default: <bench-dir>/results")
+    cross.add_argument(
+        "--cassettes",
+        type=Path,
+        help="default: <bench-dir>/cassettes; inside the run for the fake provider",
+    )
+    cross.add_argument(
+        "--rerun-reason",
+        help="why the scenarios are run live again; goes into <bench-dir>/test_runs.jsonl",
+    )
+    cross.set_defaults(handler=_bench_sessions)
+    refreeze = actions.add_parser(
+        "freeze-sessions", help="write the sessions section of FROZEN.json"
+    )
+    refreeze.set_defaults(handler=_bench_freeze_sessions)
     show = actions.add_parser("report", help="write the report of a finished run again")
     show.add_argument("run_dir", type=Path, help="the directory holding rows.jsonl")
     show.add_argument(
@@ -454,7 +514,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--bench-dir", type=Path, default=Path("bench"), help="default: %(default)s"
     )
     calibrate.set_defaults(handler=_bench_calibrate)
-    for action in (run, show):
+    for action in (run, show, cross, refreeze):
         action.add_argument(
             "--bench-dir", type=Path, default=Path("bench"), help="default: %(default)s"
         )
