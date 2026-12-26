@@ -25,6 +25,13 @@ test:
 
 check: lint type test
 
+# Every branch of the memory path check must run under its own tests.
+.PHONY: coverage-paths
+coverage-paths:
+	$(RUN) coverage run --branch --include='src/ctxlayer/memory/paths.py' -m pytest -q \
+		tests/unit/test_paths.py
+	$(RUN) coverage report -m --fail-under=100
+
 # The lingua extra, the pinned LLMLingua-2 model and the token encodings. Downloads about 1 GB.
 setup-lingua:
 	uv sync --frozen --inexact --extra eval --extra lingua

@@ -299,3 +299,49 @@ Notes for later phases:
 - The run was limited to 4 cores at low priority because the machine overheated, so the `lingua`
   latencies are higher than an unrestricted run should give.
 - No compressor or prompt was changed after the run.
+
+## P13: `/memories` store and path safety (2026-12-26)
+
+- Acceptance, `make check`: 1354 passed, 31 skipped, 2 deselected in 17 s; ruff and mypy clean.
+- Acceptance, branch coverage of `paths.py`: `make coverage-paths` (a new target) reports 54
+  statements and 28 branches, none missed, 100%, from `test_paths.py` alone.
+- `make bench-replay`: the three files match, 0 model calls. `make skill-check`: valid skill.
+- No model calls. The official memory-tool page was re-read on 2026-12-26 (address in
+  `docs/memory.md`). Its behaviour and the plan agree; the strings are the page's.
+- Traversal tests: 50 refused paths and 9 symlink paths, each against all six commands (both
+  paths of `rename`), with sentinel files outside the root and a check that the whole temporary
+  tree is unchanged.
+- Each rule was removed in a scratch copy of `paths.py`, then `test_paths.py` and `test_store.py`
+  run (170 pass unchanged):
+
+  | Removed | Failing tests |
+  |---|---|
+  | symlink rule | 2 |
+  | `%` rule | 8 |
+  | exact `/memories` rule | 15 |
+  | the same, weakened to a prefix test | 3 |
+  | `.`, `..` and empty component rule | 6 |
+  | final inside-root check | 1 |
+
+  The symlink rule breaks only the 2 cases whose links point inside the root: the final check
+  also refuses links that leave it. Without `flock`, the two-process test failed 3 of 3 times.
+
+Readings where the plan or the page leaves a point open (strings marked "ours" in
+`docs/memory.md`):
+- Any `%` is refused, not only `%` followed by two hex digits.
+- Also refused: lone surrogates, U+2028, U+2029 and names over 255 bytes.
+- The root directory itself may be a symlink; nothing below it may.
+- The stored file is scrubbed as a whole on each write, so two edits cannot build a secret.
+- The page says image files can be viewed. The store holds UTF-8 text only.
+
+Deviations:
+- A limit the plan does not list: 200 folders. Without it, empty folders are unbounded.
+- `rename` of a folder is refused when a path inside it would pass 512 characters.
+- `coverage` is a new development dependency (`pyproject.toml`, `uv.lock`; nothing else in the
+  lockfile changed).
+- `README.md` got one line in "More".
+
+Notes for P14:
+- `MemoryStore` has one method per command, with the page's parameter names. It raises `CtxError`
+  with the error text, so the SDK adapter only needs to turn that into the SDK's tool error.
+- Stored text is untrusted: the resume block has to delimit it.

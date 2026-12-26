@@ -207,6 +207,8 @@ in [docs/benchmark.md](docs/benchmark.md#run-it-live).
 - [docs/providers.md](docs/providers.md): where model calls go.
 - [docs/lingua.md](docs/lingua.md): the optional LLMLingua-2 compressor, not in the tier 1 tables.
 - [docs/decisions.md](docs/decisions.md): design decisions and their reasons.
+- [docs/memory.md](docs/memory.md): the `/memories` store and its path checks. A library
+  module so far: no CLI command, session persistence or SDK adapter yet.
 
 ## What I'd do next
 

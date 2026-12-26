@@ -18,6 +18,7 @@ ctxlayer = "ctxlayer.cli:main"
 
 [dependency-groups]
 dev = [
+    "coverage>=7.6",
     "mypy>=1.11",
     "pytest>=8",
     "pytest-socket>=0.7",
