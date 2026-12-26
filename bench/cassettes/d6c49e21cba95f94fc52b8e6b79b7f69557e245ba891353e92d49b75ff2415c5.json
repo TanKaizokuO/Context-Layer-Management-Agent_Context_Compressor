@@ -1,0 +1,105 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "",
+     "found": false,
+     "id": "a1"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "a2"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "a3"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "a4"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "a5"
+    },
+    {
+     "answer": "01:15",
+     "found": true,
+     "id": "c1"
+    },
+    {
+     "answer": "75 days",
+     "found": true,
+     "id": "c2"
+    },
+    {
+     "answer": "acct-backups-waw",
+     "found": true,
+     "id": "c3"
+    },
+    {
+     "answer": "Sunniva Holm",
+     "found": true,
+     "id": "c4"
+    },
+    {
+     "answer": "65 Mbit/s",
+     "found": true,
+     "id": "c5"
+    },
+    {
+     "answer": "97 minutes",
+     "found": true,
+     "id": "b1"
+    },
+    {
+     "answer": "Compliance mode (object lock)",
+     "found": true,
+     "id": "b2"
+    },
+    {
+     "answer": "svc-restic-writer",
+     "found": true,
+     "id": "b3"
+    },
+    {
+     "answer": "The VM ran out of memory (killed by the kernel OOM killer) with 2 GB",
+     "found": true,
+     "id": "b4"
+    },
+    {
+     "answer": "First Tuesday of every month",
+     "found": true,
+     "id": "b5"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "x1"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "x2"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"a1\",\"found\":false,\"answer\":\"\"},{\"id\":\"a2\",\"found\":false,\"answer\":\"\"},{\"id\":\"a3\",\"found\":false,\"answer\":\"\"},{\"id\":\"a4\",\"found\":false,\"answer\":\"\"},{\"id\":\"a5\",\"found\":false,\"answer\":\"\"},{\"id\":\"c1\",\"found\":true,\"answer\":\"01:15\"},{\"id\":\"c2\",\"found\":true,\"answer\":\"75 days\"},{\"id\":\"c3\",\"found\":true,\"answer\":\"acct-backups-waw\"},{\"id\":\"c4\",\"found\":true,\"answer\":\"Sunniva Holm\"},{\"id\":\"c5\",\"found\":true,\"answer\":\"65 Mbit/s\"},{\"id\":\"b1\",\"found\":true,\"answer\":\"97 minutes\"},{\"id\":\"b2\",\"found\":true,\"answer\":\"Compliance mode (object lock)\"},{\"id\":\"b3\",\"found\":true,\"answer\":\"svc-restic-writer\"},{\"id\":\"b4\",\"found\":true,\"answer\":\"The VM ran out of memory (killed by the kernel OOM killer) with 2 GB\"},{\"id\":\"b5\",\"found\":true,\"answer\":\"First Tuesday of every month\"},{\"id\":\"x1\",\"found\":false,\"answer\":\"\"},{\"id\":\"x2\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00166817,
+   "input_tokens": 6739,
+   "latency_s": 3.661,
+   "output_tokens": 906
+  }
+ },
+ "tag": "answer:session-backup-move:session2_only"
+}

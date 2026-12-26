@@ -43,11 +43,15 @@ setup-lingua:
 test-lingua:
 	HF_HUB_OFFLINE=1 $(RUN) pytest -m lingua
 
-# Rebuild the published synthetic report from the committed cassettes and compare every byte.
+# Rebuild the published synthetic and cross-session reports from the committed cassettes and
+# compare every byte.
 # No network and no model.
 .PHONY: bench-replay
 REPLAY_DIR := .cache/bench-replay
 PUBLISHED_DIR := bench/results/tier1/synthetic
+SESSIONS_DIR := bench/results/tier3/sessions
+SESSION_FILES := rows.jsonl report.json report.md session-backup-move.packet.txt \
+	session-choir-tour.packet.txt
 bench-replay:
 	rm -rf $(REPLAY_DIR)
 	$(RUN) ctxlayer bench run --split test --provider replay --budgets 0.25,0.10 \
@@ -56,6 +60,10 @@ bench-replay:
 	cmp $(REPLAY_DIR)/synthetic/rows.jsonl $(PUBLISHED_DIR)/rows.jsonl
 	cmp $(REPLAY_DIR)/synthetic/report.json $(PUBLISHED_DIR)/report.json
 	cmp $(REPLAY_DIR)/synthetic/report.md $(PUBLISHED_DIR)/report.md
+	$(RUN) ctxlayer bench sessions --provider replay --results-dir $(REPLAY_DIR) --run-id sessions
+	for file in $(SESSION_FILES); do \
+		cmp $(REPLAY_DIR)/sessions/$$file $(SESSIONS_DIR)/$$file || exit 1; \
+	done
 
 # Real model calls. Only run when a phase allows it.
 live-check:

@@ -1,0 +1,105 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "Client data may not leave the EU, so off-site backup storage must use EU regions only.",
+     "found": true,
+     "id": "a1"
+    },
+    {
+     "answer": "Borg needs its own server at the far end and cannot write directly to object storage; restic can.",
+     "found": true,
+     "id": "a2"
+    },
+    {
+     "answer": "ops/ledger-repo in the company vault.",
+     "found": true,
+     "id": "a3"
+    },
+    {
+     "answer": "The office web proxy removed the Content-MD5 header, causing a BadDigest error.",
+     "found": true,
+     "id": "a4"
+    },
+    {
+     "answer": "The payroll export reads /srv/snap/latest each morning.",
+     "found": true,
+     "id": "a5"
+    },
+    {
+     "answer": "22:30 daily (cron entry '30 22 * * *'); no change to this time is recorded.",
+     "found": true,
+     "id": "c1"
+    },
+    {
+     "answer": "60 days.",
+     "found": true,
+     "id": "c2"
+    },
+    {
+     "answer": "acct-backups-waw (Warsaw).",
+     "found": true,
+     "id": "c3"
+    },
+    {
+     "answer": "Sunniva Holm.",
+     "found": true,
+     "id": "c4"
+    },
+    {
+     "answer": "65 Mbit/s.",
+     "found": true,
+     "id": "c5"
+    },
+    {
+     "answer": "97 minutes.",
+     "found": true,
+     "id": "b1"
+    },
+    {
+     "answer": "Compliance mode.",
+     "found": true,
+     "id": "b2"
+    },
+    {
+     "answer": "svc-restic-writer.",
+     "found": true,
+     "id": "b3"
+    },
+    {
+     "answer": "The kernel out-of-memory killer terminated it because the VM has only 2 GB of RAM.",
+     "found": true,
+     "id": "b4"
+    },
+    {
+     "answer": "On the first Tuesday of every month.",
+     "found": true,
+     "id": "b5"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "x1"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "x2"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"a1\",\"found\":true,\"answer\":\"Client data may not leave the EU, so off-site backup storage must use EU regions only.\"},{\"id\":\"a2\",\"found\":true,\"answer\":\"Borg needs its own server at the far end and cannot write directly to object storage; restic can.\"},{\"id\":\"a3\",\"found\":true,\"answer\":\"ops/ledger-repo in the company vault.\"},{\"id\":\"a4\",\"found\":true,\"answer\":\"The office web proxy removed the Content-MD5 header, causing a BadDigest error.\"},{\"id\":\"a5\",\"found\":true,\"answer\":\"The payroll export reads /srv/snap/latest each morning.\"},{\"id\":\"c1\",\"found\":true,\"answer\":\"22:30 daily (cron entry '30 22 * * *'); no change to this time is recorded.\"},{\"id\":\"c2\",\"found\":true,\"answer\":\"60 days.\"},{\"id\":\"c3\",\"found\":true,\"answer\":\"acct-backups-waw (Warsaw).\"},{\"id\":\"c4\",\"found\":true,\"answer\":\"Sunniva Holm.\"},{\"id\":\"c5\",\"found\":true,\"answer\":\"65 Mbit/s.\"},{\"id\":\"b1\",\"found\":true,\"answer\":\"97 minutes.\"},{\"id\":\"b2\",\"found\":true,\"answer\":\"Compliance mode.\"},{\"id\":\"b3\",\"found\":true,\"answer\":\"svc-restic-writer.\"},{\"id\":\"b4\",\"found\":true,\"answer\":\"The kernel out-of-memory killer terminated it because the VM has only 2 GB of RAM.\"},{\"id\":\"b5\",\"found\":true,\"answer\":\"On the first Tuesday of every month.\"},{\"id\":\"x1\",\"found\":false,\"answer\":\"\"},{\"id\":\"x2\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0011653000000000002,
+   "input_tokens": 3090,
+   "latency_s": 4.11,
+   "output_tokens": 1095
+  }
+ },
+ "tag": "answer:session-backup-move:loaded_ledger"
+}

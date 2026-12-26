@@ -335,6 +335,79 @@ What remains:
 - The scoring rules do not understand negation: see
   [metric.md](metric.md#known-limit-of-the-scoring-rules).
 
+## Cross-session evaluation
+
+Does a ledger kept from earlier sessions help answer questions later? **Illustrative only:** two
+scenarios, 34 questions, one run, no interval.
+
+### Design
+
+Each scenario is two sessions. Session 1 states facts. Session 2 changes some of them and adds
+others. The questions come after session 2 and are asked under two conditions:
+
+| Condition | The answerer reads |
+|---|---|
+| `loaded_ledger` | The facts saved over both sessions: the ledger is updated after each session, then loaded |
+| `session2_only` | The text of session 2 |
+
+Both use the same questions, answerer (`claude-haiku-5-5`), answer prompt and scoring rules as the
+synthetic set, and the same budget of 4,000 tokens. The budget did not bind: the loaded packets
+were 877 and 909 tokens, session 2 was 3,019 and 2,772.
+
+Each scenario has 5 questions about facts only session 1 states, 5 about facts session 2 changed,
+5 about facts only session 2 states and 2 whose answer is in neither. `session2_only` cannot know
+a fact that only session 1 states, so its score on those is fixed by the design and is not a
+finding. The scenarios and questions were frozen in `bench/FROZEN.json` (section `sessions`)
+before any model call. An update is one call that reads the new session and the stored facts and
+may say which of them a new fact replaces.
+
+### Result
+
+| Probe type | `loaded_ledger` | `session2_only` |
+|---|---|---|
+| Stated only in session 1 | 10/10 | 0/10 (by design) |
+| Changed in session 2 | 7/10 | 10/10 |
+| Stated only in session 2 | 10/10 | 10/10 |
+| Never stated | 4/4 | 4/4 |
+| All stated facts | 27/30 | 20/30 |
+
+For a question with no answer, correct means the answerer said so. The full table, every wrong
+answer and both packets are in [bench/results/tier3/sessions/](../bench/results/tier3/sessions/).
+
+**On changed facts the ledger did worse than reading session 2.** It answered 3 of the 10 with the
+old value: the backup start time, the number of days snapshots are kept, and the trip budget.
+
+### Why the three were stale
+
+In all three the model proposed the new value and named the stored fact it replaces. It also wrote
+the old value into the new fact's text:
+
+| New fact as proposed (shortened) | Not in the cited turn |
+|---|---|
+| "start at 01:15 instead of the old 22:30 nightly time" | 22, 30 |
+| "kept for 75 days ..., replacing the earlier 60-day retention" | 60 |
+| "capped the whole trip budget at £8,750, reduced from £9,500" | 9500 |
+
+The ledger's check drops a fact with a number that its cited turns do not hold, so each new fact
+was dropped, the link with it, and the old fact stayed active. The check did what it was written
+to do; it was not written for a fact that describes a change. Nothing was changed after seeing
+this: a fix needs a new run to be measured.
+
+### What this does not show
+
+- That a ledger beats keeping the text. No condition read both sessions, which together are about
+  5,400 to 5,800 tokens and over the budget, so there is no comparison with a truncated or
+  summarised history.
+- Anything about a tight budget, since neither context came near it.
+- Fact recall as [metric.md](metric.md) defines it: there are no `full` and `none` runs.
+- How real sessions behave. The scenarios were written by an LLM of the same family as the
+  extractor and answerer, after the ledger's code existed. Each session is 2,600 to 2,900 tokens,
+  85% to 89% of them in filler tool output.
+
+The run used 8 model calls, the planned number, on 2026-12-26 (06:06:57 to 06:08:06 UTC), Claude
+Code CLI 2.1.358, from commit `74dd72f` with a dirty tree (docs, build files and tests). It is
+logged in `bench/test_runs.jsonl` under the split `sessions`.
+
 ## Test runs
 
 Each compressor is run on test data once. `bench/test_runs.jsonl` logs every live run on it as
@@ -380,11 +453,19 @@ The log for tier 2:
 | 10:53:33 | `longmemeval` | `start` | | Same reason. Dirty tree |
 | 11:09:24 | `longmemeval` | `complete` | 27 | |
 
+The [cross-session evaluation](#cross-session-evaluation) has its own split, with one run:
+
+| Time (UTC, 2026-12-26) | Split | Event | Calls | Note |
+|---|---|---|---|---|
+| 06:06:57 | `sessions` | `start` | | Dirty tree |
+| 06:08:06 | `sessions` | `complete` | 8 | |
+
 ## Reproduce
 
 `make bench-replay` rebuilds the synthetic report from the replies in `bench/cassettes/`, with no
-network and no model, and compares it byte for byte with `bench/results/tier1/synthetic/`. It needs
-`make setup` first.
+network and no model, and compares it byte for byte with `bench/results/tier1/synthetic/`. It does
+the same for the cross-session result, packets included, with `bench/results/tier3/sessions/`. It
+needs `make setup` first.
 
 The LongMemEval replies quote the dataset, so they stay out of the repository. Published for that
 part are the answers, the judge's labels, and the hashes of the dataset and the prompts

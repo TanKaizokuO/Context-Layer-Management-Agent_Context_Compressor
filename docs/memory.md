@@ -158,6 +158,17 @@ a model that opens `ledger.json` or `packet.md` with the memory tool sees the fi
 `packet.md` is written after the ledger and is never read by `load`. If it cannot be written, for
 lack of room in the store, `save` says so and the ledger stays saved.
 
+### Updating from a new session
+
+`extract` takes the stored facts as `known` (`Sessions.active` returns them), shows them to the
+model and returns which of them its new facts supersede. `save` takes that map. The
+`session` command line does not call a model, so there the map is the `supersedes` object of the
+facts file. [The cross-session evaluation](benchmark.md#cross-session-evaluation) runs this path.
+
+A known limit: a new fact whose text also quotes the replaced value, as in "75 days, replacing 60",
+is dropped unless its cited turns hold both numbers. The supersede link goes with it and the old
+fact stays active. This happened 3 times in that evaluation.
+
 ## SDK adapter
 
 ```python

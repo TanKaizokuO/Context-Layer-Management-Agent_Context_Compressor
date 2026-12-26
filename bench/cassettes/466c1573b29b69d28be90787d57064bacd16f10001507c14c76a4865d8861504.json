@@ -1,0 +1,191 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "facts": [
+    {
+     "kind": "value",
+     "priority": 1,
+     "quote": "We leave on Friday 9 April and come back the following week.",
+     "source_turns": [
+      "t0007"
+     ],
+     "supersedes": [],
+     "text": "The youth choir tour to Ghent departs Friday 9 April and returns the following week."
+    },
+    {
+     "kind": "value",
+     "priority": 1,
+     "quote": "34 singers are signed up.",
+     "source_turns": [
+      "t0007"
+     ],
+     "supersedes": [],
+     "text": "34 singers are signed up for the Ghent tour."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "I've pencilled in the De Draecke hostel, near the castle.",
+     "source_turns": [
+      "t0009"
+     ],
+     "supersedes": [],
+     "text": "Accommodation is tentatively pencilled in at the De Draecke hostel, near the castle, in Ghent."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "Marek has agreed to do that.",
+     "source_turns": [
+      "t0011"
+     ],
+     "supersedes": [],
+     "text": "Marek leads the tour and takes emergency calls from parents."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "The committee capped the whole trip at \u00a39,500.",
+     "source_turns": [
+      "t0013"
+     ],
+     "supersedes": [],
+     "text": "The committee has capped the whole trip budget at \u00a39,500."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "each singer gets 14 euros a day for food, not a cent more.",
+     "source_turns": [
+      "t0013"
+     ],
+     "supersedes": [],
+     "text": "Each singer gets a food allowance of 14 euros a day, with no more than that."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "The rehearsal room has to be step-free, by the way.",
+     "source_turns": [
+      "t0015"
+     ],
+     "supersedes": [],
+     "text": "The rehearsal room must be step-free (no steps) for access."
+    },
+    {
+     "kind": "other",
+     "priority": 1,
+     "quote": "Mrs Adeyemi is coming as our accompanist and she uses a wheelchair.",
+     "source_turns": [
+      "t0015"
+     ],
+     "supersedes": [],
+     "text": "Mrs Adeyemi is coming as the tour accompanist and uses a wheelchair, which is why the rehearsal room must be step-free."
+    },
+    {
+     "kind": "other",
+     "priority": 3,
+     "quote": "Access details vary; phone ahead.",
+     "source_turns": [
+      "t0017"
+     ],
+     "supersedes": [],
+     "text": "Rehearsal rooms for hire in central Ghent include a community hall, a music school annex and a parish room; access details vary, so phone ahead."
+    },
+    {
+     "kind": "open_item",
+     "priority": 1,
+     "quote": "worth a phone call to confirm access.",
+     "source_turns": [
+      "t0018",
+      "t0019"
+     ],
+     "supersedes": [],
+     "text": "Access at the community hall and the parish room (Ghent rehearsal options) needs confirming by phone; the user will ring them to check step-free access."
+    },
+    {
+     "kind": "value",
+     "priority": 1,
+     "quote": "it's policy PX-48812-K.",
+     "source_turns": [
+      "t0019"
+     ],
+     "supersedes": [],
+     "text": "Tour insurance policy number is PX-48812-K."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "it only takes Bancontact.",
+     "source_turns": [
+      "t0022"
+     ],
+     "supersedes": [],
+     "text": "Paying for the castle visit on the group portal fails, because the portal only accepts Bancontact."
+    },
+    {
+     "kind": "decision",
+     "priority": 2,
+     "quote": "ask them for an invoice we can settle by bank transfer.",
+     "source_turns": [
+      "t0023"
+     ],
+     "supersedes": [],
+     "text": "Instead of paying through the group portal, ask the castle for an invoice that can be settled by bank transfer."
+    },
+    {
+     "kind": "open_item",
+     "priority": 2,
+     "quote": "I will draft that email.",
+     "source_turns": [
+      "t0023"
+     ],
+     "supersedes": [],
+     "text": "Draft the email to the castle requesting an invoice for bank transfer payment."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "without her there is no second concert.",
+     "source_turns": [
+      "t0024"
+     ],
+     "supersedes": [],
+     "text": "The church concert depends on Lotte Verhaegen lending her keyboard; without her there is no second concert."
+    },
+    {
+     "kind": "open_item",
+     "priority": 1,
+     "quote": "put a reminder to confirm it with her.",
+     "source_turns": [
+      "t0025"
+     ],
+     "supersedes": [],
+     "text": "Confirm the keyboard loan with Lotte Verhaegen; a reminder to do so is to be set."
+    },
+    {
+     "kind": "preference",
+     "priority": 3,
+     "quote": "Help me keep the plan straight",
+     "source_turns": [
+      "t0001"
+     ],
+     "supersedes": [],
+     "text": "The user wants the plan kept straight, dropping in items as they come up and having the assistant track them."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"facts\":[{\"kind\":\"value\",\"text\":\"The youth choir tour to Ghent departs Friday 9 April and returns the following week.\",\"source_turns\":[\"t0007\"],\"quote\":\"We leave on Friday 9 April and come back the following week.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"34 singers are signed up for the Ghent tour.\",\"source_turns\":[\"t0007\"],\"quote\":\"34 singers are signed up.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Accommodation is tentatively pencilled in at the De Draecke hostel, near the castle, in Ghent.\",\"source_turns\":[\"t0009\"],\"quote\":\"I've pencilled in the De Draecke hostel, near the castle.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Marek leads the tour and takes emergency calls from parents.\",\"source_turns\":[\"t0011\"],\"quote\":\"Marek has agreed to do that.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"The committee has capped the whole trip budget at \u00a39,500.\",\"source_turns\":[\"t0013\"],\"quote\":\"The committee capped the whole trip at \u00a39,500.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"Each singer gets a food allowance of 14 euros a day, with no more than that.\",\"source_turns\":[\"t0013\"],\"quote\":\"each singer gets 14 euros a day for food, not a cent more.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"The rehearsal room must be step-free (no steps) for access.\",\"source_turns\":[\"t0015\"],\"quote\":\"The rehearsal room has to be step-free, by the way.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"other\",\"text\":\"Mrs Adeyemi is coming as the tour accompanist and uses a wheelchair, which is why the rehearsal room must be step-free.\",\"source_turns\":[\"t0015\"],\"quote\":\"Mrs Adeyemi is coming as our accompanist and she uses a wheelchair.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"other\",\"text\":\"Rehearsal rooms for hire in central Ghent include a community hall, a music school annex and a parish room; access details vary, so phone ahead.\",\"source_turns\":[\"t0017\"],\"quote\":\"Access details vary; phone ahead.\",\"priority\":3,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"Access at the community hall and the parish room (Ghent rehearsal options) needs confirming by phone; the user will ring them to check step-free access.\",\"source_turns\":[\"t0018\",\"t0019\"],\"quote\":\"worth a phone call to confirm access.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"Tour insurance policy number is PX-48812-K.\",\"source_turns\":[\"t0019\"],\"quote\":\"it's policy PX-48812-K.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Paying for the castle visit on the group portal fails, because the portal only accepts Bancontact.\",\"source_turns\":[\"t0022\"],\"quote\":\"it only takes Bancontact.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Instead of paying through the group portal, ask the castle for an invoice that can be settled by bank transfer.\",\"source_turns\":[\"t0023\"],\"quote\":\"ask them for an invoice we can settle by bank transfer.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"Draft the email to the castle requesting an invoice for bank transfer payment.\",\"source_turns\":[\"t0023\"],\"quote\":\"I will draft that email.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The church concert depends on Lotte Verhaegen lending her keyboard; without her there is no second concert.\",\"source_turns\":[\"t0024\"],\"quote\":\"without her there is no second concert.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"Confirm the keyboard loan with Lotte Verhaegen; a reminder to do so is to be set.\",\"source_turns\":[\"t0025\"],\"quote\":\"put a reminder to confirm it with her.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"preference\",\"text\":\"The user wants the plan kept straight, dropping in items as they come up and having the assistant track them.\",\"source_turns\":[\"t0001\"],\"quote\":\"Help me keep the plan straight\",\"priority\":3,\"supersedes\":[]}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00273462,
+   "input_tokens": 6447,
+   "latency_s": 12.506,
+   "output_tokens": 3378
+  }
+ },
+ "tag": "ledger:session-choir-tour-s1:1"
+}

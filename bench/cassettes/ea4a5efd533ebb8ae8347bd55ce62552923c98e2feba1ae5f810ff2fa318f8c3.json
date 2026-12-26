@@ -1,0 +1,173 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "facts": [
+    {
+     "kind": "value",
+     "priority": 1,
+     "quote": "departure has slipped to Saturday 17 April",
+     "source_turns": [
+      "t0007"
+     ],
+     "supersedes": [
+      "55ac21a53e63.f1"
+     ],
+     "text": "The Ghent tour departure has slipped to Saturday 17 April (the exam timetable caused the change); the tour still returns the following week."
+    },
+    {
+     "kind": "value",
+     "priority": 1,
+     "quote": "we are 29 singers now",
+     "source_turns": [
+      "t0009"
+     ],
+     "supersedes": [
+      "55ac21a53e63.f2"
+     ],
+     "text": "The Ghent tour now has 29 singers signed up, after five dropped out."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "staying at Hostel Uppelink instead",
+     "source_turns": [
+      "t0011"
+     ],
+     "supersedes": [
+      "55ac21a53e63.f3"
+     ],
+     "text": "Accommodation in Ghent is Hostel Uppelink, because De Draecke could not move the booking."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "Priya Raman is tour leader and emergency contact now.",
+     "source_turns": [
+      "t0013",
+      "t0014"
+     ],
+     "supersedes": [
+      "55ac21a53e63.f4"
+     ],
+     "text": "Priya Raman is now the tour leader and the emergency contact for parents, replacing Marek, who has a new job and cannot come."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "budget for the whole trip to \u00a38,750",
+     "source_turns": [
+      "t0015"
+     ],
+     "supersedes": [
+      "55ac21a53e63.f5"
+     ],
+     "text": "The committee has capped the whole trip budget at \u00a38,750, reduced from \u00a39,500 because of the smaller group."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "Bellweather Coaches are booked, door to door",
+     "source_turns": [
+      "t0017"
+     ],
+     "supersedes": [],
+     "text": "Transport is booked with Bellweather Coaches, door to door."
+    },
+    {
+     "kind": "value",
+     "priority": 2,
+     "quote": "1 with a severe sesame allergy (carries an adrenaline pen)",
+     "source_turns": [
+      "t0019"
+     ],
+     "supersedes": [],
+     "text": "The medical forms summary: 27 forms with nothing to report, 1 with hay fever, and 1 with a severe sesame allergy (the singer carries an adrenaline pen)."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "It goes at the top of the caterers' brief",
+     "source_turns": [
+      "t0020"
+     ],
+     "supersedes": [],
+     "text": "The severe sesame allergy goes at the top of the caterers' brief."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "Owen Pritchard's passport runs out before we travel",
+     "source_turns": [
+      "t0021"
+     ],
+     "supersedes": [],
+     "text": "Owen Pritchard's passport runs out before the trip; his mum is renewing it."
+    },
+    {
+     "kind": "open_item",
+     "priority": 2,
+     "quote": "I will chase Owen's passport in a fortnight.",
+     "source_turns": [
+      "t0022"
+     ],
+     "supersedes": [],
+     "text": "Chase Owen Pritchard's passport renewal in a fortnight."
+    },
+    {
+     "kind": "value",
+     "priority": 2,
+     "quote": "reference QWL-5590",
+     "source_turns": [
+      "t0024",
+      "t0025"
+     ],
+     "supersedes": [],
+     "text": "The ferry is booked, reference QWL-5590, and the reference is saved with the travel papers."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "Their printer only does A4 and ours are folded A3 sheets.",
+     "source_turns": [
+      "t0026",
+      "t0027"
+     ],
+     "supersedes": [],
+     "text": "The library printer cannot print the programmes, because it only does A4 and the programmes are folded A3 sheets, so the programmes must go to a print shop."
+    },
+    {
+     "kind": "open_item",
+     "priority": 2,
+     "quote": "I will prepare a print-ready file.",
+     "source_turns": [
+      "t0027"
+     ],
+     "supersedes": [],
+     "text": "Prepare a print-ready file of the programmes for the print shop."
+    },
+    {
+     "kind": "open_item",
+     "priority": 3,
+     "quote": "I will update the address on the parents' letter.",
+     "source_turns": [
+      "t0012"
+     ],
+     "supersedes": [],
+     "text": "Update the hostel address on the parents' letter to Hostel Uppelink."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"facts\":[{\"kind\":\"value\",\"text\":\"The Ghent tour departure has slipped to Saturday 17 April (the exam timetable caused the change); the tour still returns the following week.\",\"source_turns\":[\"t0007\"],\"quote\":\"departure has slipped to Saturday 17 April\",\"priority\":1,\"supersedes\":[\"55ac21a53e63.f1\"]},{\"kind\":\"value\",\"text\":\"The Ghent tour now has 29 singers signed up, after five dropped out.\",\"source_turns\":[\"t0009\"],\"quote\":\"we are 29 singers now\",\"priority\":1,\"supersedes\":[\"55ac21a53e63.f2\"]},{\"kind\":\"decision\",\"text\":\"Accommodation in Ghent is Hostel Uppelink, because De Draecke could not move the booking.\",\"source_turns\":[\"t0011\"],\"quote\":\"staying at Hostel Uppelink instead\",\"priority\":1,\"supersedes\":[\"55ac21a53e63.f3\"]},{\"kind\":\"decision\",\"text\":\"Priya Raman is now the tour leader and the emergency contact for parents, replacing Marek, who has a new job and cannot come.\",\"source_turns\":[\"t0013\",\"t0014\"],\"quote\":\"Priya Raman is tour leader and emergency contact now.\",\"priority\":1,\"supersedes\":[\"55ac21a53e63.f4\"]},{\"kind\":\"constraint\",\"text\":\"The committee has capped the whole trip budget at \u00a38,750, reduced from \u00a39,500 because of the smaller group.\",\"source_turns\":[\"t0015\"],\"quote\":\"budget for the whole trip to \u00a38,750\",\"priority\":1,\"supersedes\":[\"55ac21a53e63.f5\"]},{\"kind\":\"state\",\"text\":\"Transport is booked with Bellweather Coaches, door to door.\",\"source_turns\":[\"t0017\"],\"quote\":\"Bellweather Coaches are booked, door to door\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"The medical forms summary: 27 forms with nothing to report, 1 with hay fever, and 1 with a severe sesame allergy (the singer carries an adrenaline pen).\",\"source_turns\":[\"t0019\"],\"quote\":\"1 with a severe sesame allergy (carries an adrenaline pen)\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"constraint\",\"text\":\"The severe sesame allergy goes at the top of the caterers' brief.\",\"source_turns\":[\"t0020\"],\"quote\":\"It goes at the top of the caterers' brief\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"Owen Pritchard's passport runs out before the trip; his mum is renewing it.\",\"source_turns\":[\"t0021\"],\"quote\":\"Owen Pritchard's passport runs out before we travel\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"Chase Owen Pritchard's passport renewal in a fortnight.\",\"source_turns\":[\"t0022\"],\"quote\":\"I will chase Owen's passport in a fortnight.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"value\",\"text\":\"The ferry is booked, reference QWL-5590, and the reference is saved with the travel papers.\",\"source_turns\":[\"t0024\",\"t0025\"],\"quote\":\"reference QWL-5590\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The library printer cannot print the programmes, because it only does A4 and the programmes are folded A3 sheets, so the programmes must go to a print shop.\",\"source_turns\":[\"t0026\",\"t0027\"],\"quote\":\"Their printer only does A4 and ours are folded A3 sheets.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"Prepare a print-ready file of the programmes for the print shop.\",\"source_turns\":[\"t0027\"],\"quote\":\"I will prepare a print-ready file.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"Update the hostel address on the parents' letter to Hostel Uppelink.\",\"source_turns\":[\"t0012\"],\"quote\":\"I will update the address on the parents' letter.\",\"priority\":3,\"supersedes\":[]}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00284042,
+   "input_tokens": 7526,
+   "latency_s": 11.818,
+   "output_tokens": 3158
+  }
+ },
+ "tag": "ledger:session-choir-tour-s2:1"
+}

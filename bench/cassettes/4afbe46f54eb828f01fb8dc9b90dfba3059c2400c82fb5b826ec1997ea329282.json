@@ -1,0 +1,148 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "facts": [
+    {
+     "kind": "value",
+     "priority": 1,
+     "quote": "backups should start at 01:15 instead",
+     "source_turns": [
+      "t0003"
+     ],
+     "supersedes": [
+      "a8f50bfab086.f3"
+     ],
+     "text": "Backups should now start at 01:15 instead of the old 22:30 nightly time, because the night scanning run finishes late."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "daily snapshots kept for 75 days",
+     "source_turns": [
+      "t0004"
+     ],
+     "supersedes": [
+      "a8f50bfab086.f5"
+     ],
+     "text": "Retention changed: daily snapshots must be kept for 75 days (auditors' request), replacing the earlier 60-day retention. This carries over to the off-site backups."
+    },
+    {
+     "kind": "value",
+     "priority": 1,
+     "quote": "We're putting the bucket in Warsaw and dropping the Frankfurt one. Call it acct-backups-waw.",
+     "source_turns": [
+      "t0005"
+     ],
+     "supersedes": [
+      "a8f50bfab086.f8"
+     ],
+     "text": "The off-site bucket is now acct-backups-waw in Warsaw (an EU location, so the EU-only data rule still applies). The Frankfurt bucket acct-backups-fra is dropped."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "failure alerts go to Sunniva Holm from now on",
+     "source_turns": [
+      "t0006"
+     ],
+     "supersedes": [
+      "a8f50bfab086.f6"
+     ],
+     "text": "Failed backup run alerts now go to Sunniva Holm, because Devon moved to the tax team."
+    },
+    {
+     "kind": "constraint",
+     "priority": 1,
+     "quote": "Raise the upload cap to 65 Mbit/s.",
+     "source_turns": [
+      "t0007"
+     ],
+     "supersedes": [
+      "a8f50bfab086.f9"
+     ],
+     "text": "Upload bandwidth cap raised to 65 Mbit/s because the new office line is faster."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "created repository in bucket acct-backups-waw",
+     "source_turns": [
+      "t0009",
+      "t0010"
+     ],
+     "supersedes": [],
+     "text": "The restic repository was initialised in bucket acct-backups-waw, authenticated as the new service account svc-restic-writer."
+    },
+    {
+     "kind": "decision",
+     "priority": 1,
+     "quote": "Object lock is on in compliance mode.",
+     "source_turns": [
+      "t0011",
+      "t0012"
+     ],
+     "supersedes": [],
+     "text": "Object lock is enabled in compliance mode on the backup bucket so that ransomware cannot delete backups."
+    },
+    {
+     "kind": "state",
+     "priority": 1,
+     "quote": "VM has 2 GB",
+     "source_turns": [
+      "t0017",
+      "t0018",
+      "t0019"
+     ],
+     "supersedes": [],
+     "text": "The first restic forget --prune run was killed by the kernel out-of-memory killer because the VM has only 2 GB of RAM. A larger VM was requested and the user approved it."
+    },
+    {
+     "kind": "state",
+     "priority": 2,
+     "quote": "Restoring the ledger share took 97 minutes.",
+     "source_turns": [
+      "t0020",
+      "t0021"
+     ],
+     "supersedes": [],
+     "text": "The restore drill ran successfully: restoring the ledger share with restic restore latest to /tmp/drill took 97 minutes."
+    },
+    {
+     "kind": "open_item",
+     "priority": 2,
+     "quote": "first Tuesday of every month",
+     "source_turns": [
+      "t0022",
+      "t0023"
+     ],
+     "supersedes": [],
+     "text": "Schedule a full restore test on the first Tuesday of every month, and write the steps into the runbook. Scheduling and runbook update were acknowledged but not confirmed as done."
+    },
+    {
+     "kind": "open_item",
+     "priority": 2,
+     "quote": "Now a trial of the cleanup job.",
+     "source_turns": [
+      "t0012",
+      "t0017",
+      "t0018"
+     ],
+     "supersedes": [],
+     "text": "The cleanup job trial (restic forget --prune) has not completed successfully yet; it must be re-run on the larger VM."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"facts\":[{\"kind\":\"value\",\"text\":\"Backups should now start at 01:15 instead of the old 22:30 nightly time, because the night scanning run finishes late.\",\"source_turns\":[\"t0003\"],\"quote\":\"backups should start at 01:15 instead\",\"priority\":1,\"supersedes\":[\"a8f50bfab086.f3\"]},{\"kind\":\"constraint\",\"text\":\"Retention changed: daily snapshots must be kept for 75 days (auditors' request), replacing the earlier 60-day retention. This carries over to the off-site backups.\",\"source_turns\":[\"t0004\"],\"quote\":\"daily snapshots kept for 75 days\",\"priority\":1,\"supersedes\":[\"a8f50bfab086.f5\"]},{\"kind\":\"value\",\"text\":\"The off-site bucket is now acct-backups-waw in Warsaw (an EU location, so the EU-only data rule still applies). The Frankfurt bucket acct-backups-fra is dropped.\",\"source_turns\":[\"t0005\"],\"quote\":\"We're putting the bucket in Warsaw and dropping the Frankfurt one. Call it acct-backups-waw.\",\"priority\":1,\"supersedes\":[\"a8f50bfab086.f8\"]},{\"kind\":\"decision\",\"text\":\"Failed backup run alerts now go to Sunniva Holm, because Devon moved to the tax team.\",\"source_turns\":[\"t0006\"],\"quote\":\"failure alerts go to Sunniva Holm from now on\",\"priority\":1,\"supersedes\":[\"a8f50bfab086.f6\"]},{\"kind\":\"constraint\",\"text\":\"Upload bandwidth cap raised to 65 Mbit/s because the new office line is faster.\",\"source_turns\":[\"t0007\"],\"quote\":\"Raise the upload cap to 65 Mbit/s.\",\"priority\":1,\"supersedes\":[\"a8f50bfab086.f9\"]},{\"kind\":\"state\",\"text\":\"The restic repository was initialised in bucket acct-backups-waw, authenticated as the new service account svc-restic-writer.\",\"source_turns\":[\"t0009\",\"t0010\"],\"quote\":\"created repository in bucket acct-backups-waw\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"decision\",\"text\":\"Object lock is enabled in compliance mode on the backup bucket so that ransomware cannot delete backups.\",\"source_turns\":[\"t0011\",\"t0012\"],\"quote\":\"Object lock is on in compliance mode.\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The first restic forget --prune run was killed by the kernel out-of-memory killer because the VM has only 2 GB of RAM. A larger VM was requested and the user approved it.\",\"source_turns\":[\"t0017\",\"t0018\",\"t0019\"],\"quote\":\"VM has 2 GB\",\"priority\":1,\"supersedes\":[]},{\"kind\":\"state\",\"text\":\"The restore drill ran successfully: restoring the ledger share with restic restore latest to /tmp/drill took 97 minutes.\",\"source_turns\":[\"t0020\",\"t0021\"],\"quote\":\"Restoring the ledger share took 97 minutes.\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"Schedule a full restore test on the first Tuesday of every month, and write the steps into the runbook. Scheduling and runbook update were acknowledged but not confirmed as done.\",\"source_turns\":[\"t0022\",\"t0023\"],\"quote\":\"first Tuesday of every month\",\"priority\":2,\"supersedes\":[]},{\"kind\":\"open_item\",\"text\":\"The cleanup job trial (restic forget --prune) has not completed successfully yet; it must be re-run on the larger VM.\",\"source_turns\":[\"t0012\",\"t0017\",\"t0018\"],\"quote\":\"Now a trial of the cleanup job.\",\"priority\":2,\"supersedes\":[]}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.0025542200000000003,
+   "input_tokens": 7715,
+   "latency_s": 9.814,
+   "output_tokens": 2510
+  }
+ },
+ "tag": "ledger:session-backup-move-s2:1"
+}

@@ -319,3 +319,37 @@ def test_command_line_dry_run_and_fake_run(
     assert cli.main(command) == 0
     assert "model calls made: 8" in capsys.readouterr().out
     assert (bench / "results" / "sessions-fake" / "report.md").read_text("utf-8").startswith("**F")
+
+
+# The published run
+
+PUBLISHED = BENCH / "results" / "tier3" / "sessions"
+published_only = pytest.mark.skipif(
+    not (PUBLISHED / "rows.jsonl").exists(), reason="the cross-session run is not published yet"
+)
+
+
+@published_only
+def test_the_committed_rows_give_the_committed_session_report() -> None:
+    rows = report.load_rows(PUBLISHED)
+    data = session_bench.build_report(session_bench.build_plan(BENCH, COUNTER, "replay"), rows)
+    assert "watermark" not in data
+    assert json.dumps(data, indent=2) + "\n" == (PUBLISHED / "report.json").read_text("utf-8")
+    markdown = session_bench.render_markdown(data)
+    assert markdown == (PUBLISHED / "report.md").read_text(encoding="utf-8")
+
+
+@published_only
+def test_the_readme_table_is_the_committed_counts() -> None:
+    data = json.loads((PUBLISHED / "report.json").read_text(encoding="utf-8"))
+    readme = (BENCH.parent / "README.md").read_text(encoding="utf-8")
+    loaded, alone = (data["counts"][name] for name in session_bench.CONDITIONS)
+    for label, kind in (
+        ("Stated only in session 1", "session1"),
+        ("Changed in session 2", "changed"),
+        ("Stated only in session 2", "session2"),
+        ("Never stated", "abstain"),
+        ("All stated facts", "stated"),
+    ):
+        cells = [f"{counts[kind]['correct']}/{counts[kind]['n']}" for counts in (loaded, alone)]
+        assert f"| {label} | {cells[0]} | {cells[1]} |" in readme, label

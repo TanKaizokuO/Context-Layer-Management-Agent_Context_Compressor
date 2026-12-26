@@ -1,0 +1,264 @@
+{
+  "model": "claude-haiku-5-5",
+  "scenarios": 2,
+  "probes": 34,
+  "complete": true,
+  "missing": [],
+  "model_calls": 8,
+  "counts": {
+    "loaded_ledger": {
+      "session1": {
+        "n": 10,
+        "correct": 10,
+        "lost": 0,
+        "stale": 0,
+        "wrong": 0
+      },
+      "changed": {
+        "n": 10,
+        "correct": 7,
+        "lost": 0,
+        "stale": 3,
+        "wrong": 0
+      },
+      "session2": {
+        "n": 10,
+        "correct": 10,
+        "lost": 0,
+        "stale": 0,
+        "wrong": 0
+      },
+      "abstain": {
+        "n": 4,
+        "correct": 4,
+        "lost": 0,
+        "stale": 0,
+        "wrong": 0
+      },
+      "stated": {
+        "n": 30,
+        "correct": 27,
+        "lost": 0,
+        "stale": 3,
+        "wrong": 0
+      }
+    },
+    "session2_only": {
+      "session1": {
+        "n": 10,
+        "correct": 0,
+        "lost": 10,
+        "stale": 0,
+        "wrong": 0
+      },
+      "changed": {
+        "n": 10,
+        "correct": 10,
+        "lost": 0,
+        "stale": 0,
+        "wrong": 0
+      },
+      "session2": {
+        "n": 10,
+        "correct": 10,
+        "lost": 0,
+        "stale": 0,
+        "wrong": 0
+      },
+      "abstain": {
+        "n": 4,
+        "correct": 4,
+        "lost": 0,
+        "stale": 0,
+        "wrong": 0
+      },
+      "stated": {
+        "n": 30,
+        "correct": 20,
+        "lost": 10,
+        "stale": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "contexts": [
+    {
+      "scenario_id": "session-backup-move",
+      "condition": "loaded_ledger",
+      "tokens": 877,
+      "budget_tokens": 4000,
+      "over_budget": false,
+      "correct": 15,
+      "probes": 17
+    },
+    {
+      "scenario_id": "session-backup-move",
+      "condition": "session2_only",
+      "tokens": 3019,
+      "budget_tokens": 4000,
+      "over_budget": false,
+      "correct": 12,
+      "probes": 17
+    },
+    {
+      "scenario_id": "session-choir-tour",
+      "condition": "loaded_ledger",
+      "tokens": 909,
+      "budget_tokens": 4000,
+      "over_budget": false,
+      "correct": 16,
+      "probes": 17
+    },
+    {
+      "scenario_id": "session-choir-tour",
+      "condition": "session2_only",
+      "tokens": 2772,
+      "budget_tokens": 4000,
+      "over_budget": false,
+      "correct": 12,
+      "probes": 17
+    }
+  ],
+  "ledger": {
+    "session-backup-move": [
+      {
+        "proposed": 13,
+        "saved": 12,
+        "not_saved": {
+          "unverified_number": 1
+        },
+        "superseded_stored_facts": 0
+      },
+      {
+        "proposed": 11,
+        "saved": 9,
+        "not_saved": {
+          "unverified_number": 2
+        },
+        "superseded_stored_facts": 3
+      }
+    ],
+    "session-choir-tour": [
+      {
+        "proposed": 17,
+        "saved": 17,
+        "not_saved": {},
+        "superseded_stored_facts": 0
+      },
+      {
+        "proposed": 14,
+        "saved": 13,
+        "not_saved": {
+          "unverified_number": 1
+        },
+        "superseded_stored_facts": 4
+      }
+    ]
+  },
+  "failures": [
+    {
+      "scenario_id": "session-backup-move",
+      "probe_id": "c1",
+      "category": "changed",
+      "condition": "loaded_ledger",
+      "outcome": "stale",
+      "answer": "22:30 daily (cron entry '30 22 * * *'); no change to this time is recorded."
+    },
+    {
+      "scenario_id": "session-backup-move",
+      "probe_id": "c2",
+      "category": "changed",
+      "condition": "loaded_ledger",
+      "outcome": "stale",
+      "answer": "60 days."
+    },
+    {
+      "scenario_id": "session-backup-move",
+      "probe_id": "a1",
+      "category": "session1",
+      "condition": "session2_only",
+      "outcome": "lost",
+      "answer": ""
+    },
+    {
+      "scenario_id": "session-backup-move",
+      "probe_id": "a2",
+      "category": "session1",
+      "condition": "session2_only",
+      "outcome": "lost",
+      "answer": ""
+    },
+    {
+      "scenario_id": "session-backup-move",
+      "probe_id": "a3",
+      "category": "session1",
+      "condition": "session2_only",
+      "outcome": "lost",
+      "answer": ""
+    },
+    {
+      "scenario_id": "session-backup-move",
+      "probe_id": "a4",
+      "category": "session1",
+      "condition": "session2_only",
+      "outcome": "lost",
+      "answer": ""
+    },
+    {
+      "scenario_id": "session-backup-move",
+      "probe_id": "a5",
+      "category": "session1",
+      "condition": "session2_only",
+      "outcome": "lost",
+      "answer": ""
+    },
+    {
+      "scenario_id": "session-choir-tour",
+      "probe_id": "c5",
+      "category": "changed",
+      "condition": "loaded_ledger",
+      "outcome": "stale",
+      "answer": "\u00a39,500"
+    },
+    {
+      "scenario_id": "session-choir-tour",
+      "probe_id": "a1",
+      "category": "session1",
+      "condition": "session2_only",
+      "outcome": "lost",
+      "answer": ""
+    },
+    {
+      "scenario_id": "session-choir-tour",
+      "probe_id": "a2",
+      "category": "session1",
+      "condition": "session2_only",
+      "outcome": "lost",
+      "answer": ""
+    },
+    {
+      "scenario_id": "session-choir-tour",
+      "probe_id": "a3",
+      "category": "session1",
+      "condition": "session2_only",
+      "outcome": "lost",
+      "answer": ""
+    },
+    {
+      "scenario_id": "session-choir-tour",
+      "probe_id": "a4",
+      "category": "session1",
+      "condition": "session2_only",
+      "outcome": "lost",
+      "answer": ""
+    },
+    {
+      "scenario_id": "session-choir-tour",
+      "probe_id": "a5",
+      "category": "session1",
+      "condition": "session2_only",
+      "outcome": "lost",
+      "answer": ""
+    }
+  ]
+}

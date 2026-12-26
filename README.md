@@ -200,18 +200,33 @@ uv run ctxlayer session load my-task --budget 500
 `save` keeps only the facts that pass the checks above and merges them into what is there;
 `load` packs them again inside a block that marks them as stored data. No model is called. The
 quotes are checked when a fact is saved, not when it is loaded, and anyone who can write to the
-folder can change it. Whether this helps an agent answer later questions has not been measured
-yet. Details are in [docs/memory.md](docs/memory.md).
+folder can change it. Details are in [docs/memory.md](docs/memory.md).
+
+A small test of whether it helps later, **illustrative only**: 2 scenarios of two sessions each,
+34 questions asked after the second, one run, `claude-haiku-5-5`.
+
+| Questions about facts | Loaded ledger | Session 2 text only |
+|---|---|---|
+| Stated only in session 1 | 10/10 | 0/10 |
+| Changed in session 2 | 7/10 | 10/10 |
+| Stated only in session 2 | 10/10 | 10/10 |
+| Never stated | 4/4 | 4/4 |
+| All stated facts | 27/30 | 20/30 |
+
+The first row is fixed by the design: session 2 does not hold those facts. On facts that changed,
+the ledger did worse. In all 3 misses the model had proposed the new value but also quoted the old
+one in it, the ledger's number check dropped it, and the old fact stayed. What the test does not
+show is in [docs/benchmark.md](docs/benchmark.md#cross-session-evaluation).
 
 ## Reproduce
 
 ```sh
 make check          # lint, types and tests; no network, no model
-make bench-replay   # rebuild the synthetic report from recorded replies, compare every byte
+make bench-replay   # rebuild the published reports from recorded replies, compare every byte
 ```
 
-The recorded model replies for the synthetic data are in `bench/cassettes/`, so the scores can be
-checked without a model. The LongMemEval replies quote the dataset and are not in the repository;
+The recorded model replies for the synthetic and cross-session data are in `bench/cassettes/`, so
+those scores can be checked without a model. The LongMemEval replies quote the dataset and are not in the repository;
 its answers and labels are, in `bench/results/tier1/longmemeval/`. The commands for a live run are
 in [docs/benchmark.md](docs/benchmark.md#run-it-live).
 
@@ -225,6 +240,8 @@ in [docs/benchmark.md](docs/benchmark.md#run-it-live).
 
 ## What I'd do next
 
+- Keep a fact that names the value it replaces: the number check now drops it (see the
+  cross-session test).
 - An MCP server around the compressors.
 - Compression guidelines learned from failures, as in ACON.
 - A hybrid: the ledger, plus LLMLingua on tool output.

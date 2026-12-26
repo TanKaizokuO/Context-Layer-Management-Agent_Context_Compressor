@@ -8,3 +8,5 @@
 {"at": "2026-12-24T10:53:31+00:00", "run_id": "test-claude-code-bd0af682", "split": "test", "event": "complete", "calls": 20}
 {"at": "2026-12-24T10:53:33+00:00", "run_id": "longmemeval-claude-code-a52496c1", "split": "longmemeval", "event": "start", "reason": "tier 2 compressors, added after the tier 1 run", "git_commit": "f182c317c748f67ef2a5345fcdf9107c1d49dce7-dirty", "dataset_sha256": "821a2034d219ab45846873dd14c14f12cfe7776e73527a483f9dac095d38620c", "compressors": ["lingua", "extractive"]}
 {"at": "2026-12-24T11:09:24+00:00", "run_id": "longmemeval-claude-code-a52496c1", "split": "longmemeval", "event": "complete", "calls": 27}
+{"at": "2026-12-26T06:06:57+00:00", "run_id": "sessions", "split": "sessions", "event": "start", "git_commit": "74dd72fa8cc2dbc538bc91a76967997d8b96dfe1-dirty", "dataset_sha256": "809459d03352d0d65bf26b7a7d1a3911b305d5248be5d2dcfe67176a5281a121"}
+{"at": "2026-12-26T06:08:06+00:00", "run_id": "sessions", "split": "sessions", "event": "complete", "calls": 8}

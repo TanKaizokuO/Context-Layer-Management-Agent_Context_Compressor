@@ -420,3 +420,55 @@ Notes for P15:
 - `Sessions.save` and `load` take the objects the runner already has. An extraction over session 2
   needs to see the stored facts to propose `supersedes`; `extract` does not take known facts from
   outside yet.
+
+## P15: Cross-session evaluation and docs (2026-12-26)
+
+Result, illustrative (2 scenarios, 34 probes, `claude-haiku-5-5`, one run): correct answers,
+loaded ledger against session 2 text only.
+
+| Probe type | loaded ledger | session 2 only |
+|---|---|---|
+| Stated only in session 1 | 10/10 | 0/10 (by design) |
+| Changed in session 2 | 7/10 (3 stale) | 10/10 |
+| Stated only in session 2 | 10/10 | 10/10 |
+| Never stated | 4/4 | 4/4 |
+
+- Acceptance, `make check`: 1509 passed, 46 skipped, 2 deselected in 22 s; ruff and mypy clean.
+- Acceptance, `make bench-replay`: exit 0, 0 model calls; the three synthetic files and the five
+  cross-session files match byte for byte.
+- Acceptance, README: the result is in "Keep facts across sessions", with the sample size and
+  called illustrative.
+- Also `make skill-check`: valid skill.
+- Model calls: 8 of 8 (4 ledger updates, 4 answers), sequential, Claude Code provider, CLI
+  2.1.358, `--max-calls 8`, no API key. Quota before the run: 5 h 18%, 7 d 9%, both ok.
+
+Order kept: scenarios and probes written and frozen (`b007590`), runner built and tested offline
+with a scripted model (`74dd72f`), then the live run. No scenario, probe, prompt or scoring rule
+changed after it. The synthetic entries of `bench/FROZEN.json` are byte for byte the same.
+
+Finding: the 3 stale answers are 3 new facts that the model proposed with the right supersede link
+and that quoted the old value in their text ("75 days, replacing the earlier 60-day retention").
+`verify` drops a number that the cited turns lack, so the new fact and its link were lost. Checked
+by replaying the cassettes. Not fixed: a fix after seeing the result would need a new run.
+
+Readings where the plan leaves a point open:
+- Both conditions have a budget of 4,000 o200k tokens. It did not bind (877 and 909 tokens loaded,
+  3,019 and 2,772 for session 2), so this says nothing about a tight budget.
+- No `full` and `none` controls, which would pass 8 calls; so plain counts, no fact recall and no
+  interval.
+- The scenarios were written after the ledger's code, by the same model family.
+- The offline scripted model makes one fact per sentence. With one fact per turn, superseding one
+  value removed another in the same turn.
+
+Deviations:
+- Files beyond the plan's list: `eval/session_data.py` and `eval/session_bench.py` (instead of
+  only `runner.py`), `eval/dataset.py`, `eval/report.py`, `cli.py` (`bench sessions`,
+  `bench freeze-sessions`), `ledger/extract.py` (`known` facts, `supersedes` returned),
+  `memory/sessions.py` (`active`) and the skill's copy of it, `Makefile`, `.gitignore`.
+- The synthetic dataset hash was the SHA-256 of the whole `FROZEN.json`; it is now computed over
+  its synthetic part, and equals the published value.
+- Waiting for the temperature used one background loop with a sleep, which the lead allowed.
+- One offline run of the runner with the fake provider (about 1 s) was started while the
+  temperature read 78 °C, and offline replays of the cassettes (under a few seconds) at up to
+  83 °C. No test suite or `make` target ran above 75 °C.
+- Three commits instead of one, so that the freeze and the offline test are on record before the live run.

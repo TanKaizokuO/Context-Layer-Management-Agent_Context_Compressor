@@ -1,0 +1,20 @@
+{
+  "run_id": "sessions",
+  "complete": true,
+  "config": {
+    "model": "claude-haiku-5-5",
+    "provider": "claude-code",
+    "counter": "TiktokenCounter",
+    "sessions_version": 1,
+    "dataset_sha256": "809459d03352d0d65bf26b7a7d1a3911b305d5248be5d2dcfe67176a5281a121",
+    "prompts_sha256": {
+      "answer.system": "33b06cd40a1536753db5161deb77c3d9b38bd6d29c958f71cde57ad9f5cfba96",
+      "answer.schema": "93be5eeece7d9a44c61559c7b89355b16d7df872d963891e4233f37df37c231e",
+      "prompts/ledger_extract.md": "135b387ce5de460c9709af705a603934fec02c1d1797feaeb514944dd076a835",
+      "prompts/summary.md": "da101cd353321a077902364e352d6985496081455289299c6cb0251c7b452cf1"
+    }
+  },
+  "expected_calls": 8,
+  "cli_version": "2.1.358 (Claude Code)",
+  "git_commit": "74dd72fa8cc2dbc538bc91a76967997d8b96dfe1-dirty"
+}

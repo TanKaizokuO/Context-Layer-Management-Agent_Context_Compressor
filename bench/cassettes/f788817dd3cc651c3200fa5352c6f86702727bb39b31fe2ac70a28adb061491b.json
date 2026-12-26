@@ -1,0 +1,105 @@
+{
+ "model": "claude-haiku-5-5",
+ "response": {
+  "data": {
+   "answers": [
+    {
+     "answer": "",
+     "found": false,
+     "id": "a1"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "a2"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "a3"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "a4"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "a5"
+    },
+    {
+     "answer": "Saturday 17 April",
+     "found": true,
+     "id": "c1"
+    },
+    {
+     "answer": "29 singers",
+     "found": true,
+     "id": "c2"
+    },
+    {
+     "answer": "Hostel Uppelink",
+     "found": true,
+     "id": "c3"
+    },
+    {
+     "answer": "Priya Raman",
+     "found": true,
+     "id": "c4"
+    },
+    {
+     "answer": "\u00a38,750",
+     "found": true,
+     "id": "c5"
+    },
+    {
+     "answer": "Bellweather Coaches",
+     "found": true,
+     "id": "b1"
+    },
+    {
+     "answer": "Severe sesame allergy",
+     "found": true,
+     "id": "b2"
+    },
+    {
+     "answer": "Owen Pritchard's",
+     "found": true,
+     "id": "b3"
+    },
+    {
+     "answer": "QWL-5590",
+     "found": true,
+     "id": "b4"
+    },
+    {
+     "answer": "The library printer only does A4, and the programmes are folded A3 sheets.",
+     "found": true,
+     "id": "b5"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "x1"
+    },
+    {
+     "answer": "",
+     "found": false,
+     "id": "x2"
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "provider": "claude-code",
+  "text": "{\"answers\":[{\"id\":\"a1\",\"found\":false,\"answer\":\"\"},{\"id\":\"a2\",\"found\":false,\"answer\":\"\"},{\"id\":\"a3\",\"found\":false,\"answer\":\"\"},{\"id\":\"a4\",\"found\":false,\"answer\":\"\"},{\"id\":\"a5\",\"found\":false,\"answer\":\"\"},{\"id\":\"c1\",\"found\":true,\"answer\":\"Saturday 17 April\"},{\"id\":\"c2\",\"found\":true,\"answer\":\"29 singers\"},{\"id\":\"c3\",\"found\":true,\"answer\":\"Hostel Uppelink\"},{\"id\":\"c4\",\"found\":true,\"answer\":\"Priya Raman\"},{\"id\":\"c5\",\"found\":true,\"answer\":\"\u00a38,750\"},{\"id\":\"b1\",\"found\":true,\"answer\":\"Bellweather Coaches\"},{\"id\":\"b2\",\"found\":true,\"answer\":\"Severe sesame allergy\"},{\"id\":\"b3\",\"found\":true,\"answer\":\"Owen Pritchard's\"},{\"id\":\"b4\",\"found\":true,\"answer\":\"QWL-5590\"},{\"id\":\"b5\",\"found\":true,\"answer\":\"The library printer only does A4, and the programmes are folded A3 sheets.\"},{\"id\":\"x1\",\"found\":false,\"answer\":\"\"},{\"id\":\"x2\",\"found\":false,\"answer\":\"\"}]}",
+  "usage": {
+   "calls": 1,
+   "cost_usd_est": 0.00152517,
+   "input_tokens": 6384,
+   "latency_s": 2.963,
+   "output_tokens": 762
+  }
+ },
+ "tag": "answer:session-choir-tour:session2_only"
+}
